@@ -139,7 +139,7 @@ def main():
         browser.close()
 
     npass = sum(1 for _, ok, _ in results if ok); total = len(results)
-    outp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'report_live_v20.txt')
+    outp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'report_live_13000.txt')
     os.makedirs(os.path.dirname(outp), exist_ok=True)
     with open(outp, 'w', encoding='utf-8') as fh:
         fh.write('MalPop German v2.0 LIVE QA — %d/%d PASS\n\n' % (npass, total) + '\n'.join(('PASS ' if ok else 'FAIL ') + n + ((' — ' + str(d)) if d != '' else '') for n, ok, d in results) + '\n')
