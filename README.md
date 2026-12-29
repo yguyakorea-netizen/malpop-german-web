@@ -9,7 +9,7 @@ Real German one pop at a time — a mobile-first, zero-build static web app for 
 
 | # | Tab | Items | Notes |
 |---|-----|-------|-------|
-| 1 | 🔤 Sounds — pronunciation · umlauts · ß | 45 | 5 groups × 9: umlauts ä·ö·ü · ß & ss · ch (ich & ach) · the German R · vowel pairs · 1.0x / 0.8x / 🔁 3x TTS |
+| 1 | 🔤 Sounds — pronunciation · umlauts · ß | 45 | 5 groups × 9: umlauts ä·ö·ü · ß & ss · ch (ich & ach) · the German R · vowel pairs · first-exposure cards play native MP3 (1.0x / 0.8x / 🔁 3x), the rest smart-voice TTS |
 | 2 | 📚 Vocab | 6,000 | 25 categories: 10 classic topics × 50 + 🔵 der 1,100 · 🔴 die 1,000 · 🟢 das 850 · 🎨 Adjectives 750 · ✨ Adverbs 350 · 🏃 Action verbs 500 + 🩺 health · ⚖️ law · 🌾 farm · 🛠️ tools · 🧸 kids · 📰 media · 💍 wedding · 🛕 temple · 💥 onoma · 🧮 counting (10 × 100) · **125 SAMPLE / 5,875 PRO** · 10-language meanings (`m_*`) + 10-language example translations (`ex_*`) · lazy chunks `data-vocab-2…6.js` (2,500) + `data-vocab-pack2.js` (1,000) + `data-vocab-ext1k.js` (1,000) + `data-vocab-ext2.js` (1,000) |
 | 3 | 🌡️ Vibe + 💘 Rizz + Vibe Lab Quiz | 50 + 30 | 10 categories × 5 temperature trios · 3 rizz vibes × 10 |
 | 4 | 🧩 Core Patterns | 4,000 | Beginner 1,400 · Travel 1,300 · Polite 1,300 · 2 examples each (8,000 examples) · 30 SAMPLE / 3,970 PRO · lazy `data-patterns-ext.js` (+3,700) |
@@ -32,15 +32,19 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Not
 - `data-regional.js` (100) + `data-regional-2.js` (300) = **400**
 - `data-textbook.js` (60) + `data-textbook-2.js` (215) = **275**
 - `data-connectors-100.js` (100) + `data-connectors-pack2.js` (100) = **200**
+- `audio/sample/` — **158 native German MP3 clips** (24 kHz mono 48 kbps · loudnorm −16 LUFS · Sulafat voice) for the free-SAMPLE first-exposure cards: Sounds 15 · Vocab 50 (25 categories × word+example) · Survival 38 (19 situations × 2) · Patterns 24 (3 levels × 4 × 2) · Vibe 6 · Rizz 6 · Regional 6 · Textbook 4 · Glue 10 = **159 text keys / 158 files** (`"Einen Kaffee, bitte."` shared by `sv-cafe-01` + `vb-cafe-01-casual`) · `SAMPLE_AUDIO_MAP` in `app.js` → MP3-first playback (playbackRate 1.0x / 0.8x / 0.75x, 🔁 3x 1.0→0.8→1.0) with the smart-voice Web Speech API as fallback for everything else
 - `assets/` — 3D German-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630 · v2.0 · 13,000)
 - `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` (`com.onvia.malpopgerman`) · `CNAME` (`de.malpop.com`) · `robots.txt` · `sitemap.xml`
-- `qa/verify_13000.py` — 13,000 local QA (Playwright 1280×900 + 390×844) · `qa/verify_live_13000.py` — live QA on https://de.malpop.com/ · `qa/verify_v20.py` / `qa/verify_site.py` — historical (previous milestone / v1.0)
+- `qa/verify_13000.py` — 13,000 local QA (Playwright 1280×900 + 390×844) · `qa/verify_live_13000.py` — live QA on https://de.malpop.com/ · `qa/verify_smart_voice.py` — smart voice picker QA (local / --live) · `qa/verify_sample_mp3.py` — free-sample MP3 QA (local / --live, `qa/sample_mp3_manifest.json` = 159 keys → files) · `qa/verify_v20.py` / `qa/verify_site.py` — historical (previous milestone / v1.0)
 
 ## Local run & QA
 
 ```bash
 python3 -m http.server 8790            # http://127.0.0.1:8790/
 python3 qa/verify_13000.py             # → qa/out/report_13000.txt
+python3 qa/verify_smart_voice.py       # → qa/out/report-smart-voice.txt (20 checks)
+python3 qa/verify_sample_mp3.py        # → qa/out/report_sample_mp3.txt (30 checks)
+python3 qa/verify_sample_mp3.py --live # live QA + evidence downloads/de-sample-mp3-live-2026-12-30.png
 python3 qa/verify_live_13000.py        # live QA + evidence downloads/malpop-de-13k-live-2026-12-30.png
 ```
 
