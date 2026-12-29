@@ -401,7 +401,8 @@ def main():
                         pg.wait_for_timeout(140)
 
                     shots = []
-                    pg.locator('#tab-pron').click(); pg.wait_for_timeout(400); show('#prDetail')
+                    pg.locator('#tab-pron').click(); pg.wait_for_timeout(400)
+                    jclick('#prGrid [data-pr="pr-umlaut-01"]'); pg.wait_for_timeout(200); show('#prDetail')
                     jclick('#prDetail .kd-acts .act-primary')
                     p = os.path.join(shots_dir, 'a_sounds.png'); pg.screenshot(path=p); shots.append(('Sounds · über MP3 snd-pr-umlaut-01.mp3', p))
                     pg.locator('#tab-vocab').click(); pg.wait_for_timeout(500); show('#vocList .voc-card')
@@ -414,7 +415,8 @@ def main():
                     pg.locator('#tab-patterns').click(); pg.wait_for_timeout(400); show('#patList .pat-card')
                     jclick('#patList .pat-card .pat-ex .act-primary')
                     p = os.path.join(shots_dir, 'd_patterns.png'); pg.screenshot(path=p); shots.append(('Patterns · ex1 MP3 pt-b-01-ex1.mp3', p))
-                    pg.locator('#tab-vibe').click(); pg.wait_for_timeout(400); show('#vibeList .vb-card')
+                    pg.locator('#tab-vibe').click(); pg.wait_for_timeout(300)
+                    pg.locator('#vibeSegSlider').click(); pg.wait_for_timeout(400); show('#vibeList .vb-card')
                     jclick('#vibeList .vb-card .vb-stop[data-vb-lv="1"]'); pg.wait_for_timeout(200)
                     jclick('#vibeList .vb-card .vb-stage .act-primary')
                     p = os.path.join(shots_dir, 'e_vibe.png'); pg.screenshot(path=p); shots.append(('Vibe · polite MP3 vb-greeting-01-polite.mp3', p))
@@ -428,7 +430,8 @@ def main():
                     jclick('#textbookList .tb-card .cmp-listen', 1)
                     p = os.path.join(shots_dir, 'h_textbook.png'); pg.screenshot(path=p); shots.append(('Textbook vs Real · tb-01 textbook + real MP3', p))
                     pg.set_viewport_size({'width': 1280, 'height': 900}); pg.wait_for_timeout(300)
-                    pg.locator('#tab-pron').click(); pg.wait_for_timeout(400); show('#prDetail')
+                    pg.locator('#tab-pron').click(); pg.wait_for_timeout(400)
+                    jclick('#prGrid [data-pr="pr-umlaut-01"]'); pg.wait_for_timeout(200); show('#prDetail')
                     jclick('#prDetail .kd-acts .act-primary')
                     s_desk = os.path.join(shots_dir, 'desktop.png'); pg.screenshot(path=s_desk)
 
@@ -455,7 +458,7 @@ def main():
                         for cap, im in r:
                             dr.text((x + 4, y + 4), cap, font=font_c, fill=(21, 36, 63)); out.paste(im, (x, y + cap_h)); x += cw + 8
                         y += max(i.height for _, i in r) + cap_h
-                    dr.text((16, y + 8), 'Desktop 1280×900 · Vocab 6,000 · Patterns 4,000 · Survival 2,000 · MP3-first 1.0x / 0.8x / 0.75x + Web Speech fallback · Pro lock kept · 13,000 search', font=font_c, fill=(21, 36, 63))
+                    dr.text((16, y + 8), 'Desktop 1280×900 · MP3-first 1.0x / 0.8x / 0.75x + Web Speech fallback · Pro lock kept · 13,000 search', font=font_c, fill=(21, 36, 63))
                     out.paste(imd, (16, y + 32)); out.save(a.out)
                     check('proof screenshot saved: ' + a.out, os.path.exists(a.out) and os.path.getsize(a.out) > 100000, os.path.getsize(a.out) if os.path.exists(a.out) else 0)
                 except Exception as e:
