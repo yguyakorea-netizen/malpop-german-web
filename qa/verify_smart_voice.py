@@ -21,7 +21,7 @@ SITE = 'de'
 LIVE = 'https://de.malpop.com/'
 TARGET = 'de-DE'
 ALT = 'de-AT'
-HERO_TOTAL = '16,070'
+HERO_TOTAL = '16,120'
 TOAST_EN = "🔈 No voice for this language on this device yet — using the default. Add voices in your device's text-to-speech settings."
 LIVE_SHOT = '/workspace/downloads/malpop-smart-voice-de-live-2026-12-30.png'
 

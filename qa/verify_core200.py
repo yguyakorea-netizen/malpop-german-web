@@ -4,7 +4,7 @@
 
 Checks (local server by default · --live runs the same checks against https://de.malpop.com/):
   A. Repo: audio/sample 378 files (sv-* 138 · pt-*-ex* 124 · other 116) · SAMPLE_AUDIO_MAP 378 keys → 378 unique files
-           · legacy 178 entries intact (spot-checked) · index.html app.js?v=20261230rizz70 · styles.css?v=20261230btn · id="vipPass"
+           · legacy 178 entries intact (spot-checked) · index.html app.js?v=20261230b2pro2720 · styles.css?v=20261230btn · id="vipPass"
   B. HTTP: all 378 sample MP3 return 200
   C. UI: Survival sv-airport-03 (new) Listen → sv-airport-03.mp3 · Slow 0.8x · 🔁 3x 1.0→0.8→1.0
          Survival ext3 situation bank sv-bank-001 → sv-bank-001.mp3 · new SAMPLE cards unlocked for guest
@@ -13,7 +13,7 @@ Checks (local server by default · --live runs the same checks against https://d
          shared keys: pt-t-15 ex1 → sv-hotel-03.mp3 (new Survival clip) · ex2 → pt-t-15-ex2.mp3
                       pt-t-20 ex1 → legacy sv-hotel-02.mp3 · ex2 → pt-t-20-ex2.mp3
          pt-b-22 ex1 (after "more") → pt-b-22-ex1.mp3
-  D. Preserved: search index 16,070 · Vocab 7,000 · Patterns 5,000 · Survival 3,000 (154 SAMPLE) · Sounds 45 · guest Pro lock
+  D. Preserved: search index 16,120 · Vocab 7,000 · Patterns 5,000 · Survival 3,000 (154 SAMPLE) · Sounds 45 · guest Pro lock
   E. Desktop 1280 + mobile 390/360/320: no horizontal overflow · .actions buttons never clip · console/page errors 0
 
 Usage: python3 qa/verify_core200.py [--live] [--report qa/out/report_core200.txt]
@@ -23,7 +23,7 @@ import argparse, functools, hashlib, http.server, json, os, re, socketserver, sy
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIVE = 'https://de.malpop.com/'
-VER = 'app.js?v=20261230rizz70'
+VER = 'app.js?v=20261230b2pro2720'
 PRO_KEY = 'malpop_de_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
 
@@ -286,8 +286,8 @@ def main():
         cnt = pg.evaluate("""() => ({ voc: MalPopDE.vocabData().items.length, pat: MalPopDE.patternsData().items.length,
             sv: MalPopDE.survival().items.length, pr: MalPopDE.pronData().items.length,
             svS: MalPopDE.survival().items.filter(x => x.tier === 'sample').length })""")
-        check(tag + ' 보존: 16,070 items — Vocab 7,000 · Patterns 5,000 · Survival 3,000 (154 SAMPLE) · Sounds 45 · Search index 16,070',
-              gi == 16070 and cnt == {'voc': 7000, 'pat': 5000, 'sv': 3000, 'pr': 45, 'svS': 154}, [gi, cnt])
+        check(tag + ' 보존: 16,120 items — Vocab 7,000 · Patterns 5,000 · Survival 3,000 (154 SAMPLE) · Sounds 45 · Search index 16,120',
+              gi == 16120 and cnt == {'voc': 7000, 'pat': 5000, 'sv': 3000, 'pr': 45, 'svS': 154}, [gi, cnt])
 
         # Desktop layout
         pg.click('#patPills [data-pat-level="beginner"]'); pg.wait_for_timeout(300)
