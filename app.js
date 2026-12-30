@@ -3,7 +3,7 @@
    Data files: data-pron.js (45) · data-vocab.js + 9 lazy chunks (7,000 · 35 categories) · data-vibe.js (50) · data-rizz.js (30) ·
    data-patterns.js + data-patterns-ext.js + data-patterns-ext2.js (5,000 = 4 levels · 2 examples each) · data-survival.js + data-survival-pack2.js + data-survival-ext2.js + data-survival-ext3.js (3,000 · 29 situations) ·
    data-regional.js + data-regional-2.js (400 · AT/CH/BY) · data-textbook.js + data-textbook-2.js (275) · data-connectors-100.js + data-connectors-pack2.js (200, lazy) ·
-   16,000 searchable items in total (45 + 7,000 + 50 + 30 + 5,000 + 3,000 + 400 + 275 + 200).
+   16,070 searchable items in total (45 + 7,000 + 50 + 100 + 5,000 + 3,000 + 400 + 275 + 200).
    TTS: v2.7b MP3-first — 378 free-sample clips (audio/sample/*.mp3 · 24 kHz mono 48 kbps · loudnorm −16 LUFS · Sulafat) = 178 (v2.7) + 200 core-200 (Survival 100 · Patterns 100) for first-exposure Sounds/Vocab/Survival/Patterns/Vibe/Rizz/Regional/Textbook/Glue cards (playbackRate 1.0x / 0.8x / 0.75x) → Web Speech API fallback (de-DE / de-AT / de-CH smart voice picker + 10 UI-locale voices for hands-free meanings).
    +1,500 PRO clips (2026-12-30 · 1호기 500 + 2호기 1,000) live on Backblaze B2 → see B2_AUDIO_MAP below (local audio/sample first → B2 stream → TTS). */
 (function () {
@@ -75,7 +75,7 @@
   "vibeSub": "One situation at three temperatures: casual → polite → formal. Drag the slider and hear the difference.",
   "vibeSegAria": "Vibe section",
   "vibeSegSlider": "🌡️ Slider · {vb}",
-  "vibeSegRizz": "💘 Rizz · {rz}",
+  "vibeSegRizz": "💘 Rizz · {rz}", "rizzChip": "💘 Rizz · {rz}",
   "vibeCount": "{n} situations",
   "vibeCountOne": "1 situation",
   "vibeEmpty": "No situations in this category yet.",
@@ -457,7 +457,7 @@
   "vibeSub": "같은 상황을 세 가지 온도로: 캐주얼 → 공손 → 포멀. 슬라이더를 밀고 차이를 들어 보세요.",
   "vibeSegAria": "바이브 구역",
   "vibeSegSlider": "🌡️ 슬라이더 · {vb}",
-  "vibeSegRizz": "💘 리즈 · {rz}",
+  "vibeSegRizz": "💘 리즈 · {rz}", "rizzChip": "💘 리즈 · {rz}",
   "vibeCount": "{n}개 상황",
   "vibeCountOne": "1개 상황",
   "vibeEmpty": "이 카테고리에는 아직 상황이 없어요.",
@@ -839,7 +839,7 @@
   "vibeSub": "同じ場面を3つの温度で: カジュアル → 丁寧 → フォーマル。スライダーを動かして違いを聞きましょう。",
   "vibeSegAria": "バイブのセクション",
   "vibeSegSlider": "🌡️ スライダー · {vb}",
-  "vibeSegRizz": "💘 リズ · {rz}",
+  "vibeSegRizz": "💘 リズ · {rz}", "rizzChip": "💘 リズ · {rz}",
   "vibeCount": "{n}場面",
   "vibeCountOne": "1場面",
   "vibeEmpty": "このカテゴリーにはまだ場面がありません。",
@@ -1221,7 +1221,7 @@
   "vibeSub": "同一个情境，三种温度：随意 → 礼貌 → 正式。拖动滑杆听听区别。",
   "vibeSegAria": "语气分区",
   "vibeSegSlider": "🌡️ 滑杆 · {vb}",
-  "vibeSegRizz": "💘 撩人句 · {rz}",
+  "vibeSegRizz": "💘 撩人句 · {rz}", "rizzChip": "💘 撩人句 · {rz}",
   "vibeCount": "{n} 个情境",
   "vibeCountOne": "1 个情境",
   "vibeEmpty": "这个类别还没有情境。",
@@ -1603,7 +1603,7 @@
   "vibeSub": "Una situación en tres temperaturas: casual → educado → formal. Mueve el deslizador y oye la diferencia.",
   "vibeSegAria": "Sección Vibe",
   "vibeSegSlider": "🌡️ Deslizador · {vb}",
-  "vibeSegRizz": "💘 Rizz · {rz}",
+  "vibeSegRizz": "💘 Rizz · {rz}", "rizzChip": "💘 Rizz · {rz}",
   "vibeCount": "{n} situaciones",
   "vibeCountOne": "1 situación",
   "vibeEmpty": "Aún no hay situaciones en esta categoría.",
@@ -1985,7 +1985,7 @@
   "vibeSub": "Một tình huống ở ba nhiệt độ: thân mật → lịch sự → trang trọng. Kéo thanh trượt và nghe khác biệt.",
   "vibeSegAria": "Mục sắc thái",
   "vibeSegSlider": "🌡️ Thanh trượt · {vb}",
-  "vibeSegRizz": "💘 Rizz · {rz}",
+  "vibeSegRizz": "💘 Rizz · {rz}", "rizzChip": "💘 Rizz · {rz}",
   "vibeCount": "{n} tình huống",
   "vibeCountOne": "1 tình huống",
   "vibeEmpty": "Chủ đề này chưa có tình huống nào.",
@@ -2367,7 +2367,7 @@
   "vibeSub": "สถานการณ์เดียวใน 3 ระดับ: สบายๆ → สุภาพ → เป็นทางการ เลื่อนแถบแล้วฟังความต่าง",
   "vibeSegAria": "ส่วนโทน",
   "vibeSegSlider": "🌡️ สไลเดอร์ · {vb}",
-  "vibeSegRizz": "💘 ริซ · {rz}",
+  "vibeSegRizz": "💘 ริซ · {rz}", "rizzChip": "💘 ริซ · {rz}",
   "vibeCount": "{n} สถานการณ์",
   "vibeCountOne": "1 สถานการณ์",
   "vibeEmpty": "หมวดนี้ยังไม่มีสถานการณ์",
@@ -2749,7 +2749,7 @@
   "vibeSub": "Une situation à trois températures : décontracté → poli → formel. Fais glisser le curseur et écoute la différence.",
   "vibeSegAria": "Section Vibe",
   "vibeSegSlider": "🌡️ Curseur · {vb}",
-  "vibeSegRizz": "💘 Rizz · {rz}",
+  "vibeSegRizz": "💘 Rizz · {rz}", "rizzChip": "💘 Rizz · {rz}",
   "vibeCount": "{n} situations",
   "vibeCountOne": "1 situation",
   "vibeEmpty": "Pas encore de situations dans cette catégorie.",
@@ -3131,7 +3131,7 @@
   "vibeSub": "Satu situasi dalam tiga suhu: santai → sopan → formal. Geser slider dan dengar bedanya.",
   "vibeSegAria": "Bagian Vibe",
   "vibeSegSlider": "🌡️ Slider · {vb}",
-  "vibeSegRizz": "💘 Rizz · {rz}",
+  "vibeSegRizz": "💘 Rizz · {rz}", "rizzChip": "💘 Rizz · {rz}",
   "vibeCount": "{n} situasi",
   "vibeCountOne": "1 situasi",
   "vibeEmpty": "Belum ada situasi di kategori ini.",
@@ -3513,7 +3513,7 @@
   "vibeSub": "Uma situação em três temperaturas: casual → educado → formal. Arraste o controle e ouça a diferença.",
   "vibeSegAria": "Seção Vibe",
   "vibeSegSlider": "🌡️ Controle · {vb}",
-  "vibeSegRizz": "💘 Rizz · {rz}",
+  "vibeSegRizz": "💘 Rizz · {rz}", "rizzChip": "💘 Rizz · {rz}",
   "vibeCount": "{n} situações",
   "vibeCountOne": "1 situação",
   "vibeEmpty": "Ainda não há situações nesta categoria.",
@@ -3999,7 +3999,20 @@
   function vibeCat(id) { var r = null; vibeData().categories.forEach(function (c) { if (c.id === id) r = c; }); return r; }
   function vbById(id) { var r = null; vibeData().items.forEach(function (x) { if (x.id === id) r = x; }); return r; }
 
-  function rizzData() { return window.MALPOP_DE_RIZZ || { groups: [], items: [] }; }
+  var rizzMerged = null, rizzMergedLen = -1;
+  function rizzData() {
+    var base = window.MALPOP_DE_RIZZ || { groups: [], items: [] };
+    var packs = window.MALPOP_DE_RIZZ_PACKS;
+    if (!packs || !packs.length) return base;
+    if (!rizzMerged || rizzMergedLen !== packs.length) {
+      var items = base.items.slice();
+      packs.forEach(function (pk) { items = items.concat(pk.items || []); });
+      var sN = tierCount(items);
+      rizzMerged = { version: 2, groups: base.groups, items: items, counts: { total: items.length, sample: sN, pro: items.length - sN } };
+      rizzMergedLen = packs.length;
+    }
+    return rizzMerged;
+  }
   function rizzGroup(id) { var r = null; rizzData().groups.forEach(function (g) { if (g.id === id) r = g; }); return r; }
   function rzById(id) { var r = null; rizzData().items.forEach(function (x) { if (x.id === id) r = x; }); return r; }
 
@@ -4074,7 +4087,7 @@
     sc.src = LAZY[key].src; sc.async = true;
     sc.onload = function () {
       lazyState[key] = 2;
-      patMerged = null; vibeMerged = null; regMerged = null; survMerged = null; tbMerged = null; connMerged = null;
+      patMerged = null; vibeMerged = null; regMerged = null; survMerged = null; tbMerged = null; connMerged = null; rizzMerged = null; rizzMergedLen = -1;
       gsCache = null; gsFp = '';
       afterDataLoaded(key);
       var cbs = lazyCbs[key] || []; lazyCbs[key] = [];
@@ -4598,8 +4611,9 @@
        + Patterns 500 (250 patterns: beginner pt-b-55 … pt-b-118 · travel pt-t-63 … pt-t-137 · polite pt-p-54 … pt-p-115 · daily pt-d-32 … pt-d-93).
      Streamed from the public Backblaze B2 bucket `malpop-audio`:
      https://f004.backblazeb2.com/file/malpop-audio/german/audio/b2/<id>.mp3 (CORS + Range enabled · audio/mpeg).
-     Playback order: repo-local audio/sample/*.mp3 (SAMPLE_AUDIO_MAP · 378 clips) FIRST → B2 stream (this map · 1,500 clips) → smart de-DE TTS.
-     Mirror of audio/b2_map.json (1,500 keys). ═══════════════ */
+     Playback order: repo-local audio/sample/*.mp3 (SAMPLE_AUDIO_MAP · 378 clips) FIRST → B2 stream (this map · 1,570 clips) → smart de-DE TTS.
+     Mirror of audio/b2_map.json (1,570 keys). ═══════════════
+     +70 Rizz extension clips (2026-12-30 · rz-cute-11 … rz2-146 · same site voice · edge-tts · B2 malpop-audio/<prefix>audio/b2/). ═══════════════ */
   var B2_AUDIO_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/german/';
   var B2_AUDIO_DIR = 'audio/b2/';
   var B2_AUDIO_MAP = {
@@ -6102,7 +6116,77 @@
     "Ich will nächste Woche frühstücken.": "pt-b-118-ex1",
     "Ich will nächste Woche einkaufen.": "pt-b-118-ex2",
     "Fährt die U-Bahn nach Berlin?": "pt-t-137-ex1",
-    "Entschuldigung, fährt die U-Bahn nach Berlin?": "pt-t-137-ex2"
+    "Entschuldigung, fährt die U-Bahn nach Berlin?": "pt-t-137-ex2",
+    "Dein Lachen ist einfach ansteckend.": "rz-cute-11",
+    "Ich könnte dir stundenlang zuhören.": "rz-cute-12",
+    "Mit dir wird selbst ein grauer Tag heller.": "rz-cute-13",
+    "Deine Augen haben etwas Beruhigendes.": "rz-cute-14",
+    "Du siehst in Jogginghose genauso süß aus.": "rz-cute-15",
+    "Ich liebe es, wie du Geschichten erzählst.": "rz-cute-16",
+    "Du schaffst mehr, als du denkst.": "rz-cute-17",
+    "Dein Lächeln ist mein Lieblingsanblick.": "rz-cute-18",
+    "Ich mag deine kleinen Aufmerksamkeiten.": "rz-cute-19",
+    "Du bist mein Sonnenschein am Morgen.": "rz-cute-20",
+    "Du bist der liebste Mensch, den ich kenne.": "rz-cute-21",
+    "Mit dir vergeht die Zeit viel zu schnell.": "rz-cute-22",
+    "Du hast ein Herz aus Gold.": "rz-cute-23",
+    "Du findest immer die richtigen Worte.": "rz-cute-24",
+    "Ich bin einfach gern in deiner Nähe.": "rz-cute-25",
+    "Deine Hand passt perfekt in meine.": "rz-cute-26",
+    "Du bist mein Lieblingsort.": "rz-cute-27",
+    "Ich mag, wie du dich um andere kümmerst.": "rz-cute-28",
+    "Du bringst mich zum Lächeln, ohne es zu versuchen.": "rz-cute-29",
+    "Dein Lächeln steckt richtig an.": "rz-cute-30",
+    "Ich liebe deine Begeisterung für die kleinen Dinge.": "rz-cute-31",
+    "Wir zwei sind ein echtes Team.": "rz-cute-32",
+    "Du bist mein liebster Mensch auf der Welt.": "rz-cute-33",
+    "Ich freue mich immer, dich zu sehen.": "rz-cute-34",
+    "Wollen wir auf das gute Ende mit einem Drink anstoßen?": "rz-smooth-11",
+    "Zeigst du mir deinen Lieblingsort in der Stadt?": "rz-smooth-12",
+    "Ich spendiere dir das Dessert, wenn du mir von deiner besten Reise erzählst.": "rz-smooth-13",
+    "Hast du eine Stunde für einen Kaffee?": "rz-smooth-14",
+    "Setzen wir das Gespräch heute Abend am Telefon fort?": "rz-smooth-15",
+    "Was hältst du von diesem Restaurant? Probieren wir es aus.": "rz-smooth-16",
+    "Ich kenne eine schöne Bar — kommst du mit?": "rz-smooth-17",
+    "Was machst du morgen Abend?": "rz-smooth-18",
+    "Lass uns das mal persönlich besprechen, sonst schreiben wir ewig.": "rz-smooth-19",
+    "Warst du schon mal dort? Dann gehen wir zusammen hin.": "rz-smooth-20",
+    "Gibst du mir deine Nummer? Ich schicke dir den Link.": "rz-smooth-21",
+    "Ich gehe ins Kino — willst du mitkommen?": "rz-smooth-22",
+    "Treffen wir uns um acht vor dem Café?": "rz-smooth-23",
+    "Ich würde dich gern mal ohne die ganze Gruppe sehen.": "rz-smooth-24",
+    "Hast du am Sonntag Zeit für einen Brunch?": "rz-smooth-25",
+    "Trinken wir noch einen, bevor du gehst?": "rz-smooth-26",
+    "Zu zweit macht es doch viel mehr Spaß, oder?": "rz-smooth-27",
+    "Ich lade dich zum Essen ein — ich kenne da ein gutes Lokal.": "rz-smooth-28",
+    "Gehen wir zusammen bis zur Haltestelle?": "rz-smooth-29",
+    "Zeigst du mir bei einem Kaffee deine Lieblingsplaylist?": "rz-smooth-30",
+    "Ich schicke dir meine Adresse — wann passt es dir?": "rz-smooth-31",
+    "Machen wir das am Donnerstag fest?": "rz-smooth-32",
+    "Ich schulde dir noch ein Abendessen — wann passt es dir?": "rz-smooth-33",
+    "Ihre Anwesenheit hat diesen Abend besonders gemacht.": "rz-classy-11",
+    "Sie haben eine beeindruckende Bildung.": "rz-classy-12",
+    "Ich würde Sie sehr gern zum Abendessen einladen.": "rz-classy-13",
+    "Es wäre mir eine Ehre, Sie wiederzusehen.": "rz-classy-14",
+    "Sie haben eine sehr angenehme Stimme.": "rz-classy-15",
+    "Ihre Eleganz wirkt ganz natürlich.": "rz-classy-16",
+    "So aufmerksame Menschen trifft man selten.": "rz-classy-17",
+    "Sie haben eine sehr elegante Art, die Dinge zu sehen.": "rz-classy-18",
+    "Darf ich Ihnen ein Getränk anbieten?": "rz-classy-19",
+    "Darf ich Sie ein Stück begleiten?": "rz-classy-20",
+    "Sie sind eine ausgesprochen angenehme Gesellschaft.": "rz-classy-21",
+    "Ihre Arbeit verdient mehr Anerkennung.": "rz-classy-22",
+    "Ihre Worte haben mich sehr berührt.": "rz-classy-23",
+    "Es wäre mir ein Vergnügen, Sie näher kennenzulernen.": "rz-classy-24",
+    "Sie haben ein sehr gewinnendes Lächeln.": "rz-classy-25",
+    "Ich hoffe, wir sehen uns bald wieder.": "rz-classy-26",
+    "Ihr Werdegang ist wirklich beeindruckend.": "rz-classy-27",
+    "Ich würde unser Gespräch gern bei einem Kaffee fortsetzen.": "rz-classy-28",
+    "Sie haben ein besonderes Talent für Worte.": "rz-classy-29",
+    "Ihr Blick ist sehr ausdrucksstark.": "rz-classy-30",
+    "Ich würde mich freuen, Sie nächste Woche wiederzusehen.": "rz-classy-31",
+    "Sie haben diesem Treffen eine angenehme Energie gegeben.": "rz-classy-32",
+    "Vielen Dank für dieses bereichernde Gespräch.": "rz-classy-33"
   };
   function b2AudioFor(text) {
     var k = String(text == null ? '' : text).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
@@ -9061,6 +9145,9 @@
     // tabs
     var tb = tgt.closest('.mode-tab');
     if (tb) { selectTab(tb.getAttribute('data-tab')); return; }
+
+    // 💘 Rizz quick-jump chip (home → Vibe tab · Rizz mode)
+    if (tgt.closest('#rizzChip')) { gsJump('rizz'); return; }
 
     // global search button + sheet
     if (tgt.closest('#gSearchBtn')) { openGSearch(); return; }

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""MalPop German v2.1 — LIVE QA on https://de.malpop.com/ (16,000-item club).
+"""MalPop German v2.1 — LIVE QA on https://de.malpop.com/ (16,070-item club).
 
 Polls until GitHub Pages serves v2.0, then verifies over the real network:
-  • 16,000-item global search index · tab counts 45 / 7,000 / 50 / 5,000 / 3,000 / 400 / 275 / 200
+  • 16,070-item global search index · tab counts 45 / 7,000 / 50 / 5,000 / 3,000 / 400 / 275 / 200
   • lazy packs reachable (data-patterns-ext2.js · data-survival-ext3.js · data-vocab-ext3.js + the older ext packs)
   • PC 1280×900 + mobile 390×844: console errors 0 · page errors 0 · failed requests 0 · broken images 0 · overflow 0
-  • Search modal total shows 16,000 · ja screen shows Japanese meaning + example translation (no English)
+  • Search modal total shows 16,070 · ja screen shows Japanese meaning + example translation (no English)
   • Evidence screenshot → downloads/malpop-de-16k-live-2026-12-30.png (PC top, 1280×900)
 
 Usage: python3 qa/verify_live_13000.py [--wait 240] [--shot /workspace/downloads/malpop-de-13k-live-2026-12-30.png]
@@ -27,7 +27,7 @@ def live_ready():
     try:
         req = urllib.request.Request(LIVE + '?qa=' + str(int(time.time())), headers={'Cache-Control': 'no-cache', 'User-Agent': 'MalPopQA/2.0'})
         html = urllib.request.urlopen(req, timeout=25).read().decode('utf-8', 'replace')
-        ok_idx = ('16,000' in html and '13,000' not in html and 'data-vocab-ext3.js' not in html and 'data-survival-ext3.js' not in html and 'data-patterns-ext2.js' not in html)
+        ok_idx = ('16,070' in html and '13,000' not in html and 'data-vocab-ext3.js' not in html and 'data-survival-ext3.js' not in html and 'data-patterns-ext2.js' not in html)
         # files
         codes = {}
         for f in ['data-patterns-ext.js', 'data-patterns-ext2.js', 'data-survival-pack2.js', 'data-survival-ext2.js', 'data-survival-ext3.js', 'data-vocab-ext1k.js', 'data-vocab-ext2.js', 'data-vocab-ext3.js', 'data-connectors-pack2.js', 'data-regional-2.js', 'data-textbook-2.js', 'assets/og-card.png']:
@@ -53,7 +53,7 @@ def main():
         if ok_idx and all(c == 200 for c in codes.values()):
             break
         time.sleep(12)
-    check('GitHub Pages serves v2.1 (index · 16,000 · 13,000 absent · all 12 lazy/ext data files 200)', ok_idx and all(c == 200 for c in codes.values()), codes)
+    check('GitHub Pages serves v2.1 (index · 16,070 · 13,000 absent · all 12 lazy/ext data files 200)', ok_idx and all(c == 200 for c in codes.values()), codes)
 
     os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', '/workspace/.cache/ms-playwright')
     for libdir in ('/workspace/tmp/sysroot/usr/lib/x86_64-linux-gnu', '/workspace/tmp/ek-capture/libs/usr/lib/x86_64-linux-gnu'):
@@ -84,17 +84,17 @@ def main():
         pg.click('#tab-connectors'); pg.wait_for_timeout(1500)
         pg.click('#tab-vocab'); pg.wait_for_timeout(700)
         pc = pg.evaluate('''() => ({ gs: window.MalPopDE.gsIndex().length, tabs: Array.from(document.querySelectorAll('.mode-tab')).map(x => x.textContent.trim()), hero: document.querySelector('#heroSub').textContent, wp: document.querySelector('.wp-txt').textContent, sw: document.documentElement.scrollWidth, iw: window.innerWidth, imgs: Array.from(document.images).filter(i => i.getAttribute('src') && (!i.complete || i.naturalWidth === 0)).length, voc: window.MalPopDE.vocabData().items.length, pat: window.MalPopDE.patternsData().items.length, surv: window.MalPopDE.survival().items.length, tb: window.MalPopDE.textbookData().items.length, rg: window.MalPopDE.regionalData().items.length, gw: window.MalPopDE.connectorsData().items.length, og: (document.querySelector('meta[property="og:image"]') || {}).content || '', desc: (document.querySelector('meta[name=description]') || {}).content || '' })''')
-        check('LIVE PC 1280: search index = 16,000 · Vocab 7,000 · Patterns 5,000 · Survival 3,000 · Regional 400 · Textbook 275 · Glue 200',
-              pc['gs'] == 16000 and pc['voc'] == 7000 and pc['pat'] == 5000 and pc['surv'] == 3000 and pc['tb'] == 275 and pc['rg'] == 400 and pc['gw'] == 200, {k: pc[k] for k in ['gs', 'voc', 'pat', 'surv', 'tb', 'rg', 'gw']})
+        check('LIVE PC 1280: search index = 16,070 · Vocab 7,000 · Patterns 5,000 · Survival 3,000 · Regional 400 · Textbook 275 · Glue 200',
+              pc['gs'] == 16070 and pc['voc'] == 7000 and pc['pat'] == 5000 and pc['surv'] == 3000 and pc['tb'] == 275 and pc['rg'] == 400 and pc['gw'] == 200, {k: pc[k] for k in ['gs', 'voc', 'pat', 'surv', 'tb', 'rg', 'gw']})
         check('LIVE PC 1280: tabs 45 · 7,000 · 50 · 5,000 · 3,000 · 400 · 275 · 200 · v2.1 live bar', all(s in ' | '.join(pc['tabs']) for s in ['(45)', '(7,000)', '(50)', '(5,000)', '(3,000)', '(400)', '(275)', '(200)']) and '(6,000)' not in ' | '.join(pc['tabs']) and '(4,000)' not in ' | '.join(pc['tabs']) and pc['wp'] == 'de.malpop.com · v2.1', pc['tabs'])
-        check('LIVE PC 1280: OG/meta v2.1 (og:image ?v=16000 · description has 16,000)', pc['og'] == 'https://de.malpop.com/assets/og-card.png?v=16000' and '16,000' in pc['desc'] and '13,000' not in pc['desc'] and 'v2.1' in pc['desc'], pc['og'])
+        check('LIVE PC 1280: OG/meta v2.1 (og:image ?v=16000 · description has 16,070)', pc['og'] == 'https://de.malpop.com/assets/og-card.png?v=16000' and '16,070' in pc['desc'] and '13,000' not in pc['desc'] and 'v2.1' in pc['desc'], pc['og'])
         check('LIVE PC 1280: no overflow · 0 broken images · 0 console errors · 0 page errors · 0 failed requests',
               pc['sw'] <= pc['iw'] + 1 and pc['imgs'] == 0 and len(cerr) == 0 and len(perr) == 0 and len(fail) == 0, (pc['sw'], pc['iw'], cerr[:3], perr[:3], fail[:3]))
 
         # search modal
         pg.click('#gSearchBtn'); pg.wait_for_timeout(500)
         gsm = pg.evaluate('''() => ({ vis: !document.querySelector('#gSearchModal').hidden, meta: document.querySelector('#gsMeta').textContent })''')
-        check('LIVE PC: global search modal shows "16,000 items searchable"', gsm['vis'] and '16,000' in gsm['meta'], gsm)
+        check('LIVE PC: global search modal shows "16,070 items searchable"', gsm['vis'] and '16,070' in gsm['meta'], gsm)
         pg.fill('#gSearchInput', 'Hund'); pg.wait_for_timeout(600)
         gsr = pg.evaluate('''() => ({ meta: document.querySelector('#gsMeta').textContent, groups: Array.from(document.querySelectorAll('.gs-group')).map(x => x.getAttribute('data-gs-group')) })''')
         check('LIVE PC: search "Hund" returns cross-tab hits', 'vocab' in gsr['groups'], gsr)
@@ -132,7 +132,7 @@ def main():
             mp.click('#tab-' + tab); mp.wait_for_timeout(900)
             over[tab] = mp.evaluate('''() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth, body: document.body.scrollWidth })''')
         mres = mp.evaluate('''() => ({ gs: window.MalPopDE.gsIndex().length, imgs: Array.from(document.images).filter(i => i.getAttribute('src') && (!i.complete || i.naturalWidth === 0)).length, tabs: Array.from(document.querySelectorAll('.mode-tab')).map(x => x.textContent.trim()), hero: document.querySelector('#heroSub').textContent })''')
-        check('LIVE mobile 390: search index 16,000 · tabs/hero show 7,000 · 5,000 · 3,000 · 400 · 275 · 200 · 16,000', mres['gs'] == 16000 and all(s in ' | '.join(mres['tabs']) for s in ['(7,000)', '(5,000)', '(3,000)', '(400)', '(275)', '(200)']) and all(s in mres['hero'] for s in ['7,000', '5,000', '3,000', '400', '275', '200', '16,000']), mres['tabs'])
+        check('LIVE mobile 390: search index 16,070 · tabs/hero show 7,000 · 5,000 · 3,000 · 400 · 275 · 200 · 16,070', mres['gs'] == 16070 and all(s in ' | '.join(mres['tabs']) for s in ['(7,000)', '(5,000)', '(3,000)', '(400)', '(275)', '(200)']) and all(s in mres['hero'] for s in ['7,000', '5,000', '3,000', '400', '275', '200', '16,070']), mres['tabs'])
         check('LIVE mobile 390: zero horizontal overflow on all 9 tabs', all(o['sw'] <= o['iw'] + 1 and o['body'] <= o['iw'] + 1 for o in over.values()), {k: v for k, v in over.items() if not (v['sw'] <= v['iw'] + 1)})
         check('LIVE mobile 390: 0 broken images · 0 console errors · 0 page errors · 0 failed requests', mres['imgs'] == 0 and len(mcerr) == 0 and len(mperr) == 0 and len(mfail) == 0, (mres['imgs'], mcerr[:3], mperr[:3], mfail[:3]))
         mctx.close()

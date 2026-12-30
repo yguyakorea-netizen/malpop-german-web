@@ -2,7 +2,7 @@
   "name": "malpop-german-web",
   "version": "2.1.0",
   "private": true,
-  "description": "MalPop German v2.0 — mobile-first German learning web app for 10 learner UI languages (Capacitor/Android-ready, zero build step). 16,000 search items.",
+  "description": "MalPop German v2.0 — mobile-first German learning web app for 10 learner UI languages (Capacitor/Android-ready, zero build step). 16,070 search items.",
   "scripts": {
     "serve": "python3 -m http.server 8790",
     "qa": "python3 qa/verify_16000.py",

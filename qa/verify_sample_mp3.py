@@ -9,7 +9,7 @@ Covers the v2.7 audio upgrade (local or --live):
   • UI: Sounds (detail word + example + tile) · Vocab (word + example) · Survival (🔊 / 🐢 0.8x / 🔁 3x 1.0→0.8→1.0)
         Patterns · Vibe (polite → casual) · Rizz · Regional (us + other) · Textbook (textbook + real) · Glue (word + example)
   • unmapped pron card → speechSynthesis fallback (smart voice path)
-  • Pro lock intact (locked card → Pro sheet, no audio) · SAMPLE badges · search index 16,000 ·
+  • Pro lock intact (locked card → Pro sheet, no audio) · SAMPLE badges · search index 16,070 ·
     Vocab 7,000 · Patterns 5,000 · Survival 3,000 · Regional 400 · Textbook 275 · Glue 200 · Sounds 45
   • console errors 0 · page errors 0 · failed requests 0 · horizontal overflow 0 (1280×900 + 390×844)
   • --live: HTTP checks against https://de.malpop.com/ + composite evidence screenshot
@@ -115,11 +115,11 @@ def main():
     if live:
         base = LIVE
         http_check(LIVE, 'LIVE')
-        app = urllib.request.urlopen(LIVE + 'app.js?v=20261230b2pro1500', timeout=20).read().decode('utf-8', 'ignore')
+        app = urllib.request.urlopen(LIVE + 'app.js?v=20261230rizz70', timeout=20).read().decode('utf-8', 'ignore')
         idx = urllib.request.urlopen(LIVE + '?qa=' + str(int(time.time())), timeout=20).read().decode('utf-8', 'ignore')
-        check('LIVE: app.js?v=20261230b2pro1500 · SAMPLE_AUDIO_MAP 378 · index.html cache-bust',
-              'app.js?v=20261230b2pro1500' in idx and app.count('audio/sample/') >= 378 and 'SAMPLE_AUDIO_MAP' in app,
-              [app.count('audio/sample/'), 'app.js?v=20261230b2pro1500' in idx])
+        check('LIVE: app.js?v=20261230rizz70 · SAMPLE_AUDIO_MAP 378 · index.html cache-bust',
+              'app.js?v=20261230rizz70' in idx and app.count('audio/sample/') >= 378 and 'SAMPLE_AUDIO_MAP' in app,
+              [app.count('audio/sample/'), 'app.js?v=20261230rizz70' in idx])
     else:
         srv, port = start_server()
         base = 'http://127.0.0.1:%d/' % port
@@ -148,8 +148,8 @@ def main():
               appSrc: (document.querySelector('script[src*="app.js"]') || {}).getAttribute ? document.querySelector('script[src*="app.js"]').getAttribute('src') : '',
               pro: window.MalPopDE ? window.MalPopDE.isPro() : null
             })""")
-            check('API: MalPopDE.sampleAudioMap 378 · app.js?v=20261230b2pro1500 · Pro locked (false)',
-                  info['hasDE'] and info['map'] == 378 and info['appSrc'] == 'app.js?v=20261230b2pro1500' and info['pro'] is False, info)
+            check('API: MalPopDE.sampleAudioMap 378 · app.js?v=20261230rizz70 · Pro locked (false)',
+                  info['hasDE'] and info['map'] == 378 and info['appSrc'] == 'app.js?v=20261230rizz70' and info['pro'] is False, info)
 
             miss = pg.evaluate("""(keys) => { const out = []; for (const k of keys) { if (!window.MalPopDE.sampleAudioFile(k)) out.push(k); } return out; }""", KEYS)
             check('API: sampleAudioFile resolves all 381 manifest rows (378 unique files)', len(miss) == 0, miss[:8])
@@ -346,7 +346,7 @@ def main():
                   len(log) >= 2 and log[-2]['src'].endswith('/audio/sample/gw-001.mp3') and log[-1]['src'].endswith('/audio/sample/gw-001-ex.mp3'),
                   [l['src'].split('/')[-1] for l in log])
 
-            # 14) preserve: 16,000 search index · counts · Pro gating
+            # 14) preserve: 16,070 search index · counts · Pro gating
             pg.evaluate("() => { const M = window.MalPopDE; ['patx','surv','surv2','con','con2'].forEach(k => M.ensureData(k, function(){})); M.loadVocabChunks(function(){}); }")
             pg.wait_for_timeout(3500)
             st = pg.evaluate("""() => {
@@ -361,8 +361,8 @@ def main():
                        pr: M.pronData().items.length,
                        gs: M.gsRefresh().length };
             }""")
-            check('보존: Pro 잠금(비Pro) · Vocab 7,000 · Patterns 5,000 · Survival 3,000 · Regional 400 · Textbook 275 · Glue 200 · Sounds 45 · 검색 16,000',
-                  st['pro'] is False and st['voc'] == 7000 and st['pat'] == 5000 and st['sv'] == 3000 and st['rg'] == 400 and st['tb'] == 275 and st['gw'] == 200 and st['pr'] == 45 and st['gs'] == 16000, st)
+            check('보존: Pro 잠금(비Pro) · Vocab 7,000 · Patterns 5,000 · Survival 3,000 · Regional 400 · Textbook 275 · Glue 200 · Sounds 45 · 검색 16,070',
+                  st['pro'] is False and st['voc'] == 7000 and st['pat'] == 5000 and st['sv'] == 3000 and st['rg'] == 400 and st['tb'] == 275 and st['gw'] == 200 and st['pr'] == 45 and st['gs'] == 16070, st)
 
             # 15) audio responses all 200
             bad_audio = [u for u, s in audio_resp if s not in (200, 206)]
@@ -458,7 +458,7 @@ def main():
                         for cap, im in r:
                             dr.text((x + 4, y + 4), cap, font=font_c, fill=(21, 36, 63)); out.paste(im, (x, y + cap_h)); x += cw + 8
                         y += max(i.height for _, i in r) + cap_h
-                    dr.text((16, y + 8), 'Desktop 1280×900 · MP3-first 1.0x / 0.8x / 0.75x + Web Speech fallback · Pro lock kept · 16,000 search', font=font_c, fill=(21, 36, 63))
+                    dr.text((16, y + 8), 'Desktop 1280×900 · MP3-first 1.0x / 0.8x / 0.75x + Web Speech fallback · Pro lock kept · 16,070 search', font=font_c, fill=(21, 36, 63))
                     out.paste(imd, (16, y + 32)); out.save(a.out)
                     check('proof screenshot saved: ' + a.out, os.path.exists(a.out) and os.path.getsize(a.out) > 100000, os.path.getsize(a.out) if os.path.exists(a.out) else 0)
                 except Exception as e:

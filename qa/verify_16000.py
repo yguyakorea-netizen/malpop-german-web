@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""MalPop German v2.1 — 16,000 local QA (Playwright, mobile 390×844 + desktop 1280×900).
+"""MalPop German v2.1 — 16,070 local QA (Playwright, mobile 390×844 + desktop 1280×900).
 
-16,000-item club: Vocab 7,000 · Patterns 5,000 · Survival 3,000 · Regional 400 · Textbook vs Real 275 · Glue Words 200
-· Sounds 45 · Vibe 50 · Rizz 30 → global search index exactly 16,000 (0 duplicates · 0 empty · 10-language meanings &
+16,070-item club: Vocab 7,000 · Patterns 5,000 · Survival 3,000 · Regional 400 · Textbook vs Real 275 · Glue Words 200
+· Sounds 45 · Vibe 50 · Rizz 30 → global search index exactly 16,070 (0 duplicates · 0 empty · 10-language meanings &
 example translations) · new packs (10 × 100 vocab categories, 10 × 100 survival situations, 1,000 daily patterns)
 · MP3 178 intact · smart voice intact · Pro lock intact · console errors 0 · broken images 0 · overflow 0.
 
@@ -211,9 +211,9 @@ def main():
         pr = d['pr']
         check('Sounds 45 · 5 groups × 9 · 2 examples each · 10-language group names', pr['total'] == 45 and pr['groups'] == 5 and all(n == 9 for n in pr['perGroup'].values()) and pr['uniqId'] == 45 and pr['ex2'] and pr['groupL10'] and pr['fieldsOk'])
         vb = d['vb']; rz = d['rz']
-        check('Vibe 50 (10 × 5, 150 unique levels, casual→polite→formal) + Rizz 30 (3 × 10) intact', vb['total'] == 50 and vb['levels'] == 150 and vb['uniqLevel'] == 150 and vb['orderOk'] and rz['total'] == 30 and rz['uniqId'] == 30 and rz['grpL10'] and rz['fieldsOk'], (vb['total'], rz['total']))
-        check('Global search index = 16,000 items (45 + 7,000 + 50 + 30 + 5,000 + 3,000 + 400 + 275 + 200)',
-              d['gs'] == 16000 and d['gsByKey'] == {'pron': 45, 'vocab': 7000, 'vibe': 50, 'rizz': 30, 'patterns': 5000, 'survival': 3000, 'regional': 400, 'textbook': 275, 'connectors': 200}, (d['gs'], d['gsByKey']))
+        check('Vibe 50 (10 × 5, 150 unique levels, casual→polite→formal) + Rizz 100 (cute 34 · smooth 33 · classy 33) intact', vb['total'] == 50 and vb['levels'] == 150 and vb['uniqLevel'] == 150 and vb['orderOk'] and rz['total'] == 100 and rz['uniqId'] == 100 and rz['grpL10'] and rz['fieldsOk'], (vb['total'], rz['total']))
+        check('Global search index = 16,070 items (45 + 7,000 + 50 + 100 + 5,000 + 3,000 + 400 + 275 + 200)',
+              d['gs'] == 16070 and d['gsByKey'] == {'pron': 45, 'vocab': 7000, 'vibe': 50, 'rizz': 100, 'patterns': 5000, 'survival': 3000, 'regional': 400, 'textbook': 275, 'connectors': 200}, (d['gs'], d['gsByKey']))
 
         # ── static SEO / labels ──
         seo = page.evaluate('''() => ({
@@ -236,10 +236,10 @@ def main():
             themeColor: (document.querySelector('meta[name="theme-color"]') || {}).content || ''
         })''')
         check('Canonical + og:image (=?v=16000) + twitter:image use de.malpop.com · 1200×630 og-card.png', seo['canonical'] == 'https://de.malpop.com/' and seo['ogImg'] == 'https://de.malpop.com/assets/og-card.png?v=16000' and seo['twImg'] == 'https://de.malpop.com/assets/og-card.png?v=16000')
-        check('Meta / og descriptions carry v2.0 · 16,000 · 7,000 · 5,000 · 3,000', all(x in seo['desc'] for x in ['16,000', '7,000', '5,000', '3,000']) and all(x in seo['ogDesc'] for x in ['16,000', '7,000', '5,000', '3,000']) and '13,000' not in seo['desc'] and '13,000' not in seo['ogDesc'])
+        check('Meta / og descriptions carry v2.0 · 16,070 · 7,000 · 5,000 · 3,000', all(x in seo['desc'] for x in ['16,070', '7,000', '5,000', '3,000']) and all(x in seo['ogDesc'] for x in ['16,070', '7,000', '5,000', '3,000']) and '13,000' not in seo['desc'] and '13,000' not in seo['ogDesc'])
         check('notranslate (google meta · html translate=no) · ← MalPop hub · de.malpop.com live bar', seo['google'] == 'notranslate' and seo['htmlTranslate'] == 'no' and 'notranslate' in seo['htmlClass'] and seo['hub'] == 'https://malpop.com/')
         check('9 tabs with live counts: 45 · 7,000 · 50 · 5,000 · 3,000 · 400 · 275 · 200', len(seo['tabs']) == 9 and all(x in ' | '.join(seo['tabs']) for x in ['45', '7,000', '50', '5,000', '3,000', '400', '275', '200']) and '(6,000)' not in ' | '.join(seo['tabs']) and '(4,000)' not in ' | '.join(seo['tabs']), seo['tabs'])
-        check('Hero subtitle shows live counts (45 · 7,000 · 50 · 30 · 5,000 · 3,000 · 400 · 275 · 200 · 16,000)', all(x in seo['hero'] for x in ['45', '7,000', '50', '30', '5,000', '3,000', '400', '275', '200', '16,000']), seo['hero'])
+        check('Hero subtitle shows live counts (45 · 7,000 · 50 · 100 · 5,000 · 3,000 · 400 · 275 · 200 · 16,070)', all(x in seo['hero'] for x in ['45', '7,000', '50', '100', '5,000', '3,000', '400', '275', '200', '16,070']), seo['hero'])
         check('10 learner UI languages in order en·ko·ja·zh·es·vi·th·fr·id·pt', seo['langBtns'] == L10, seo['langBtns'])
         check('3D German-flag Malpopi logo + 🚨 tel: 112 · 110 emergency bar present', 'handflag-german' in seo['logo'] and 'tel:112' in seo['tel'] and 'tel:110' in seo['tel'], seo['tel'])
 
@@ -291,7 +291,7 @@ def main():
         # ── Global search ──
         page.click('#gSearchBtn'); page.wait_for_timeout(400)
         gsm = page.evaluate('''() => ({ vis: !document.querySelector('#gSearchModal').hidden, meta: document.querySelector('#gsMeta').textContent })''')
-        check('Global search modal opens · total count shows 16,000 items searchable', gsm['vis'] and '16,000' in gsm['meta'], gsm)
+        check('Global search modal opens · total count shows 16,070 items searchable', gsm['vis'] and '16,070' in gsm['meta'], gsm)
         page.fill('#gSearchInput', 'Hund'); page.wait_for_timeout(500)
         gsr = page.evaluate('''() => ({ meta: document.querySelector('#gsMeta').textContent, groups: Array.from(document.querySelectorAll('.gs-group')).map(x => x.getAttribute('data-gs-group')), vocabHits: document.querySelectorAll('.gs-group[data-gs-group="vocab"] .gs-item').length })''')
         check('Search "Hund" → vocab group hits', gsr['vocabHits'] >= 1 and 'vocab' in gsr['groups'], gsr)
@@ -336,7 +336,7 @@ def main():
             dp.click('#tab-' + tab); dp.wait_for_timeout(1200)
         dp.click('#tab-vocab'); dp.wait_for_timeout(600)
         dinfo = dp.evaluate('''() => ({ gs: window.MalPopDE.gsIndex().length, tabs: Array.from(document.querySelectorAll('.mode-tab')).map(x => x.textContent.trim()), hero: document.querySelector('#heroSub').textContent, sw: document.documentElement.scrollWidth, iw: window.innerWidth, imgs: Array.from(document.images).filter(i => i.getAttribute('src') && (!i.complete || i.naturalWidth === 0)).length })''')
-        check('Desktop 1280: search index 16,000 · tabs show 7,000 / 5,000 / 3,000 / 400 / 275 / 200 · no overflow · 0 broken images', dinfo['gs'] == 16000 and all(x in ' | '.join(dinfo['tabs']) for x in ['7,000', '5,000', '3,000', '400', '275', '200']) and dinfo['sw'] <= dinfo['iw'] + 1 and dinfo['imgs'] == 0, dinfo)
+        check('Desktop 1280: search index 16,070 · tabs show 7,000 / 5,000 / 3,000 / 400 / 275 / 200 · no overflow · 0 broken images', dinfo['gs'] == 16070 and all(x in ' | '.join(dinfo['tabs']) for x in ['7,000', '5,000', '3,000', '400', '275', '200']) and dinfo['sw'] <= dinfo['iw'] + 1 and dinfo['imgs'] == 0, dinfo)
         check('Desktop 1280: zero console errors · zero page errors', len(dconsole) == 0 and len(dpage) == 0, (dconsole[:3], dpage[:3]))
         dctx.close()
         browser.close()
