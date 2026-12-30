@@ -4,7 +4,7 @@
    data-patterns.js + data-patterns-ext.js + data-patterns-ext2.js (5,000 = 4 levels · 2 examples each) · data-survival.js + data-survival-pack2.js + data-survival-ext2.js + data-survival-ext3.js (3,000 · 29 situations) ·
    data-regional.js + data-regional-2.js (400 · AT/CH/BY) · data-textbook.js + data-textbook-2.js (275) · data-connectors-100.js + data-connectors-pack2.js (200, lazy) ·
    16,000 searchable items in total (45 + 7,000 + 50 + 30 + 5,000 + 3,000 + 400 + 275 + 200).
-   TTS: v2.7 MP3-first — 158 free-sample clips (audio/sample/*.mp3 · 24 kHz mono 48 kbps · loudnorm −16 LUFS · Sulafat) for first-exposure Sounds/Vocab/Survival/Patterns/Vibe/Rizz/Regional/Textbook/Glue cards (playbackRate 1.0x / 0.8x / 0.75x) → Web Speech API fallback (de-DE / de-AT / de-CH smart voice picker + 10 UI-locale voices for hands-free meanings). */
+   TTS: v2.7 MP3-first — 178 free-sample clips (audio/sample/*.mp3 · 24 kHz mono 48 kbps · loudnorm −16 LUFS · Sulafat) for first-exposure Sounds/Vocab/Survival/Patterns/Vibe/Rizz/Regional/Textbook/Glue cards (playbackRate 1.0x / 0.8x / 0.75x) → Web Speech API fallback (de-DE / de-AT / de-CH smart voice picker + 10 UI-locale voices for hands-free meanings). */
 (function () {
   'use strict';
 
@@ -355,7 +355,7 @@
   "tabHumor": "😂 Humor ({hm})",
   "tabLiteral": "🔄 Natural ({lt})",
   "tabConnectors": "🔗 Glue Words ({gw})",
-  "bizTitle": "Business English — {bz} lines",
+  "bizTitle": "Business German — {bz} lines",
   "bizSub": "Email & messages, meetings & presentations, scheduling & requests, negotiation & titles — 5 categories × 28. Listen, save and review.",
   "bizTipTag": "How to use it",
   "proNoteBusiness": "PRO business lines ({bzP} of {bz}) open with MalPop Pro. The {bzS} SAMPLE lines (4 per category) are open right now.",
@@ -367,9 +367,9 @@
   "humNunchi": "Nunchi tip",
   "proNoteHumor": "PRO humor cards ({hmP} of {hm}) open with MalPop Pro. The {hmS} SAMPLE cards (5 per category) are open right now.",
   "litTitle": "Literal → Natural — {lt} pairs",
-  "litSub": "❌ literal or textbook English → ✅ the natural English natives actually use, with a one-line reason.",
+  "litSub": "❌ literal or textbook German → ✅ the natural German natives actually use, with a one-line reason.",
   "litWrong": "Literal (awkward)",
-  "litRight": "Natural English",
+  "litRight": "Natural German",
   "litWhy": "Why",
   "litCount": "{n} pairs",
   "litCountOne": "1 pair",
@@ -4367,7 +4367,27 @@
     "hast du / haben Sie": "audio/sample/gw-061.mp3",
     "Hast du einen Stift? · Haben Sie einen Stift?": "audio/sample/gw-061-ex.mp3",
     "zuerst": "audio/sample/gw-081.mp3",
-    "Zuerst lass mich erklären.": "audio/sample/gw-081-ex.mp3"
+    "Zuerst lass mich erklären.": "audio/sample/gw-081-ex.mp3",
+    "also": "audio/sample/gw-002.mp3",
+    "Es regnet, also bleiben wir zu Hause.": "audio/sample/gw-002-ex.mp3",
+    "deshalb": "audio/sample/gw-003.mp3",
+    "Der Zug fiel aus, deshalb nahm ich ein Taxi.": "audio/sample/gw-003-ex.mp3",
+    "sehr": "audio/sample/gw-022.mp3",
+    "Sie ist sehr freundlich.": "audio/sample/gw-022-ex.mp3",
+    "total": "audio/sample/gw-023.mp3",
+    "Das ist total interessant!": "audio/sample/gw-023-ex.mp3",
+    "mal": "audio/sample/gw-042.mp3",
+    "Schau mal her.": "audio/sample/gw-042-ex.mp3",
+    "halt": "audio/sample/gw-043.mp3",
+    "Das ist halt so.": "audio/sample/gw-043-ex.mp3",
+    "bist du / sind Sie": "audio/sample/gw-062.mp3",
+    "Bist du fertig? · Sind Sie fertig?": "audio/sample/gw-062-ex.mp3",
+    "kannst du / können Sie": "audio/sample/gw-063.mp3",
+    "Kannst du helfen? · Können Sie helfen?": "audio/sample/gw-063-ex.mp3",
+    "dann": "audio/sample/gw-082.mp3",
+    "Dann gehen wir ins Museum.": "audio/sample/gw-082-ex.mp3",
+    "danach": "audio/sample/gw-083.mp3",
+    "Danach trinken wir einen Kaffee.": "audio/sample/gw-083-ex.mp3",
   };
   var sampleAudio = { el: null, token: 0, playing: null, last: null };
   function sampleAudioFile(text) {
@@ -5082,7 +5102,7 @@
     if (left > 0) { btn.hidden = false; btn.textContent = fmt('survMore', { n: left }); }
     else btn.hidden = true;
   }
-  /* ── 💼 Business English ── */
+  /* ── 💼 Business German ── */
   function bizFiltered() {
     var items = businessData().items;
     if (state.bzCat === 'all') return items;

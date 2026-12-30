@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""MalPop German — free-sample native MP3 QA (audio/sample/*.mp3 · 158 files · MP3-first playback).
+"""MalPop German — free-sample native MP3 QA (audio/sample/*.mp3 · 178 files · MP3-first playback).
 
 Covers the v2.7 audio upgrade (local or --live):
-  • every audio/sample/*.mp3 in the map (window.MalPopDE.sampleAudioMap · 158) is HTTP 200 · > 800 B
-  • sampleAudioFile resolves all 159 manifest keys (1 shared key: "Einen Kaffee, bitte.")
+  • every audio/sample/*.mp3 in the map (window.MalPopDE.sampleAudioMap · 178) is HTTP 200 · > 800 B
+  • sampleAudioFile resolves all 179 manifest keys (1 shared key: "Einen Kaffee, bitte.")
   • speak(): MP3 first with playbackRate 1.0x / 0.8x / 0.75x → speechSynthesis fallback for unmapped text
   • UI: Sounds (detail word + example + tile) · Vocab (word + example) · Survival (🔊 / 🐢 0.8x / 🔁 3x 1.0→0.8→1.0)
         Patterns · Vibe (polite → casual) · Rizz · Regional (us + other) · Textbook (textbook + real) · Glue (word + example)
@@ -28,7 +28,7 @@ MAN = json.load(open(os.path.join(HERE, 'sample_mp3_manifest.json'), encoding='u
 ROWS = MAN['rows']
 UNIQ = [r for r in ROWS if r['id'] == r['owner']]
 KEYS = sorted({r['key'] for r in ROWS})
-assert len(ROWS) == 159 and len(UNIQ) == 158 and len(KEYS) == 158
+assert len(ROWS) == 179 and len(UNIQ) == 178 and len(KEYS) == 178
 
 results = []
 
@@ -98,7 +98,7 @@ def http_check(base, label):
             if r.status != 200 or len(b) < 800: bad.append((c['file'], r.status, len(b)))
         except Exception as e:
             bad.append((c['file'], str(e)[:40]))
-    check('%s: 158 sample MP3 HTTP 200 (audio/sample/*.mp3)' % label, len(bad) == 0, bad[:5])
+    check('%s: 178 sample MP3 HTTP 200 (audio/sample/*.mp3)' % label, len(bad) == 0, bad[:5])
 
 
 def main():
@@ -115,11 +115,11 @@ def main():
     if live:
         base = LIVE
         http_check(LIVE, 'LIVE')
-        app = urllib.request.urlopen(LIVE + 'app.js?v=20261230de16', timeout=20).read().decode('utf-8', 'ignore')
+        app = urllib.request.urlopen(LIVE + 'app.js?v=20261230deglue', timeout=20).read().decode('utf-8', 'ignore')
         idx = urllib.request.urlopen(LIVE + '?qa=' + str(int(time.time())), timeout=20).read().decode('utf-8', 'ignore')
-        check('LIVE: app.js?v=20261230de16 · SAMPLE_AUDIO_MAP 158 · index.html cache-bust',
-              'app.js?v=20261230de16' in idx and app.count('audio/sample/') >= 158 and 'SAMPLE_AUDIO_MAP' in app,
-              [app.count('audio/sample/'), 'app.js?v=20261230de16' in idx])
+        check('LIVE: app.js?v=20261230deglue · SAMPLE_AUDIO_MAP 178 · index.html cache-bust',
+              'app.js?v=20261230deglue' in idx and app.count('audio/sample/') >= 178 and 'SAMPLE_AUDIO_MAP' in app,
+              [app.count('audio/sample/'), 'app.js?v=20261230deglue' in idx])
     else:
         srv, port = start_server()
         base = 'http://127.0.0.1:%d/' % port
@@ -148,11 +148,11 @@ def main():
               appSrc: (document.querySelector('script[src*="app.js"]') || {}).getAttribute ? document.querySelector('script[src*="app.js"]').getAttribute('src') : '',
               pro: window.MalPopDE ? window.MalPopDE.isPro() : null
             })""")
-            check('API: MalPopDE.sampleAudioMap 158 · app.js?v=20261230de16 · Pro locked (false)',
-                  info['hasDE'] and info['map'] == 158 and info['appSrc'] == 'app.js?v=20261230de16' and info['pro'] is False, info)
+            check('API: MalPopDE.sampleAudioMap 178 · app.js?v=20261230deglue · Pro locked (false)',
+                  info['hasDE'] and info['map'] == 178 and info['appSrc'] == 'app.js?v=20261230deglue' and info['pro'] is False, info)
 
             miss = pg.evaluate("""(keys) => { const out = []; for (const k of keys) { if (!window.MalPopDE.sampleAudioFile(k)) out.push(k); } return out; }""", KEYS)
-            check('API: sampleAudioFile resolves all 159 manifest keys (158 unique files)', len(miss) == 0, miss[:8])
+            check('API: sampleAudioFile resolves all 179 manifest keys (178 unique files)', len(miss) == 0, miss[:8])
 
             # 3) speak(): MP3 1.0x / 0.8x / 0.75x
             pg.evaluate("() => { window.__audioLog.length = 0; window.__ttsLog.length = 0; }")
@@ -451,7 +451,7 @@ def main():
                     H = hdr + sum(max(i.height for _, i in r) + cap_h for r in rows) + imd.height + 78
                     out = Image.new('RGB', (W, H), (251, 245, 234)); dr = ImageDraw.Draw(out)
                     dr.rectangle([0, 0, W, 40], fill=(21, 36, 63))
-                    dr.text((14, 7), 'de.malpop.com · LIVE · v2.7 sample MP3 · 158 files · 159 keys · Sulafat 24k/48k −16 LUFS', font=font_s, fill=(251, 245, 234))
+                    dr.text((14, 7), 'de.malpop.com · LIVE · v2.7 sample MP3 · 178 files · 179 keys · Sulafat 24k/48k −16 LUFS', font=font_s, fill=(251, 245, 234))
                     y = hdr
                     for r in rows:
                         x = 8

@@ -5,7 +5,7 @@
 16,000-item club: Vocab 7,000 · Patterns 5,000 · Survival 3,000 · Regional 400 · Textbook vs Real 275 · Glue Words 200
 · Sounds 45 · Vibe 50 · Rizz 30 → global search index exactly 16,000 (0 duplicates · 0 empty · 10-language meanings &
 example translations) · new packs (10 × 100 vocab categories, 10 × 100 survival situations, 1,000 daily patterns)
-· MP3 158 intact · smart voice intact · Pro lock intact · console errors 0 · broken images 0 · overflow 0.
+· MP3 178 intact · smart voice intact · Pro lock intact · console errors 0 · broken images 0 · overflow 0.
 
 Usage: python3 qa/verify_16000.py [--report qa/out/report_16000.txt]
 """
