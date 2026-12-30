@@ -8,7 +8,7 @@ intercepted in the browser and aborted (counted, not fetched) — 0 Class B tran
 A. repo  : audio/sample still exactly 378 MP3 (0 new repo MP3 · no audio/b2/) · SAMPLE_AUDIO_MAP 378 keys ·
            B2_AUDIO_MAP 2,720 keys / 2,720 unique ids (Survival 1,250 + Patterns 1,250 + Rizz 70 + Vibe 150) /
            0 overlap with the sample map · audio/b2_map.json mirror (2,720 keys · survival 1,250) · legacy keys
-           intact · 1호기 · 2호기 · 3호기 anchors mapped · index.html app.js?v=20261230b2pro2720 +
+           intact · 1호기 · 2호기 · 3호기 anchors mapped · index.html app.js?v=20261231polish4 +
            styles.css?v=20261230btn + id="vipPass" + privacy.html
 B. http  : all 378 repo-local sample MP3 → 200 (localhost)
 C. js    : sampleAudioFile() = repo-local first → B2 URL second → null (smart TTS) third
@@ -36,7 +36,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = 'app.js?v=20261230b2pro2720'
+VER = 'app.js?v=20261231polish4'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/german/audio/b2/'
 PRO_KEY = 'malpop_de_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})

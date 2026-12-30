@@ -354,7 +354,7 @@
   "vocLoading": "Loading words…",
   "tabBusiness": "💼 Business ({bz})",
   "tabHumor": "😂 Humor ({hm})",
-  "tabLiteral": "🔄 Natural ({lt})",
+  "tabLiteral": "🔄 Literal→Natural ({lt})",
   "tabConnectors": "🔗 Glue Words ({gw})",
   "bizTitle": "Business German — {bz} lines",
   "bizSub": "Email & messages, meetings & presentations, scheduling & requests, negotiation & titles — 5 categories × 28. Listen, save and review.",
@@ -7930,7 +7930,7 @@
       '</div>' +
       '<div class="tip-box"><span class="tip-tag">' + esc(t('noteTag')) + '</span><p class="notranslate" lang="de" translate="no">' + esc(it.note) + '</p></div>' +
       '<div class="actions">' +
-        '<button class="act act-soft" type="button" data-speak="' + esc(it.textbook) + '" data-lang="de-DE" data-rate="0.8" data-pulse="1">🐢 0.8x</button>' +
+        '<button class="act act-soft" type="button" data-speak="' + esc(it.real) + '" data-lang="de-DE" data-rate="0.8" data-pulse="1">🐢 0.8x</button>' +
         '<button class="act act-loop" type="button" data-loop3="' + esc(it.real) + '" aria-label="' + esc(t('loop3Aria')) + '">' + esc(t('loop3')) + '</button>' +
         srsBtnHTML('tb:' + it.id) +
       '</div>' +
