@@ -1,11 +1,11 @@
 /* MalPop German v2.1 — app logic
    Pure vanilla JS. No external requests, no CDN (Web Speech API only).
-   Data files: data-pron.js (45) · data-vocab.js + 9 lazy chunks (7,000 · 35 categories) · data-vibe.js (50) · data-rizz.js (30) ·
+   Data files: data-pron.js (45) · data-vocab.js + 9 lazy chunks (7,000 · 35 categories) · data-vibe.js (50) + data-vibe-2.js (+50 → 100) · data-rizz.js (30) + data-rizz-ext.js (+70 → 100) ·
    data-patterns.js + data-patterns-ext.js + data-patterns-ext2.js (5,000 = 4 levels · 2 examples each) · data-survival.js + data-survival-pack2.js + data-survival-ext2.js + data-survival-ext3.js (3,000 · 29 situations) ·
    data-regional.js + data-regional-2.js (400 · AT/CH/BY) · data-textbook.js + data-textbook-2.js (275) · data-connectors-100.js + data-connectors-pack2.js (200, lazy) ·
-   16,070 searchable items in total (45 + 7,000 + 50 + 100 + 5,000 + 3,000 + 400 + 275 + 200).
+   16,120 searchable items in total (45 + 7,000 + 100 + 100 + 5,000 + 3,000 + 400 + 275 + 200).
    TTS: v2.7b MP3-first — 378 free-sample clips (audio/sample/*.mp3 · 24 kHz mono 48 kbps · loudnorm −16 LUFS · Sulafat) = 178 (v2.7) + 200 core-200 (Survival 100 · Patterns 100) for first-exposure Sounds/Vocab/Survival/Patterns/Vibe/Rizz/Regional/Textbook/Glue cards (playbackRate 1.0x / 0.8x / 0.75x) → Web Speech API fallback (de-DE / de-AT / de-CH smart voice picker + 10 UI-locale voices for hands-free meanings).
-   +1,500 PRO clips (2026-12-30 · 1호기 500 + 2호기 1,000) live on Backblaze B2 → see B2_AUDIO_MAP below (local audio/sample first → B2 stream → TTS). */
+   +1,720 PRO clips (2026-12-30 · 1호기 500 + 2호기 1,000 + 3호기 70 Rizz + 4호기 150 Vibe) live on Backblaze B2 → see B2_AUDIO_MAP below (local audio/sample first → B2 stream → TTS). */
 (function () {
   'use strict';
 
@@ -4604,16 +4604,17 @@
     "Sprichst du Englisch?": "audio/sample/pt-b-22-ex1.mp3"
   };
   var sampleAudio = { el: null, token: 0, playing: null, last: null };
-  /* ═══════════════ ☁️ Backblaze B2 PRO MP3 index (german/audio/b2/<id>.mp3 · 1,500 clips · 2026-12-30 · de-DE-KatjaNeural · edge-tts)
+  /* ═══════════════ ☁️ Backblaze B2 PRO MP3 index (german/audio/b2/<id>.mp3 · 1,720 clips · 2026-12-30 · de-DE-KatjaNeural · edge-tts)
      1호기 500: Survival 250 (29 situations round-robin · sv-airport-07 … sv-paperwork-014)
        + Patterns 250 (125 patterns: beginner pt-b-23 … pt-b-54 · travel pt-t-23 … pt-t-62 · polite pt-p-22 … pt-p-53 · daily pt-d-1 … pt-d-31).
      2호기 1,000: Survival 500 (next PRO round-robin of all 29 situations: sv-airport-16 … sv-shopping-036)
        + Patterns 500 (250 patterns: beginner pt-b-55 … pt-b-118 · travel pt-t-63 … pt-t-137 · polite pt-p-54 … pt-p-115 · daily pt-d-32 … pt-d-93).
      Streamed from the public Backblaze B2 bucket `malpop-audio`:
      https://f004.backblazeb2.com/file/malpop-audio/german/audio/b2/<id>.mp3 (CORS + Range enabled · audio/mpeg).
-     Playback order: repo-local audio/sample/*.mp3 (SAMPLE_AUDIO_MAP · 378 clips) FIRST → B2 stream (this map · 1,570 clips) → smart de-DE TTS.
-     Mirror of audio/b2_map.json (1,570 keys). ═══════════════
-     +70 Rizz extension clips (2026-12-30 · rz-cute-11 … rz2-146 · same site voice · edge-tts · B2 malpop-audio/<prefix>audio/b2/). ═══════════════ */
+     Playback order: repo-local audio/sample/*.mp3 (SAMPLE_AUDIO_MAP · 378 clips) FIRST → B2 stream (this map · 1,720 clips) → smart de-DE TTS.
+     Mirror of audio/b2_map.json (1,720 keys). ═══════════════
+     +70 Rizz extension clips (2026-12-30 · rz-cute-11 … rz2-146 · same site voice · edge-tts · B2 malpop-audio/<prefix>audio/b2/).
+     4호기 150: 🌡️ Vibe +150 (data-vibe-2.js vb-family-01 … vb-online-05 — 10 new categories × 5 sets · casual/polite/formal · 10 SAMPLE / 40 PRO sets · all lines · same site voice · edge-tts). ═══════════════ */
   var B2_AUDIO_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/german/';
   var B2_AUDIO_DIR = 'audio/b2/';
   var B2_AUDIO_MAP = {
@@ -6186,7 +6187,157 @@
     "Ihr Blick ist sehr ausdrucksstark.": "rz-classy-30",
     "Ich würde mich freuen, Sie nächste Woche wiederzusehen.": "rz-classy-31",
     "Sie haben diesem Treffen eine angenehme Energie gegeben.": "rz-classy-32",
-    "Vielen Dank für dieses bereichernde Gespräch.": "rz-classy-33"
+    "Vielen Dank für dieses bereichernde Gespräch.": "rz-classy-33",
+    "Gibst du mir mal das Salz rüber?": "vb-family-01-cas",
+    "Könntest du mir bitte das Salz geben?": "vb-family-01-pol",
+    "Würden Sie mir bitte das Salz reichen?": "vb-family-01-for",
+    "Mama, ich komm heute später heim.": "vb-family-02-cas",
+    "Mama, ich werde heute etwas später nach Hause kommen.": "vb-family-02-pol",
+    "Ich möchte Ihnen mitteilen, dass ich heute erst später nach Hause komme.": "vb-family-02-for",
+    "Danke für das Geschenk, Tante Mia!": "vb-family-03-cas",
+    "Vielen Dank für das schöne Geschenk, Tante Mia.": "vb-family-03-pol",
+    "Ich möchte Ihnen herzlich für das Geschenk danken.": "vb-family-03-for",
+    "Kannst du am Samstag auf die Kinder aufpassen?": "vb-family-04-cas",
+    "Könntest du am Samstag bitte auf die Kinder aufpassen?": "vb-family-04-pol",
+    "Wären Sie so freundlich, am Samstag auf die Kinder aufzupassen?": "vb-family-04-for",
+    "Kommt ihr am Sonntag zum Essen?": "vb-family-05-cas",
+    "Wir würden uns freuen, wenn ihr am Sonntag zum Essen kommt.": "vb-family-05-pol",
+    "Wir laden Sie herzlich zum Abendessen am Sonntag ein.": "vb-family-05-for",
+    "Hey, hast du mal kurz einen Bohrer für mich?": "vb-neighbor-01-cas",
+    "Entschuldigung, könnten Sie mir kurz einen Bohrer leihen?": "vb-neighbor-01-pol",
+    "Wären Sie so freundlich, mir Ihren Bohrer für kurze Zeit zu leihen?": "vb-neighbor-01-for",
+    "Ich hab dein Paket angenommen, ist bei mir.": "vb-neighbor-02-cas",
+    "Ihr Paket ist angekommen, ich habe es für Sie angenommen.": "vb-neighbor-02-pol",
+    "Ihr Paket wurde bei mir abgegeben; ich habe es selbstverständlich aufbewahrt.": "vb-neighbor-02-for",
+    "Kommst du mal auf einen Kaffee rüber?": "vb-neighbor-03-cas",
+    "Möchten Sie nicht einmal auf einen Kaffee vorbeikommen?": "vb-neighbor-03-pol",
+    "Ich würde mich freuen, Sie einmal zu einem Kaffee bei uns begrüßen zu dürfen.": "vb-neighbor-03-for",
+    "Gießt du mir im Urlaub die Blumen?": "vb-neighbor-04-cas",
+    "Könnten Sie in meinem Urlaub die Blumen gießen?": "vb-neighbor-04-pol",
+    "Wären Sie so freundlich, während meines Urlaubs meine Blumen zu gießen?": "vb-neighbor-04-for",
+    "Dir auch ein schönes Wochenende, bis Montag!": "vb-neighbor-05-cas",
+    "Ich wünsche Ihnen ein schönes Wochenende!": "vb-neighbor-05-pol",
+    "Ich wünsche Ihnen ein erholsames Wochenende und einen angenehmen Start in die neue Woche.": "vb-neighbor-05-for",
+    "Was kostet das hier denn?": "vb-shopping-01-cas",
+    "Könnten Sie mir bitte sagen, was das kostet?": "vb-shopping-01-pol",
+    "Dürfte ich Sie fragen, wie viel dieser Artikel kostet?": "vb-shopping-01-for",
+    "Habt ihr das auch in größer?": "vb-shopping-02-cas",
+    "Haben Sie dieses Kleidungsstück auch in einer anderen Größe?": "vb-shopping-02-pol",
+    "Würden Sie nachsehen, ob es diesen Artikel in einer weiteren Größe gibt?": "vb-shopping-02-for",
+    "Kann ich das mal anprobieren?": "vb-shopping-03-cas",
+    "Könnte ich das bitte einmal anprobieren?": "vb-shopping-03-pol",
+    "Darf ich diesen Artikel zur Anprobe in die Kabine mitnehmen?": "vb-shopping-03-for",
+    "Kannst du am Preis noch was machen?": "vb-shopping-04-cas",
+    "Wäre beim Preis eventuell noch etwas möglich?": "vb-shopping-04-pol",
+    "Ich würde gern fragen, ob ein Nachlass auf den Preis möglich wäre.": "vb-shopping-04-for",
+    "Ich guck mich nur um, danke.": "vb-shopping-05-cas",
+    "Vielen Dank, ich schaue mich nur ein wenig um.": "vb-shopping-05-pol",
+    "Vielen Dank, ich möchte mich vorerst nur informieren.": "vb-shopping-05-for",
+    "Entschuldige, wie komme ich zur Altstadt?": "vb-travel-01-cas",
+    "Entschuldigung, könnten Sie mir sagen, wie ich zur Altstadt komme?": "vb-travel-01-pol",
+    "Entschuldigen Sie, würden Sie mir freundlicherweise den Weg zur Altstadt beschreiben?": "vb-travel-01-for",
+    "Na, bist du auch auf Tour hier?": "vb-travel-02-cas",
+    "Sind Sie auch von weit her angereist?": "vb-travel-02-pol",
+    "Darf ich fragen, ob Sie ebenfalls privat oder geschäftlich reisen?": "vb-travel-02-for",
+    "Einmal die Bratwurst mit Brötchen, bitte.": "vb-travel-03-cas",
+    "Ich hätte gern einmal die Bratwurst mit Brötchen, bitte.": "vb-travel-03-pol",
+    "Ich wünsche bitte eine Portion Bratwurst mit Brötchen.": "vb-travel-03-for",
+    "Kann ich mein Handy hier kurz laden?": "vb-travel-04-cas",
+    "Könnte ich mein Handy hier bitte kurz aufladen?": "vb-travel-04-pol",
+    "Würden Sie mir erlauben, mein Mobiltelefon hier kurz aufzuladen?": "vb-travel-04-for",
+    "War super mit euch, bis bald!": "vb-travel-05-cas",
+    "Es war sehr schön mit Ihnen, auf Wiedersehen!": "vb-travel-05-pol",
+    "Es war mir ein Vergnügen; ich wünsche Ihnen noch eine angenehme Reise.": "vb-travel-05-for",
+    "Ich hab echt üble Kopfschmerzen.": "vb-health-01-cas",
+    "Ich habe leider ziemlich starke Kopfschmerzen.": "vb-health-01-pol",
+    "Ich leide seit heute Morgen unter Kopfschmerzen.": "vb-health-01-for",
+    "Ich bin krank, ich bleib heute zu Hause.": "vb-health-02-cas",
+    "Ich fühle mich nicht gut und bleibe heute zu Hause.": "vb-health-02-pol",
+    "Ich muss mich für heute krankmelden und bitte um Ihr Verständnis.": "vb-health-02-for",
+    "Hast du was gegen Husten?": "vb-health-03-cas",
+    "Könnten Sie mir etwas gegen Husten empfehlen?": "vb-health-03-pol",
+    "Ich bitte um eine Empfehlung für ein Mittel gegen meinen Husten.": "vb-health-03-for",
+    "Ruh dich mal aus, du siehst müde aus.": "vb-health-04-cas",
+    "Sie sollten sich einmal ausruhen, Sie sehen müde aus.": "vb-health-04-pol",
+    "Ich empfehle Ihnen, sich ausgiebig zu erholen, Sie wirken erschöpft.": "vb-health-04-for",
+    "Mir geht's wieder echt gut!": "vb-health-05-cas",
+    "Mir geht es wieder deutlich besser, vielen Dank.": "vb-health-05-pol",
+    "Ich fühle mich inzwischen wieder wesentlich besser, vielen Dank für Ihre Fürsorge.": "vb-health-05-for",
+    "Da bin ich echt anderer Meinung.": "vb-opinion-01-cas",
+    "Da bin ich etwas anderer Meinung.": "vb-opinion-01-pol",
+    "Ich muss Ihnen in diesem Punkt leider widersprechen.": "vb-opinion-01-for",
+    "Coole Idee, ich bin dabei!": "vb-opinion-02-cas",
+    "Die Idee gefällt mir sehr gut.": "vb-opinion-02-pol",
+    "Ihre Idee finde ich überaus überzeugend.": "vb-opinion-02-for",
+    "Ich hab da echt keine Ahnung, ehrlich gesagt.": "vb-opinion-03-cas",
+    "Ich bin mir da noch nicht ganz sicher.": "vb-opinion-03-pol",
+    "Ich bin mir in dieser Frage noch nicht völlig gewiss.": "vb-opinion-03-for",
+    "Der Film war echt der Hammer!": "vb-opinion-04-cas",
+    "Der Film hat mir wirklich gut gefallen.": "vb-opinion-04-pol",
+    "Der Film hat bei mir einen nachhaltigen Eindruck hinterlassen.": "vb-opinion-04-for",
+    "Guter Punkt, da stimme ich dir zu!": "vb-opinion-05-cas",
+    "Das ist ein sehr guter Punkt, da stimme ich Ihnen zu.": "vb-opinion-05-pol",
+    "Dieser Einwand ist berechtigt; ich teile Ihre Einschätzung.": "vb-opinion-05-for",
+    "Kommst du am Samstag zu meiner Party?": "vb-invitation-01-cas",
+    "Hast du am Samstag Lust auf meine Party?": "vb-invitation-01-pol",
+    "Ich würde mich freuen, Sie zu meiner Feier am Samstag einladen zu dürfen.": "vb-invitation-01-for",
+    "Wollen wir mittags zusammen was essen gehen?": "vb-invitation-02-cas",
+    "Hätten Sie Lust, gemeinsam mit mir zu Mittag zu essen?": "vb-invitation-02-pol",
+    "Darf ich Sie zu einem gemeinsamen Mittagessen einladen?": "vb-invitation-02-for",
+    "Na klar, ich bin dabei!": "vb-invitation-03-cas",
+    "Sehr gern, vielen Dank für die Einladung.": "vb-invitation-03-pol",
+    "Ich nehme die Einladung mit großem Vergnügen an.": "vb-invitation-03-for",
+    "Schade, ich kann leider nicht.": "vb-invitation-04-cas",
+    "Vielen Dank für die Einladung, leider kann ich nicht kommen.": "vb-invitation-04-pol",
+    "Ich danke Ihnen verbindlich für die Einladung, muss jedoch mit Bedauern absagen.": "vb-invitation-04-for",
+    "Darf ich meinen Freund mitbringen?": "vb-invitation-05-cas",
+    "Wäre es in Ordnung, wenn ich jemanden mitbringe?": "vb-invitation-05-pol",
+    "Gestatten Sie, dass ich meine Begleitung mitbringe?": "vb-invitation-05-for",
+    "Das schmeckt echt mega, wow!": "vb-compliment-01-cas",
+    "Das Essen schmeckt hervorragend, vielen Dank.": "vb-compliment-01-pol",
+    "Ich möchte Ihnen sagen, dass das Mahl ausgezeichnet war.": "vb-compliment-01-for",
+    "Super gemacht, das war echt stark!": "vb-compliment-02-cas",
+    "Das haben Sie wirklich sehr gut gemacht.": "vb-compliment-02-pol",
+    "Ich möchte Ihnen meine Anerkennung für Ihre hervorragende Arbeit aussprechen.": "vb-compliment-02-for",
+    "Dein Outfit sieht echt klasse aus!": "vb-compliment-03-cas",
+    "Ihr Outfit sieht sehr schick aus.": "vb-compliment-03-pol",
+    "Erlauben Sie mir das Kompliment: Ihre Kleidung ist außergewöhnlich elegant.": "vb-compliment-03-for",
+    "Dein Deutsch ist echt super!": "vb-compliment-04-cas",
+    "Ihr Deutsch ist schon sehr gut.": "vb-compliment-04-pol",
+    "Ihre Deutschkenntnisse sind bereits beeindruckend.": "vb-compliment-04-for",
+    "Danke, das ist echt lieb von dir!": "vb-compliment-05-cas",
+    "Vielen Dank, das freut mich sehr.": "vb-compliment-05-pol",
+    "Herzlichen Dank, Ihr Kompliment ehrt mich sehr.": "vb-compliment-05-for",
+    "Nee, danke, ich bleib beim Wasser.": "vb-refuse-01-cas",
+    "Nein danke, ich verzichte auf Alkohol.": "vb-refuse-01-pol",
+    "Ich danke Ihnen, doch ich möchte lieber darauf verzichten.": "vb-refuse-01-for",
+    "Sorry, ich hab selbst grad nichts übrig.": "vb-refuse-02-cas",
+    "Tut mir leid, ich kann Ihnen leider kein Geld leihen.": "vb-refuse-02-pol",
+    "Ich bitte um Verständnis, dass ich Ihnen kein Darlehen gewähren kann.": "vb-refuse-02-for",
+    "Sorry, dafür hab ich grad keine Zeit.": "vb-refuse-03-cas",
+    "Das ist leider derzeit nicht möglich.": "vb-refuse-03-pol",
+    "Leider sehe ich mich außerstande, diese Aufgabe zu übernehmen.": "vb-refuse-03-for",
+    "Nee, diesmal nicht, aber danke!": "vb-refuse-04-cas",
+    "Danke, aber diesmal muss ich leider verzichten.": "vb-refuse-04-pol",
+    "Ich bedauere sehr, dass ich an Ihrer Veranstaltung nicht teilnehmen kann.": "vb-refuse-04-for",
+    "Lass mich bitte gerade in Ruhe.": "vb-refuse-05-cas",
+    "Bitte lassen Sie mich einen Moment allein.": "vb-refuse-05-pol",
+    "Ich würde bitten, mir einen Augenblick der Ruhe zu gewähren.": "vb-refuse-05-for",
+    "Hallo, ich hoffe, es geht dir gut.": "vb-online-01-cas",
+    "Guten Tag, ich hoffe, es geht Ihnen gut.": "vb-online-01-pol",
+    "Sehr geehrte Frau Berger, ich hoffe, Sie hatten eine angenehme Woche.": "vb-online-01-for",
+    "Hast du meine Nachricht gesehen?": "vb-online-02-cas",
+    "Hätten Sie einen Moment, meine Nachricht zu lesen?": "vb-online-02-pol",
+    "Dürfte ich Sie bitten, meine Nachricht kurz zu prüfen?": "vb-online-02-for",
+    "Ich meld mich später, bin grad unterwegs.": "vb-online-03-cas",
+    "Ich melde mich später bei Ihnen, da ich gerade unterwegs bin.": "vb-online-03-pol",
+    "Ich werde Ihnen zu einem späteren Zeitpunkt antworten, da ich derzeit unabkömmlich bin.": "vb-online-03-for",
+    "Danke für die schnelle Antwort!": "vb-online-04-cas",
+    "Vielen Dank für Ihre schnelle Rückmeldung.": "vb-online-04-pol",
+    "Ich danke Ihnen vielmals für Ihre zügige Rückmeldung.": "vb-online-04-for",
+    "Bis später, wir schreiben uns!": "vb-online-05-cas",
+    "Schönen Tag noch, bis bald.": "vb-online-05-pol",
+    "Ich wünsche Ihnen einen angenehmen Tag und verbleibe mit freundlichen Grüßen.": "vb-online-05-for"
   };
   function b2AudioFor(text) {
     var k = String(text == null ? '' : text).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
@@ -7317,7 +7468,7 @@
     }
   }
 
-  /* ═══════════════ VIBE SLIDER (50) + RIZZ (30) ═══════════════ */
+  /* ═══════════════ VIBE SLIDER (100) + RIZZ (100) ═══════════════ */
   function vbFiltered() {
     var items = vibeData().items;
     if (state.vibeCat === 'all') return items;
@@ -7538,7 +7689,7 @@
        "flame freeze" (1 per week, refilled every Monday); otherwise the streak simply starts again — no punishment, no energy.
      · Review Notebook: localStorage malpop_de_srs_v1 {items:{id:{box,due,wrong,right,seen,ko,rom,meaning,src}}, day:{date,count}}
        Spacing 1 → 3 → 7 → 14 days. Correct → next stage; wrong → back to 1 day. Free 10 reviews a day, unlimited with Pro.
-     · Vibe Lab Quiz: 🌡️ active quiz built from the 50 Vibe sets (data-vibe.js).
+     · Vibe Lab Quiz: 🌡️ active quiz built from the 100 Vibe sets (data-vibe.js + data-vibe-2.js).
        5 questions a day → 3 choices (temperature or sentence) → wrong answer explains why, 1.0x / 0.8x listen,
        3-temperature comparison, ⭐ save this set, and the missed sentence lands in the Review Notebook.
        Pro unlocks unlimited rounds across all 50 situations. */
@@ -8001,7 +8152,7 @@
     host.innerHTML = top;
   }
 
-  /* ───────── 🌡️ Vibe Lab Quiz — active quiz on the 50 Vibe sets ───────── */
+  /* ───────── 🌡️ Vibe Lab Quiz — active quiz on the 100 Vibe sets ───────── */
   function toneSets() { return vibeData().items; }
   function toneById(id) { return vbById(id); }
   function ensureTone(cb) { if (cb) cb(); }
