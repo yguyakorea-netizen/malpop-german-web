@@ -127,11 +127,11 @@ def main():
     if live:
         base = LIVE
         http_check(LIVE, 'LIVE')
-        app = urllib.request.urlopen(LIVE + 'app.js?v=20261231objfix1', timeout=20).read().decode('utf-8', 'ignore')
+        app = urllib.request.urlopen(LIVE + 'app.js?v=20270101bis1', timeout=20).read().decode('utf-8', 'ignore')
         idx = urllib.request.urlopen(LIVE + '?qa=' + str(int(time.time())), timeout=20).read().decode('utf-8', 'ignore')
-        check('LIVE: app.js?v=20261231objfix1 · SAMPLE_AUDIO_MAP 378 · index.html cache-bust',
-              'app.js?v=20261231objfix1' in idx and app.count('audio/sample/') >= 378 and 'SAMPLE_AUDIO_MAP' in app,
-              [app.count('audio/sample/'), 'app.js?v=20261231objfix1' in idx])
+        check('LIVE: app.js?v=20270101bis1 · SAMPLE_AUDIO_MAP 378 · index.html cache-bust',
+              'app.js?v=20270101bis1' in idx and app.count('audio/sample/') >= 378 and 'SAMPLE_AUDIO_MAP' in app,
+              [app.count('audio/sample/'), 'app.js?v=20270101bis1' in idx])
     else:
         srv, port = start_server()
         base = 'http://127.0.0.1:%d/' % port
@@ -160,8 +160,8 @@ def main():
               appSrc: (document.querySelector('script[src*="app.js"]') || {}).getAttribute ? document.querySelector('script[src*="app.js"]').getAttribute('src') : '',
               pro: window.MalPopDE ? window.MalPopDE.isPro() : null
             })""")
-            check('API: MalPopDE.sampleAudioMap 378 · app.js?v=20261231objfix1 · Pro locked (false)',
-                  info['hasDE'] and info['map'] == 378 and info['appSrc'] == 'app.js?v=20261231objfix1' and info['pro'] is False, info)
+            check('API: MalPopDE.sampleAudioMap 378 · app.js?v=20270101bis1 · Pro locked (false)',
+                  info['hasDE'] and info['map'] == 378 and info['appSrc'] == 'app.js?v=20270101bis1' and info['pro'] is False, info)
 
             miss = pg.evaluate("""(keys) => { const out = []; for (const k of keys) { if (!window.MalPopDE.sampleAudioFile(k)) out.push(k); } return out; }""", KEYS)
             check('API: sampleAudioFile resolves all 381 manifest rows (378 unique files)', len(miss) == 0, miss[:8])
