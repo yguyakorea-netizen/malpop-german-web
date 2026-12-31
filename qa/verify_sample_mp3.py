@@ -127,11 +127,11 @@ def main():
     if live:
         base = LIVE
         http_check(LIVE, 'LIVE')
-        app = urllib.request.urlopen(LIVE + 'app.js?v=20270101b2pro12804', timeout=20).read().decode('utf-8', 'ignore')
+        app = urllib.request.urlopen(LIVE + 'app.js?v=20270101b2pro13804', timeout=20).read().decode('utf-8', 'ignore')
         idx = urllib.request.urlopen(LIVE + '?qa=' + str(int(time.time())), timeout=20).read().decode('utf-8', 'ignore')
-        check('LIVE: app.js?v=20270101b2pro12804 · SAMPLE_AUDIO_MAP 378 · index.html cache-bust',
-              'app.js?v=20270101b2pro12804' in idx and app.count('audio/sample/') >= 378 and 'SAMPLE_AUDIO_MAP' in app,
-              [app.count('audio/sample/'), 'app.js?v=20270101b2pro12804' in idx])
+        check('LIVE: app.js?v=20270101b2pro13804 · SAMPLE_AUDIO_MAP 378 · index.html cache-bust',
+              'app.js?v=20270101b2pro13804' in idx and app.count('audio/sample/') >= 378 and 'SAMPLE_AUDIO_MAP' in app,
+              [app.count('audio/sample/'), 'app.js?v=20270101b2pro13804' in idx])
     else:
         srv, port = start_server()
         base = 'http://127.0.0.1:%d/' % port
@@ -160,8 +160,8 @@ def main():
               appSrc: (document.querySelector('script[src*="app.js"]') || {}).getAttribute ? document.querySelector('script[src*="app.js"]').getAttribute('src') : '',
               pro: window.MalPopDE ? window.MalPopDE.isPro() : null
             })""")
-            check('API: MalPopDE.sampleAudioMap 378 · app.js?v=20270101b2pro12804 · Pro locked (false)',
-                  info['hasDE'] and info['map'] == 378 and info['appSrc'] == 'app.js?v=20270101b2pro12804' and info['pro'] is False, info)
+            check('API: MalPopDE.sampleAudioMap 378 · app.js?v=20270101b2pro13804 · Pro locked (false)',
+                  info['hasDE'] and info['map'] == 378 and info['appSrc'] == 'app.js?v=20270101b2pro13804' and info['pro'] is False, info)
 
             miss = pg.evaluate("""(keys) => { const out = []; for (const k of keys) { if (!window.MalPopDE.sampleAudioFile(k)) out.push(k); } return out; }""", KEYS)
             check('API: sampleAudioFile resolves all 381 manifest rows (378 unique files)', len(miss) == 0, miss[:8])
@@ -214,11 +214,11 @@ def main():
             check('UI Sounds: tile click pr-umlaut-02 → snd-pr-umlaut-02.mp3 (fünf)',
                   len(log) >= 1 and log[-1]['src'].endswith('/audio/sample/snd-pr-umlaut-02.mp3'), [l['src'].split('/')[-1] for l in log])
             pg.evaluate("() => { window.__audioLog.length = 0; window.__ttsLog.length = 0; }")
-            pg.locator('#prGrid [data-pr="pr-umlaut-04"]').click()
+            pg.locator('#prGrid [data-pr="pr-umlaut-05"]').click()
             pg.wait_for_timeout(250)
             tts3 = pg.evaluate("() => window.__ttsLog.slice()")
-            check('UI Sounds: unmapped tile pr-umlaut-04 (hören) → speechSynthesis fallback',
-                  pg.evaluate("() => window.__audioLog.length") == 0 and bool(tts3) and tts3[-1]['text'] == 'hören', tts3[-1:])
+            check('UI Sounds: unmapped tile pr-umlaut-05 (Käse) → speechSynthesis fallback',
+                  pg.evaluate("() => window.__audioLog.length") == 0 and bool(tts3) and tts3[-1]['text'] == 'Käse', tts3[-1:])
 
             # 6) UI: Vocab tab — first card word + example, locked cards intact
             click_tab(pg, 'vocab')
