@@ -15,6 +15,18 @@ ROOT = os.path.dirname(HERE)
 OUTDIR = os.path.join(HERE, 'out')
 L10 = ['en', 'ko', 'ja', 'zh', 'es', 'vi', 'th', 'fr', 'id', 'pt']
 
+def click_tab(pg, name):
+    """Open a mode tab. Hermes v1.0 hides the non-core tabs (vibe · rizz · regional · connectors · quiz) behind #hxMoreBtn."""
+    sel = '#tab-' + name
+    if not pg.locator(sel).is_visible():
+        pg.click('#hxMoreBtn')
+        pg.wait_for_timeout(150)
+        if not pg.locator(sel).is_visible():
+            pg.click('#hxMoreBtn')
+            pg.wait_for_timeout(150)
+    pg.click(sel)
+
+
 results = []
 def check(name, ok, detail=''):
     results.append((name, bool(ok), detail))
@@ -160,13 +172,13 @@ def main():
         page.wait_for_timeout(300)
 
         # lazy packs: patterns / survival / connectors (click each tab, like a visitor)
-        page.click('#tab-patterns'); page.wait_for_function('() => !!(window.MALPOP_DE_PATTERNS_EXT && window.MALPOP_DE_PATTERNS_EXT.items) && !!(window.MALPOP_DE_PATTERNS_EXT2 && window.MALPOP_DE_PATTERNS_EXT2.items)', timeout=30000)
+        click_tab(page, 'patterns'); page.wait_for_function('() => !!(window.MALPOP_DE_PATTERNS_EXT && window.MALPOP_DE_PATTERNS_EXT.items) && !!(window.MALPOP_DE_PATTERNS_EXT2 && window.MALPOP_DE_PATTERNS_EXT2.items)', timeout=30000)
         page.wait_for_timeout(200)
-        page.click('#tab-survival'); page.wait_for_function('() => !!(window.MALPOP_DE_SURVIVAL_2 && window.MALPOP_DE_SURVIVAL_2.items) && !!(window.MALPOP_DE_SURVIVAL_3 && window.MALPOP_DE_SURVIVAL_3.items) && !!(window.MALPOP_DE_SURVIVAL_4 && window.MALPOP_DE_SURVIVAL_4.items)', timeout=60000)
+        click_tab(page, 'survival'); page.wait_for_function('() => !!(window.MALPOP_DE_SURVIVAL_2 && window.MALPOP_DE_SURVIVAL_2.items) && !!(window.MALPOP_DE_SURVIVAL_3 && window.MALPOP_DE_SURVIVAL_3.items) && !!(window.MALPOP_DE_SURVIVAL_4 && window.MALPOP_DE_SURVIVAL_4.items)', timeout=60000)
         page.wait_for_timeout(200)
-        page.click('#tab-connectors'); page.wait_for_function('() => !!(window.MALPOP_DE_CONNECTORS && window.MALPOP_DE_CONNECTORS.items) && !!(window.MALPOP_DE_CONNECTORS_2 && window.MALPOP_DE_CONNECTORS_2.items)', timeout=30000)
+        click_tab(page, 'connectors'); page.wait_for_function('() => !!(window.MALPOP_DE_CONNECTORS && window.MALPOP_DE_CONNECTORS.items) && !!(window.MALPOP_DE_CONNECTORS_2 && window.MALPOP_DE_CONNECTORS_2.items)', timeout=30000)
         page.wait_for_timeout(400)
-        page.click('#tab-pron'); page.wait_for_timeout(200)
+        click_tab(page, 'pron'); page.wait_for_timeout(200)
 
         d = page.evaluate(DATA_JS)
         # ── new packs: 10 × 100, 5 SAMPLE each ──
@@ -245,46 +257,46 @@ def main():
 
         # ── UI render checks on mobile ──
         over = {}
-        page.click('#tab-vocab'); page.wait_for_timeout(400)
+        click_tab(page, 'vocab'); page.wait_for_timeout(400)
         voc = page.evaluate('''() => ({ count: document.querySelector('#vocCount').textContent, pills: document.querySelector('#vocPills').children.length, cards: document.querySelectorAll('#vocList .voc-card').length, firstMean: document.querySelector('#vocList .voc-card .meaning') ? document.querySelector('#vocList .voc-card .meaning').textContent : '', firstExT: document.querySelector('#vocList .voc-card .voc-ex-t') ? document.querySelector('#vocList .voc-card .voc-ex-t').textContent : '' })''')
         over['vocab'] = overflow(page)
         check('Vocab tab: count shows 7,000 · 37 pills (All + 35 categories + Saved) · cards render · localized meaning + example translation shown', '7,000' in voc['count'] and voc['pills'] == 37 and voc['cards'] > 0 and voc['firstMean'].strip() != '' and voc['firstExT'].strip() != '', voc)
-        page.click('#tab-vibe'); page.wait_for_timeout(250); over['vibe'] = overflow(page)
-        page.click('#tab-patterns'); page.wait_for_timeout(400)
+        click_tab(page, 'vibe'); page.wait_for_timeout(250); over['vibe'] = overflow(page)
+        click_tab(page, 'patterns'); page.wait_for_timeout(400)
         pat = page.evaluate('''() => ({ count: document.querySelector('#patCount').textContent, pills: document.querySelector('#patPills').children.length, cards: document.querySelectorAll('#patList .pat-card').length })''')
         over['patterns'] = overflow(page)
         check('Patterns tab: count 5,000 · 5 pills (All + 4 levels incl. 🏠 Daily life) · cards render', '5,000' in pat['count'] and pat['pills'] == 5 and pat['cards'] > 0, pat)
-        page.click('#tab-survival'); page.wait_for_timeout(400)
+        click_tab(page, 'survival'); page.wait_for_timeout(400)
         surv = page.evaluate('''() => ({ count: document.querySelector('#survCount').textContent, pills: document.querySelector('#survPills').children.length, cards: document.querySelectorAll('#survList .surv-card').length })''')
         over['survival'] = overflow(page)
         check('Survival tab: count 3,000 · 31 pills (All + 29 situations + Saved) · cards render', '3,000' in surv['count'] and surv['pills'] == 31 and surv['cards'] > 0, surv)
         # new vocab category: business → 12 cards, 5 SAMPLE, 7 locked PRO
-        page.click('#tab-vocab'); page.wait_for_timeout(200)
+        click_tab(page, 'vocab'); page.wait_for_timeout(200)
         page.click('#vocPills [data-voc-cat="business"]'); page.wait_for_timeout(300)
         hv = page.evaluate('''() => ({ banner: document.querySelector('#vocBanner').textContent, cards: document.querySelectorAll('#vocList .voc-card').length, sample: document.querySelectorAll('#vocList .voc-card .sample-badge').length, locked: document.querySelectorAll('#vocList .voc-card.is-locked').length, pro: document.querySelectorAll('#vocList .voc-card .pro-badge').length, first: document.querySelector('#vocList .voc-card .jp-big') ? document.querySelector('#vocList .voc-card .jp-big').textContent : '', mean: document.querySelector('#vocList .voc-card .meaning') ? document.querySelector('#vocList .voc-card .meaning').textContent : '' })''')
         over['vocab-business'] = overflow(page)
         check('New Vocab category 💼 business renders: banner 100 · 5 SAMPLE · 12 cards (5 SAMPLE + 7 locked PRO)', '100 · 5' in hv['banner'] and hv['cards'] == 12 and hv['sample'] == 5 and hv['locked'] == 7 and hv['pro'] == 7 and hv['first'].strip() != '' and hv['mean'].strip() != '', hv)
         # new survival category: bank → 12 cards, 5 SAMPLE, 7 locked PRO
-        page.click('#tab-survival'); page.wait_for_timeout(200)
+        click_tab(page, 'survival'); page.wait_for_timeout(200)
         page.click('#survPills [data-surv-cat="bank"]'); page.wait_for_timeout(300)
         nv = page.evaluate('''() => ({ banner: document.querySelector('#survBanner').textContent, cards: document.querySelectorAll('#survList .surv-card').length, sample: document.querySelectorAll('#survList .surv-card .sample-badge').length, locked: document.querySelectorAll('#survList .surv-card.is-locked').length, first: document.querySelector('#survList .surv-card .jp-big') ? document.querySelector('#survList .surv-card .jp-big').textContent : '' })''')
         over['survival-bank'] = overflow(page)
         check('New Survival situation 🏦 bank renders: banner 100 · 5 SAMPLE · 12 cards (5 SAMPLE + 7 locked PRO)', '100 · 5' in nv['banner'] and nv['cards'] == 12 and nv['sample'] == 5 and nv['locked'] == 7 and nv['first'].strip() != '', nv)
         page.click('#survPills [data-surv-cat="all"]'); page.wait_for_timeout(200)
-        page.click('#tab-regional'); page.wait_for_timeout(500)
+        click_tab(page, 'regional'); page.wait_for_timeout(500)
         reg = page.evaluate('''() => ({ count: document.querySelector('#dialCount').textContent, pills: document.querySelector('#dialPills').children.length, cards: document.querySelectorAll('.cmp-card').length })''')
         over['regional'] = overflow(page)
         check('Regional tab: count 400 · 4 pills · 400 cmp-cards rendered', '400' in reg['count'] and reg['pills'] == 4 and reg['cards'] == 400, reg)
-        page.click('#tab-textbook'); page.wait_for_timeout(500)
+        click_tab(page, 'textbook'); page.wait_for_timeout(500)
         tbui = page.evaluate('''() => ({ cards: document.querySelectorAll('.tb-card').length, sample: document.querySelectorAll('.tb-card .sample-badge').length })''')
         over['textbook'] = overflow(page)
         check('Textbook tab: 275 tb-cards (12 SAMPLE)', tbui['cards'] == 275 and tbui['sample'] == 12, tbui)
-        page.click('#tab-connectors'); page.wait_for_timeout(500)
+        click_tab(page, 'connectors'); page.wait_for_timeout(500)
         gwui = page.evaluate('''() => ({ count: document.querySelector('#connCount').textContent, pills: document.querySelector('#connPills').children.length, cards: document.querySelectorAll('#connList .gw-card').length })''')
         over['connectors'] = overflow(page)
         check('Glue Words tab (lazy): count 200 · 6 pills (All + 5 × 40) · cards render', '200' in gwui['count'] and gwui['pills'] == 6 and gwui['cards'] > 0, gwui)
-        page.click('#tab-quiz'); page.wait_for_timeout(250); over['quiz'] = overflow(page)
-        page.click('#tab-pron'); page.wait_for_timeout(250); over['pron'] = overflow(page)
+        click_tab(page, 'quiz'); page.wait_for_timeout(250); over['quiz'] = overflow(page)
+        click_tab(page, 'pron'); page.wait_for_timeout(250); over['pron'] = overflow(page)
         check('Mobile 390 · zero horizontal overflow on all 9 tabs', all(no_overflow(o) for o in over.values()), {k: v for k, v in over.items() if not no_overflow(v)})
         check('Mobile 390 · zero broken images', len(broken_imgs(page)) == 0, broken_imgs(page))
 
@@ -307,14 +319,14 @@ def main():
 
         # ── ja / ko screens: localized meanings (no English) ──
         page.click('#langJa'); page.wait_for_timeout(300)
-        page.click('#tab-vocab'); page.wait_for_timeout(400)
+        click_tab(page, 'vocab'); page.wait_for_timeout(400)
         ja = page.evaluate('''() => ({ mean: (document.querySelector('#vocList .voc-card .meaning') || {}).textContent || '', ex: (document.querySelector('#vocList .voc-card .voc-ex-t') || {}).textContent || '', lang: document.documentElement.lang })''')
         check('ja UI: vocab meaning + example translation are Japanese (not English)', ja['lang'] == 'ja' and re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', ja['mean']) is not None and re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', ja['ex']) is not None, ja)
-        page.click('#tab-connectors'); page.wait_for_timeout(400)
+        click_tab(page, 'connectors'); page.wait_for_timeout(400)
         jac = page.evaluate('''() => { const c = document.querySelector('#connList .gw-card'); return c ? c.textContent.slice(0, 200) : ''; }''')
         check('ja UI: Glue Words easy meaning renders in Japanese', re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', jac) is not None, jac[:80])
         page.click('#langKo'); page.wait_for_timeout(300)
-        page.click('#tab-vocab'); page.wait_for_timeout(400)
+        click_tab(page, 'vocab'); page.wait_for_timeout(400)
         ko = page.evaluate('''() => ({ mean: (document.querySelector('#vocList .voc-card .meaning') || {}).textContent || '', ex: (document.querySelector('#vocList .voc-card .voc-ex-t') || {}).textContent || '' })''')
         check('ko UI: vocab meaning + example translation are Korean', re.search(r'[\uac00-\ud7a3]', ko['mean']) is not None and re.search(r'[\uac00-\ud7a3]', ko['ex']) is not None, ko)
         page.click('#langEn'); page.wait_for_timeout(200)
@@ -333,7 +345,7 @@ def main():
         dp.wait_for_selector('.pr-tile')
         dp.wait_for_function('() => window.MalPopDE && window.MalPopDE.vocabReady && window.MalPopDE.vocabReady()', timeout=40000)
         for tab in ['patterns', 'survival', 'connectors']:
-            dp.click('#tab-' + tab); dp.wait_for_timeout(1200)
+            click_tab(dp, tab); dp.wait_for_timeout(1200)
         dp.click('#tab-vocab'); dp.wait_for_timeout(600)
         dinfo = dp.evaluate('''() => ({ gs: window.MalPopDE.gsIndex().length, tabs: Array.from(document.querySelectorAll('.mode-tab')).map(x => x.textContent.trim()), hero: document.querySelector('#heroSub').textContent, sw: document.documentElement.scrollWidth, iw: window.innerWidth, imgs: Array.from(document.images).filter(i => i.getAttribute('src') && (!i.complete || i.naturalWidth === 0)).length })''')
         check('Desktop 1280: search index 16,120 · tabs show 7,000 / 5,000 / 3,000 / 400 / 275 / 200 · no overflow · 0 broken images', dinfo['gs'] == 16120 and all(x in ' | '.join(dinfo['tabs']) for x in ['7,000', '5,000', '3,000', '400', '275', '200']) and dinfo['sw'] <= dinfo['iw'] + 1 and dinfo['imgs'] == 0, dinfo)

@@ -30,6 +30,18 @@ UNIQ = [r for r in ROWS if r['id'] == r['owner']]
 KEYS = sorted({r['key'] for r in ROWS})
 assert len(ROWS) == 381 and len(UNIQ) == 378 and len(KEYS) == 378
 
+def click_tab(pg, name):
+    """Open a mode tab. Hermes v1.0 hides the non-core tabs (vibe · rizz · regional · connectors · quiz) behind #hxMoreBtn."""
+    sel = '#tab-' + name
+    if not pg.locator(sel).is_visible():
+        pg.click('#hxMoreBtn')
+        pg.wait_for_timeout(150)
+        if not pg.locator(sel).is_visible():
+            pg.click('#hxMoreBtn')
+            pg.wait_for_timeout(150)
+    pg.click(sel)
+
+
 results = []
 
 
@@ -115,11 +127,11 @@ def main():
     if live:
         base = LIVE
         http_check(LIVE, 'LIVE')
-        app = urllib.request.urlopen(LIVE + 'app.js?v=20261231b2pro10720', timeout=20).read().decode('utf-8', 'ignore')
+        app = urllib.request.urlopen(LIVE + 'app.js?v=20261231b2pro11720', timeout=20).read().decode('utf-8', 'ignore')
         idx = urllib.request.urlopen(LIVE + '?qa=' + str(int(time.time())), timeout=20).read().decode('utf-8', 'ignore')
-        check('LIVE: app.js?v=20261231b2pro10720 · SAMPLE_AUDIO_MAP 378 · index.html cache-bust',
-              'app.js?v=20261231b2pro10720' in idx and app.count('audio/sample/') >= 378 and 'SAMPLE_AUDIO_MAP' in app,
-              [app.count('audio/sample/'), 'app.js?v=20261231b2pro10720' in idx])
+        check('LIVE: app.js?v=20261231b2pro11720 · SAMPLE_AUDIO_MAP 378 · index.html cache-bust',
+              'app.js?v=20261231b2pro11720' in idx and app.count('audio/sample/') >= 378 and 'SAMPLE_AUDIO_MAP' in app,
+              [app.count('audio/sample/'), 'app.js?v=20261231b2pro11720' in idx])
     else:
         srv, port = start_server()
         base = 'http://127.0.0.1:%d/' % port
@@ -148,8 +160,8 @@ def main():
               appSrc: (document.querySelector('script[src*="app.js"]') || {}).getAttribute ? document.querySelector('script[src*="app.js"]').getAttribute('src') : '',
               pro: window.MalPopDE ? window.MalPopDE.isPro() : null
             })""")
-            check('API: MalPopDE.sampleAudioMap 378 · app.js?v=20261231b2pro10720 · Pro locked (false)',
-                  info['hasDE'] and info['map'] == 378 and info['appSrc'] == 'app.js?v=20261231b2pro10720' and info['pro'] is False, info)
+            check('API: MalPopDE.sampleAudioMap 378 · app.js?v=20261231b2pro11720 · Pro locked (false)',
+                  info['hasDE'] and info['map'] == 378 and info['appSrc'] == 'app.js?v=20261231b2pro11720' and info['pro'] is False, info)
 
             miss = pg.evaluate("""(keys) => { const out = []; for (const k of keys) { if (!window.MalPopDE.sampleAudioFile(k)) out.push(k); } return out; }""", KEYS)
             check('API: sampleAudioFile resolves all 381 manifest rows (378 unique files)', len(miss) == 0, miss[:8])
@@ -209,7 +221,7 @@ def main():
                   pg.evaluate("() => window.__audioLog.length") == 0 and bool(tts3) and tts3[-1]['text'] == 'hören', tts3[-1:])
 
             # 6) UI: Vocab tab — first card word + example, locked cards intact
-            pg.locator('#tab-vocab').click()
+            click_tab(pg, 'vocab')
             pg.wait_for_selector('#vocList .voc-card', timeout=15000)
             pg.wait_for_timeout(600)
             pg.evaluate("() => { window.__audioLog.length = 0; }")
@@ -235,7 +247,7 @@ def main():
             pg.wait_for_timeout(200)
 
             # 7) UI: Survival tab — first card 🔊 / 🐢 0.8x / 🔁 3회 loop (1.0 → 0.8 → 1.0)
-            pg.locator('#tab-survival').click()
+            click_tab(pg, 'survival')
             pg.wait_for_selector('#survList .surv-card', timeout=15000)
             pg.wait_for_timeout(500)
             pg.evaluate("() => { window.__audioLog.length = 0; }")
@@ -261,7 +273,7 @@ def main():
             pg.wait_for_timeout(300)
 
             # 8) UI: Patterns tab — first sample card ex1 / ex2
-            pg.locator('#tab-patterns').click()
+            click_tab(pg, 'patterns')
             pg.wait_for_selector('#patList .pat-card', timeout=15000)
             pg.wait_for_timeout(400)
             pg.evaluate("() => { window.__audioLog.length = 0; }")
@@ -275,7 +287,7 @@ def main():
                   [l['src'].split('/')[-1] for l in log])
 
             # 9) UI: Vibe tab — first card (vb-greeting-01) polite default + casual switch
-            pg.locator('#tab-vibe').click()
+            click_tab(pg, 'vibe')
             pg.wait_for_selector('#vibeList .vb-card', timeout=15000)
             pg.wait_for_timeout(400)
             pg.evaluate("() => { window.__audioLog.length = 0; }")
@@ -305,7 +317,7 @@ def main():
                   len(log) >= 1 and log[-1]['src'].endswith('/audio/sample/rz-cute-01.mp3'), [l['src'].split('/')[-1] for l in log])
 
             # 11) UI: Regional — first card (rg-at-01, open) us + other lines
-            pg.locator('#tab-regional').click()
+            click_tab(pg, 'regional')
             pg.wait_for_selector('#dialList .cmp-card', timeout=8000)
             pg.wait_for_timeout(300)
             pg.evaluate("() => { window.__audioLog.length = 0; }")
@@ -319,7 +331,7 @@ def main():
                   [l['src'].split('/')[-1] for l in log])
 
             # 12) UI: Textbook — tb-01 textbook + real
-            pg.locator('#tab-textbook').click()
+            click_tab(pg, 'textbook')
             pg.wait_for_selector('#textbookList .tb-card', timeout=8000)
             pg.wait_for_timeout(300)
             pg.evaluate("() => { window.__audioLog.length = 0; }")
@@ -333,7 +345,7 @@ def main():
                   [l['src'].split('/')[-1] for l in log])
 
             # 13) UI: Glue words (connectors, lazy) — gw-001 word + example
-            pg.locator('#tab-connectors').click()
+            click_tab(pg, 'connectors')
             pg.wait_for_selector('#connList .gw-card', timeout=15000)
             pg.wait_for_timeout(500)
             pg.evaluate("() => { window.__audioLog.length = 0; }")
@@ -374,7 +386,7 @@ def main():
             check('desktop 1280×900: horizontal overflow 0', ov['sw'] <= ov['iw'], ov)
             pg.set_viewport_size({'width': 390, 'height': 844})
             pg.wait_for_timeout(400)
-            pg.locator('#tab-pron').click()
+            click_tab(pg, 'pron')
             pg.wait_for_timeout(300)
             ov2 = pg.evaluate("() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })")
             check('mobile 390×844: horizontal overflow 0', ov2['sw'] <= ov2['iw'], ov2)
@@ -401,36 +413,36 @@ def main():
                         pg.wait_for_timeout(140)
 
                     shots = []
-                    pg.locator('#tab-pron').click(); pg.wait_for_timeout(400)
+                    click_tab(pg, 'pron'); pg.wait_for_timeout(400)
                     jclick('#prGrid [data-pr="pr-umlaut-01"]'); pg.wait_for_timeout(200); show('#prDetail')
                     jclick('#prDetail .kd-acts .act-primary')
                     p = os.path.join(shots_dir, 'a_sounds.png'); pg.screenshot(path=p); shots.append(('Sounds · über MP3 snd-pr-umlaut-01.mp3', p))
-                    pg.locator('#tab-vocab').click(); pg.wait_for_timeout(500); show('#vocList .voc-card')
+                    click_tab(pg, 'vocab'); pg.wait_for_timeout(500); show('#vocList .voc-card')
                     jclick('#vocList .voc-card .speak-big')
                     p = os.path.join(shots_dir, 'b_vocab.png'); pg.screenshot(path=p); shots.append(('Vocab · hallo SAMPLE MP3 voc-greet-01.mp3', p))
-                    pg.locator('#tab-survival').click(); pg.wait_for_timeout(400); show('#survList .surv-card')
+                    click_tab(pg, 'survival'); pg.wait_for_timeout(400); show('#survList .surv-card')
                     jclick('#survList .surv-card .act-loop'); pg.wait_for_timeout(350)
                     p = os.path.join(shots_dir, 'c_survival.png'); pg.screenshot(path=p); shots.append(('Survival · 🔁 3x 1.0 → 0.8 → 1.0 MP3', p))
                     pg.evaluate("() => { try { window.MalPopDE.stopLoop(); } catch(e){} }"); pg.wait_for_timeout(200)
-                    pg.locator('#tab-patterns').click(); pg.wait_for_timeout(400); show('#patList .pat-card')
+                    click_tab(pg, 'patterns'); pg.wait_for_timeout(400); show('#patList .pat-card')
                     jclick('#patList .pat-card .pat-ex .act-primary')
                     p = os.path.join(shots_dir, 'd_patterns.png'); pg.screenshot(path=p); shots.append(('Patterns · ex1 MP3 pt-b-01-ex1.mp3', p))
-                    pg.locator('#tab-vibe').click(); pg.wait_for_timeout(300)
+                    click_tab(pg, 'vibe'); pg.wait_for_timeout(300)
                     pg.locator('#vibeSegSlider').click(); pg.wait_for_timeout(400); show('#vibeList .vb-card')
                     jclick('#vibeList .vb-card .vb-stop[data-vb-lv="1"]'); pg.wait_for_timeout(200)
                     jclick('#vibeList .vb-card .vb-stage .act-primary')
                     p = os.path.join(shots_dir, 'e_vibe.png'); pg.screenshot(path=p); shots.append(('Vibe · polite MP3 vb-greeting-01-polite.mp3', p))
-                    pg.locator('#tab-regional').click(); pg.wait_for_timeout(400); show('#dialList .cmp-card')
+                    click_tab(pg, 'regional'); pg.wait_for_timeout(400); show('#dialList .cmp-card')
                     jclick('#dialList .cmp-card .cmp-body .cmp-listen')
                     p = os.path.join(shots_dir, 'f_regional.png'); pg.screenshot(path=p); shots.append(('DE vs AT · rg-at-01 us + other MP3', p))
-                    pg.locator('#tab-connectors').click(); pg.wait_for_timeout(700); show('#connList .gw-card')
+                    click_tab(pg, 'connectors'); pg.wait_for_timeout(700); show('#connList .gw-card')
                     jclick('#connList .gw-card .act-primary')
                     p = os.path.join(shots_dir, 'g_glue.png'); pg.screenshot(path=p); shots.append(('Glue · aber MP3 gw-001.mp3 + gw-001-ex.mp3', p))
-                    pg.locator('#tab-textbook').click(); pg.wait_for_timeout(400); show('#textbookList .tb-card')
+                    click_tab(pg, 'textbook'); pg.wait_for_timeout(400); show('#textbookList .tb-card')
                     jclick('#textbookList .tb-card .cmp-listen', 1)
                     p = os.path.join(shots_dir, 'h_textbook.png'); pg.screenshot(path=p); shots.append(('Textbook vs Real · tb-01 textbook + real MP3', p))
                     pg.set_viewport_size({'width': 1280, 'height': 900}); pg.wait_for_timeout(300)
-                    pg.locator('#tab-pron').click(); pg.wait_for_timeout(400)
+                    click_tab(pg, 'pron'); pg.wait_for_timeout(400)
                     jclick('#prGrid [data-pr="pr-umlaut-01"]'); pg.wait_for_timeout(200); show('#prDetail')
                     jclick('#prDetail .kd-acts .act-primary')
                     s_desk = os.path.join(shots_dir, 'desktop.png'); pg.screenshot(path=s_desk)
