@@ -16359,9 +16359,22 @@
     "Wir arbeiten am Bahnhof.": "pt-b-1142-ex1",
     "Wir arbeiten gern am Bahnhof.": "pt-b-1142-ex2"
   };
+  /* Typo-fixed text alias (2026-12-31): data-patterns-ext.js had 72 travel patterns with a doubled "bis bis"
+     that were already recorded as B2 clips under their old text keys. B2_AUDIO_MAP is left untouched — this
+     derived alias points the corrected text at the same clip id so playback never drops to browser TTS. */
+  var B2_AUDIO_ALIAS = (function () {
+    var alias = {};
+    for (var k in B2_AUDIO_MAP) {
+      if (!Object.prototype.hasOwnProperty.call(B2_AUDIO_MAP, k)) continue;
+      var fixed = k.replace(/\b([A-Za-zÄÖÜäöüß]+)\s+\1\b/g, '$1');
+      if (fixed !== k && !Object.prototype.hasOwnProperty.call(B2_AUDIO_MAP, fixed)) alias[fixed] = B2_AUDIO_MAP[k];
+    }
+    return alias;
+  })();
   function b2AudioFor(text) {
     var k = String(text == null ? '' : text).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
-    return B2_AUDIO_MAP[k] ? B2_AUDIO_BASE + B2_AUDIO_DIR + B2_AUDIO_MAP[k] + '.mp3' : null;
+    var id = B2_AUDIO_MAP[k] || B2_AUDIO_ALIAS[k];
+    return id ? B2_AUDIO_BASE + B2_AUDIO_DIR + id + '.mp3' : null;
   }
   function sampleAudioFile(text) {
     var s = String(text == null ? '' : text);
