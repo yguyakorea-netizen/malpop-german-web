@@ -5,7 +5,7 @@
    data-regional.js + data-regional-2.js (400 · AT/CH/BY) · data-textbook.js + data-textbook-2.js (275) · data-connectors-100.js + data-connectors-pack2.js (200, lazy) ·
    16,120 searchable items in total (45 + 7,000 + 100 + 100 + 5,000 + 3,000 + 400 + 275 + 200).
    TTS: v2.7b MP3-first — 378 free-sample clips (audio/sample/*.mp3 · 24 kHz mono 48 kbps · loudnorm −16 LUFS · Sulafat) = 178 (v2.7) + 200 core-200 (Survival 100 · Patterns 100) for first-exposure Sounds/Vocab/Survival/Patterns/Vibe/Rizz/Regional/Textbook/Glue cards (playbackRate 1.0x / 0.8x / 0.75x) → Web Speech API fallback (de-DE / de-AT / de-CH smart voice picker + 10 UI-locale voices for hands-free meanings).
-   +12,720 PRO clips (2027-01-01 · 1호기 500 + 2호기 1,000 + 3호기 70 Rizz + 4호기 150 Vibe + 5호기 1,000 + 6호기 1,000 + 7호기 1,000 + 8호기 1,000 + 9호기 1,000 + 10호기 1,000 + 11호기 1,000 + 12호기 1,000 + 13호기 1,000 + 14호기 1,000 + 15호기 1,000) live on Backblaze B2 → see B2_AUDIO_MAP below (local audio/sample first → B2 stream → TTS). */
+   +12,804 PRO clips (2027-01-01 · 1호기 500 + 2호기 1,000 + 3호기 70 Rizz + 4호기 150 Vibe + 5호기 1,000 + 6호기 1,000 + 7호기 1,000 + 8호기 1,000 + 9호기 1,000 + 10호기 1,000 + 11호기 1,000 + 12호기 1,000 + 13호기 1,000 + 14호기 1,000 + 15호기 1,000 + 16호기 84) live on Backblaze B2 → see B2_AUDIO_MAP below (local audio/sample first → B2 stream → TTS). */
 (function () {
   'use strict';
 
@@ -4604,7 +4604,7 @@
     "Sprichst du Englisch?": "audio/sample/pt-b-22-ex1.mp3"
   };
   var sampleAudio = { el: null, token: 0, playing: null, last: null };
-  /* ═══════════════ ☁️ Backblaze B2 PRO MP3 index (german/audio/b2/<id>.mp3 · 12,720 clips · 2027-01-01 · de-DE-KatjaNeural · edge-tts)
+  /* ═══════════════ ☁️ Backblaze B2 PRO MP3 index (german/audio/b2/<id>.mp3 · 12,804 clips · 2027-01-01 · de-DE-KatjaNeural · edge-tts)
      1호기 500: Survival 250 (29 situations round-robin · sv-airport-07 … sv-paperwork-014)
        + Patterns 250 (125 patterns: beginner pt-b-23 … pt-b-54 · travel pt-t-23 … pt-t-62 · polite pt-p-22 … pt-p-53 · daily pt-d-1 … pt-d-31).
      2호기 1,000: Survival 500 (next PRO round-robin of all 29 situations: sv-airport-16 … sv-shopping-036)
@@ -4631,11 +4631,12 @@
        beginner pt-b-990 … pt-b-1142 · travel pt-t-1031 … pt-t-1184 · polite pt-p-981 … pt-p-1132 · daily pt-d-958 … pt-d-1000.
      15호기 1,000: Survival 0 + Patterns 1,000 (500 patterns × 2 examples — Patterns PRO only · travel / polite / daily PRO now exhausted):
        beginner pt-b-1143 … pt-b-1358 · travel pt-t-1185 … pt-t-1300 · polite pt-p-1133 … pt-p-1300 · daily — (none).
+     16호기 84 (FINALE): Survival 0 + Patterns 84 (42 patterns × 2 examples — the last 42 PRO patterns · beginner pt-b-1359 … pt-b-1400 · every level cursor now END → Patterns PRO 100%).
      2027-01-01: 144 clips (travel pt-t-1095 … pt-t-1166 · 72 patterns × 2) re-synthesized & B2-overwritten after the "bis bis" → "bis" typo fix — same ids, map keys re-keyed to the corrected text, B2_AUDIO_ALIAS removed.
      Streamed from the public Backblaze B2 bucket `malpop-audio`:
      https://f004.backblazeb2.com/file/malpop-audio/german/audio/b2/<id>.mp3 (CORS + Range enabled · audio/mpeg).
-     Playback order: repo-local audio/sample/*.mp3 (SAMPLE_AUDIO_MAP · 378 clips) FIRST → B2 stream (this map · 12,720 clips) → smart de-DE TTS.
-     Mirror of audio/b2_map.json (12,720 keys). ═══════════════
+     Playback order: repo-local audio/sample/*.mp3 (SAMPLE_AUDIO_MAP · 378 clips) FIRST → B2 stream (this map · 12,804 clips) → smart de-DE TTS.
+     Mirror of audio/b2_map.json (12,804 keys). ═══════════════
      +70 Rizz extension clips (2026-12-30 · rz-cute-11 … rz2-146 · same site voice · edge-tts · B2 malpop-audio/<prefix>audio/b2/).
      4호기 150: 🌡️ Vibe +150 (data-vibe-2.js vb-family-01 … vb-online-05 — 10 new categories × 5 sets · casual/polite/formal · 10 SAMPLE / 40 PRO sets · all lines · same site voice · edge-tts). ═══════════════ */
   var B2_AUDIO_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/german/';
@@ -17360,7 +17361,91 @@
     "Du fährst nachmittags.": "pt-b-1357-ex1",
     "Du fährst nachmittags, oder?": "pt-b-1357-ex2",
     "Du fährst vormittags.": "pt-b-1358-ex1",
-    "Du fährst vormittags, oder?": "pt-b-1358-ex2"
+    "Du fährst vormittags, oder?": "pt-b-1358-ex2",
+    "Du fährst samstags.": "pt-b-1359-ex1",
+    "Du fährst samstags, oder?": "pt-b-1359-ex2",
+    "Du fährst sonntags.": "pt-b-1360-ex1",
+    "Du fährst sonntags, oder?": "pt-b-1360-ex2",
+    "Du gehst am Morgen.": "pt-b-1361-ex1",
+    "Du gehst am Morgen, oder?": "pt-b-1361-ex2",
+    "Du gehst am Nachmittag.": "pt-b-1362-ex1",
+    "Du gehst am Nachmittag, oder?": "pt-b-1362-ex2",
+    "Du gehst am Abend.": "pt-b-1363-ex1",
+    "Du gehst am Abend, oder?": "pt-b-1363-ex2",
+    "Du gehst in der Nacht.": "pt-b-1364-ex1",
+    "Du gehst in der Nacht, oder?": "pt-b-1364-ex2",
+    "Du gehst nachmittags.": "pt-b-1365-ex1",
+    "Du gehst nachmittags, oder?": "pt-b-1365-ex2",
+    "Du gehst vormittags.": "pt-b-1366-ex1",
+    "Du gehst vormittags, oder?": "pt-b-1366-ex2",
+    "Du gehst samstags.": "pt-b-1367-ex1",
+    "Du gehst samstags, oder?": "pt-b-1367-ex2",
+    "Du gehst sonntags.": "pt-b-1368-ex1",
+    "Du gehst sonntags, oder?": "pt-b-1368-ex2",
+    "Du kommst am Morgen.": "pt-b-1369-ex1",
+    "Du kommst am Morgen, oder?": "pt-b-1369-ex2",
+    "Du kommst am Nachmittag.": "pt-b-1370-ex1",
+    "Du kommst am Nachmittag, oder?": "pt-b-1370-ex2",
+    "Du kommst am Abend.": "pt-b-1371-ex1",
+    "Du kommst am Abend, oder?": "pt-b-1371-ex2",
+    "Du kommst in der Nacht.": "pt-b-1372-ex1",
+    "Du kommst in der Nacht, oder?": "pt-b-1372-ex2",
+    "Du kommst nachmittags.": "pt-b-1373-ex1",
+    "Du kommst nachmittags, oder?": "pt-b-1373-ex2",
+    "Du kommst vormittags.": "pt-b-1374-ex1",
+    "Du kommst vormittags, oder?": "pt-b-1374-ex2",
+    "Du kommst samstags.": "pt-b-1375-ex1",
+    "Du kommst samstags, oder?": "pt-b-1375-ex2",
+    "Du kommst sonntags.": "pt-b-1376-ex1",
+    "Du kommst sonntags, oder?": "pt-b-1376-ex2",
+    "Ich trinke heute Kaffee.": "pt-b-1377-ex1",
+    "Ich trinke heute gern Kaffee.": "pt-b-1377-ex2",
+    "Ich trinke morgen Kaffee.": "pt-b-1378-ex1",
+    "Ich trinke morgen gern Kaffee.": "pt-b-1378-ex2",
+    "Ich trinke jetzt Kaffee.": "pt-b-1379-ex1",
+    "Ich trinke jetzt gern Kaffee.": "pt-b-1379-ex2",
+    "Ich trinke am Abend Kaffee.": "pt-b-1380-ex1",
+    "Ich trinke am Abend gern Kaffee.": "pt-b-1380-ex2",
+    "Ich trinke heute Tee.": "pt-b-1381-ex1",
+    "Ich trinke heute gern Tee.": "pt-b-1381-ex2",
+    "Ich trinke morgen Tee.": "pt-b-1382-ex1",
+    "Ich trinke morgen gern Tee.": "pt-b-1382-ex2",
+    "Ich trinke jetzt Tee.": "pt-b-1383-ex1",
+    "Ich trinke jetzt gern Tee.": "pt-b-1383-ex2",
+    "Ich trinke am Abend Tee.": "pt-b-1384-ex1",
+    "Ich trinke am Abend gern Tee.": "pt-b-1384-ex2",
+    "Ich trinke heute Wasser.": "pt-b-1385-ex1",
+    "Ich trinke heute gern Wasser.": "pt-b-1385-ex2",
+    "Ich trinke morgen Wasser.": "pt-b-1386-ex1",
+    "Ich trinke morgen gern Wasser.": "pt-b-1386-ex2",
+    "Ich trinke jetzt Wasser.": "pt-b-1387-ex1",
+    "Ich trinke jetzt gern Wasser.": "pt-b-1387-ex2",
+    "Ich trinke am Abend Wasser.": "pt-b-1388-ex1",
+    "Ich trinke am Abend gern Wasser.": "pt-b-1388-ex2",
+    "Ich trinke heute Saft.": "pt-b-1389-ex1",
+    "Ich trinke heute gern Saft.": "pt-b-1389-ex2",
+    "Ich trinke morgen Saft.": "pt-b-1390-ex1",
+    "Ich trinke morgen gern Saft.": "pt-b-1390-ex2",
+    "Ich trinke jetzt Saft.": "pt-b-1391-ex1",
+    "Ich trinke jetzt gern Saft.": "pt-b-1391-ex2",
+    "Ich trinke am Abend Saft.": "pt-b-1392-ex1",
+    "Ich trinke am Abend gern Saft.": "pt-b-1392-ex2",
+    "Sie ist müde.": "pt-b-1393-ex1",
+    "Sie ist wirklich müde.": "pt-b-1393-ex2",
+    "Sie ist hungrig.": "pt-b-1394-ex1",
+    "Sie ist wirklich hungrig.": "pt-b-1394-ex2",
+    "Sie ist froh.": "pt-b-1395-ex1",
+    "Sie ist wirklich froh.": "pt-b-1395-ex2",
+    "Sie ist traurig.": "pt-b-1396-ex1",
+    "Sie ist wirklich traurig.": "pt-b-1396-ex2",
+    "Sie ist aufgeregt.": "pt-b-1397-ex1",
+    "Sie ist wirklich aufgeregt.": "pt-b-1397-ex2",
+    "Sie ist entspannt.": "pt-b-1398-ex1",
+    "Sie ist wirklich entspannt.": "pt-b-1398-ex2",
+    "Sie ist krank.": "pt-b-1399-ex1",
+    "Sie ist wirklich krank.": "pt-b-1399-ex2",
+    "Sie ist fit.": "pt-b-1400-ex1",
+    "Sie ist wirklich fit.": "pt-b-1400-ex2"
   };
   function b2AudioFor(text) {
     var k = String(text == null ? '' : text).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
