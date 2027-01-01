@@ -23711,9 +23711,9 @@
        love · Ich freue mich immer, dich zu sehen. → rz-cute-34 · Backblaze B2 rz-cute-34.mp3
        work · Können wir das Meeting um eine Stunde verschieben? → sv-office-036 · Backblaze B2 sv-office-036.mp3 */
   var WHY_SCENES = {
-    travel: { text: "Einen Kaffee, bitte.", roman: "EYE-nen KAF-feh, BIT-teh", t: { "en": "A coffee, please.", "ko": "커피 한 잔 주세요.", "ja": "コーヒーを一つお願いします。", "zh": "请给我一杯咖啡。", "es": "Un café, por favor.", "vi": "Cho tôi một ly cà phê.", "th": "ขอกาแฟหนึ่งแก้ว", "fr": "Un café, s'il vous plaît.", "id": "Satu kopi, tolong.", "pt": "Um café, por favor." } },
-    love: { text: "Ich freue mich immer, dich zu sehen.", roman: "ikh FROY-e mikh IM-mer, dikh tsoo ZEH-en", t: { "en": "I'm always happy to see you.", "ko": "널 볼 때마다 정말 기뻐.", "ja": "あなたに会えるといつも嬉しい。", "zh": "每次见到你都很开心。", "es": "Siempre me alegra verte.", "vi": "Lúc nào được gặp bạn mình cũng vui.", "th": "ดีใจทุกครั้งที่ได้เจอคุณ", "fr": "Je suis toujours content de te voir.", "id": "Aku selalu senang bisa melihatmu.", "pt": "Fico sempre feliz em te ver." } },
-    work: { text: "Können wir das Meeting um eine Stunde verschieben?", roman: "KERN-en veer das MEE-ting oom EYE-neh SHTUN-deh fer-SHEE-ben", t: { "en": "Can we move the meeting by an hour?", "ko": "회의를 한 시간 미룰 수 있을까요?", "ja": "会議を1時間ずらせますか。", "zh": "能把会议推迟一个小时吗？", "es": "¿Podemos retrasar la reunión una hora?", "vi": "Mình dời cuộc họp muộn một tiếng được không?", "th": "เลื่อนประชุมออกไปหนึ่งชั่วโมงได้ไหม", "fr": "Pouvons-nous décaler la réunion d'une heure ?", "id": "Bisakah rapatnya kita mundurkan satu jam?", "pt": "Podemos adiar a reunião em uma hora?" } }
+    travel: { text: "Einen Kaffee, bitte.", roman: "EYE-nen KAF-feh, BIT-teh", phon: { ko: "아이넨 카페, 비테.", ja: "アイネン カフェー、ビッテ。" }, t: { "en": "A coffee, please.", "ko": "커피 한 잔 주세요.", "ja": "コーヒーを一つお願いします。", "zh": "请给我一杯咖啡。", "es": "Un café, por favor.", "vi": "Cho tôi một ly cà phê.", "th": "ขอกาแฟหนึ่งแก้ว", "fr": "Un café, s'il vous plaît.", "id": "Satu kopi, tolong.", "pt": "Um café, por favor." } },
+    love: { text: "Ich freue mich immer, dich zu sehen.", roman: "ikh FROY-e mikh IM-mer, dikh tsoo ZEH-en", phon: { ko: "이히 프로이어 미히, 임머 디히 추 제엔.", ja: "イッヒ フロイエ ミッヒ、インマー ディッヒ ツー ゼーエン。" }, t: { "en": "I'm always happy to see you.", "ko": "널 볼 때마다 정말 기뻐.", "ja": "あなたに会えるといつも嬉しい。", "zh": "每次见到你都很开心。", "es": "Siempre me alegra verte.", "vi": "Lúc nào được gặp bạn mình cũng vui.", "th": "ดีใจทุกครั้งที่ได้เจอคุณ", "fr": "Je suis toujours content de te voir.", "id": "Aku selalu senang bisa melihatmu.", "pt": "Fico sempre feliz em te ver." } },
+    work: { text: "Können wir das Meeting um eine Stunde verschieben?", roman: "KERN-en veer das MEE-ting oom EYE-neh SHTUN-deh fer-SHEE-ben", phon: { ko: "쾨넨 비어 다스 미팅 움 아이네 슈툰데 페어시벤?", ja: "ケンネン ヴィア ダス ミーティング ウム アイネ シュトゥンデ フェアシーベン？" }, t: { "en": "Can we move the meeting by an hour?", "ko": "회의를 한 시간 미룰 수 있을까요?", "ja": "会議を1時間ずらせますか。", "zh": "能把会议推迟一个小时吗？", "es": "¿Podemos retrasar la reunión una hora?", "vi": "Mình dời cuộc họp muộn một tiếng được không?", "th": "เลื่อนประชุมออกไปหนึ่งชั่วโมงได้ไหม", "fr": "Pouvons-nous décaler la réunion d'une heure ?", "id": "Bisakah rapatnya kita mundurkan satu jam?", "pt": "Podemos adiar a reunião em uma hora?" } }
   };
   var whySceneId = null;
   var whyPlayingBtn = null;
@@ -23728,13 +23728,38 @@
     try { return sampleAudioFile(sc.text); } catch (e) { return null; }
   }
 
+  /* 🈯 WHY pronunciation line — follows the UI language's own script:
+     ko UI → natural Hangul pronunciation · ja UI → natural Katakana pronunciation
+     · every other UI → the existing Easy Phonetic roman line. */
+  function whyPhonFor(sc) {
+    if (!sc) return '';
+    if (state.lang === 'ko') return (sc.phon && sc.phon.ko) || sc.roman || '';
+    if (state.lang === 'ja') return (sc.phon && sc.phon.ja) || sc.roman || '';
+    return sc.roman || '';
+  }
+  function whyPhonLang(sc) {
+    if (state.lang === 'ko' && sc && sc.phon && sc.phon.ko) return 'ko';
+    if (state.lang === 'ja' && sc && sc.phon && sc.phon.ja) return 'ja';
+    return 'de-Latn';
+  }
+  function whyPaintPhon(sc) {
+    var rom = $('#whyRoman');
+    if (!rom) return;
+    var txt = whyPhonFor(sc);
+    rom.textContent = txt;
+    rom.lang = whyPhonLang(sc);
+    rom.hidden = !txt;
+  }
+
   function whySyncLang() {
     var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
     if (p1) p1.setAttribute('aria-label', t('whyPlayAria'));
     if (p08) p08.setAttribute('aria-label', t('whySlowAria'));
     if (!whySceneId) return;
+    var sc = whyScene(whySceneId);
     var mean = $('#whyMeaning');
-    if (mean) mean.textContent = whyMeaningFor(whyScene(whySceneId));
+    if (mean) mean.textContent = whyMeaningFor(sc);
+    whyPaintPhon(sc);
   }
 
   function whyPaint() {
@@ -23759,9 +23784,9 @@
     if (!sc) return;
     whySceneId = sceneId;
     whyErred = false;
-    var card = $('#whyCard'), el = $('#whyTarget'), rom = $('#whyRoman'), mean = $('#whyMeaning');
+    var card = $('#whyCard'), el = $('#whyTarget'), mean = $('#whyMeaning');
     if (el) el.textContent = sc.text;
-    if (rom) rom.textContent = sc.roman;
+    whyPaintPhon(sc);
     if (mean) mean.textContent = whyMeaningFor(sc);
     if (card) card.hidden = false;
     $$('.why-chip').forEach(function (b) {
@@ -23905,6 +23930,7 @@
     speakLoop3: speakLoop3,
     whyScenes: WHY_SCENES,
     whySelect: whySelect,
+    whyPhonFor: whyPhonFor,
     whyPlay: whyPlay,
     whyState: whyState,
     sampleAudioMap: SAMPLE_AUDIO_MAP,
