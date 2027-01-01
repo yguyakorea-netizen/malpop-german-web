@@ -9,7 +9,7 @@ A. repo  : audio/sample still exactly 378 MP3 (0 new repo MP3 · no audio/b2/) �
            B2_AUDIO_MAP 15,804 keys / 15,804 unique ids (Survival 2,820 + Patterns 9,764 + Rizz 70 + Vibe 150 + Vocab 3,000) /
            0 overlap with the sample map · audio/b2_map.json mirror (15,804 keys · survival 2,820 · wave17 1,000 vocab) ·
            legacy keys intact · 1호기 … 18호기 anchors mapped · 19호기 Vocab word + example anchors mapped (pairs: every item has exactly 2 clips) ·
-           index.html app.js?v=20270101b2pro15804 + styles.css?v=20261231ux2 + id="vipPass" + privacy.html ·
+           index.html app.js?v=20270101onvia1 + styles.css?v=20261231ux2 + id="vipPass" + privacy.html ·
            no doubled-word typo ("bis bis"-style) in the new keys (only legitimate German: relative clause "die die" voc-nounm-235-ex · "Sie sie" voc-nounm-1011-ex)
 B. http  : all 378 repo-local sample MP3 → 200 (localhost)
 C. js    : sampleAudioFile() = repo-local first → B2 URL second → null (smart TTS) third
@@ -40,7 +40,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = 'app.js?v=20270101b2pro15804'
+VER = 'app.js?v=20270101onvia1'
 STYLES = 'styles.css?v=20261231ux2'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/german/audio/b2/'
 PRO_KEY = 'malpop_de_pro_v1'
