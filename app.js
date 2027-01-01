@@ -20,7 +20,7 @@
   "searchAria": "Search all tabs",
   "streakOne": "🔥 Day 1 streak",
   "streakMany": "🔥 {n}-day streak",
-  "heroTitle": "Speak real German,<br>one pop at a time.",
+  "heroTitle": "Sound calm at work,<br>natural with friends,<br>and real in German.",
   "heroSub": "{pron} sounds · {voc} vocab · {vb} vibe · {rz} rizz · {pat} patterns · {surv} survival · {rg} Germany vs Austria vs Switzerland · {tb} textbook vs real · {gw} glue words · {all} searchable items",
   "phonTitle": "Easy Phonetic",
   "phonSample": "« GOO-ten TAHK » style",
@@ -402,7 +402,7 @@
   "searchAria": "전체 탭 검색",
   "streakOne": "🔥 1일 연속",
   "streakMany": "🔥 {n}일 연속",
-  "heroTitle": "진짜 독일어로 말해요,<br>한 입씩 팝처럼.",
+  "heroTitle": "일할 때는 차분하게,<br>친구와는 자연스럽게,<br>진짜 독일어로.",
   "heroSub": "발음 {pron} · 단어 {voc} · 바이브 {vb} · 리즈 {rz} · 패턴 {pat} · 생존 {surv} · 독일 vs 오스트리아 vs 스위스 {rg} · 교과서 vs 현실 {tb} · 연결어 {gw} · 검색 가능 {all}개",
   "phonTitle": "이지 포네틱",
   "phonSample": "« GOO-ten TAHK » 스타일",
@@ -784,7 +784,7 @@
   "searchAria": "全タブを検索",
   "streakOne": "🔥 1日連続",
   "streakMany": "🔥 {n}日連続",
-  "heroTitle": "本物のドイツ語を、<br>ひと口ずつ。",
+  "heroTitle": "仕事では落ち着いて、<br>友達とは自然に、<br>本物のドイツ語で。",
   "heroSub": "{pron} 発音 · {voc} 単語 · {vb} バイブ · {rz} リズ · {pat} パターン · {surv} サバイバル · {rg} ドイツ vs オーストリア vs スイス · {tb} 教科書 vs リアル · {gw} つなぎ言葉 · 検索可能 {all} 件",
   "phonTitle": "イージー・フォネティック",
   "phonSample": "« GOO-ten TAHK » スタイル",
@@ -1166,7 +1166,7 @@
   "searchAria": "搜索所有标签页",
   "streakOne": "🔥 连续 1 天",
   "streakMany": "🔥 连续 {n} 天",
-  "heroTitle": "说真正的德语，<br>像汽水一样一口一个。",
+  "heroTitle": "工作时从容，<br>朋友间自然，<br>说真正的德语。",
   "heroSub": "{pron} 发音 · {voc} 词汇 · {vb} 语气 · {rz} 情话 · {pat} 句型 · {surv} 生存 · {rg} 德国 vs 奥地利 vs 瑞士 · {tb} 课本 vs 现实 · {gw} 粘合词 · 可搜索 {all} 项",
   "phonTitle": "简易音标",
   "phonSample": "« GOO-ten TAHK » 风格",
@@ -1548,7 +1548,7 @@
   "searchAria": "Buscar en todas las pestañas",
   "streakOne": "🔥 Racha de 1 día",
   "streakMany": "🔥 Racha de {n} días",
-  "heroTitle": "Habla auténtico alemán,<br>un pop a la vez.",
+  "heroTitle": "Con calma en el trabajo,<br>natural con amigos<br>y alemán de verdad.",
   "heroSub": "{pron} sonidos · {voc} vocabulario · {vb} vibe · {rz} rizz · {pat} patrones · {surv} supervivencia · {rg} Alemania vs Austria vs Suiza · {tb} libro vs real · {gw} palabras de unión · {all} elementos buscables",
   "phonTitle": "Fonética fácil",
   "phonSample": "Estilo « GOO-ten TAHK »",
@@ -1930,7 +1930,7 @@
   "searchAria": "Tìm trong mọi tab",
   "streakOne": "🔥 Chuỗi 1 ngày",
   "streakMany": "🔥 Chuỗi {n} ngày",
-  "heroTitle": "Nói tiếng Đức thực thụ<br>mỗi lần một tiếng.",
+  "heroTitle": "Điềm tĩnh khi làm việc,<br>tự nhiên với bạn bè<br>và nói tiếng Đức thật.",
   "heroSub": "{pron} âm · {voc} từ vựng · {vb} vibe · {rz} rizz · {pat} mẫu câu · {surv} sinh tồn · {rg} Đức vs Áo vs Thụy Sĩ · {tb} sách vs thực tế · {gw} từ nối · {all} mục có thể tìm kiếm",
   "phonTitle": "Phiên âm dễ",
   "phonSample": "Kiểu « GOO-ten TAHK »",
@@ -2312,7 +2312,7 @@
   "searchAria": "ค้นหาทุกแท็บ",
   "streakOne": "🔥 ต่อเนื่อง 1 วัน",
   "streakMany": "🔥 ต่อเนื่อง {n} วัน",
-  "heroTitle": "พูดภาษาเยอรมันได้<br>ทีละคำ",
+  "heroTitle": "สงบในที่ทำงาน<br>เป็นธรรมชาติกับเพื่อน<br>และพูดเยอรมันได้จริง",
   "heroSub": "{pron} เสียง · {voc} คำศัพท์ · {vb} ไวบ์ · {rz} rizz · {pat} แพตเทิร์น · {surv} การเอาตัวรอด · {rg} เยอรมนี vs ออสเตรีย vs สวิตเซอร์แลนด์ · {tb} หนังสือเรียน vs ของจริง · {gw} คำเชื่อม · ค้นหาได้ {all} รายการ",
   "phonTitle": "ออกเสียงแบบง่าย",
   "phonSample": "สไตล์ « GOO-ten TAHK »",
@@ -2694,7 +2694,7 @@
   "searchAria": "Rechercher dans tous les onglets",
   "streakOne": "🔥 Série de 1 jour",
   "streakMany": "🔥 Série de {n} jours",
-  "heroTitle": "Parlez le vrai allemand,<br>pop après pop.",
+  "heroTitle": "Calme au travail,<br>naturel entre amis,<br>et un vrai allemand.",
   "heroSub": "{pron} sons · {voc} mots · {vb} vibes · {rz} rizz · {pat} modèles · {surv} survie · {rg} Allemagne vs Autriche vs Suisse · {tb} manuel vs réel · {gw} mots de liaison · {all} éléments consultables",
   "phonTitle": "Phonétique facile",
   "phonSample": "Style « GOO-ten TAHK »",
@@ -3076,7 +3076,7 @@
   "searchAria": "Cari di semua tab",
   "streakOne": "🔥 Runtun 1 hari",
   "streakMany": "🔥 Runtun {n} hari",
-  "heroTitle": "Bicaralah dalam bahasa Jerman yang sesungguhnya,<br>satu per satu.",
+  "heroTitle": "Tenang saat bekerja,<br>natural bersama teman,<br>dan bahasa Jerman asli.",
   "heroSub": "{pron} suara · {voc} kosakata · {vb} vibe · {rz} rizz · {pat} pola · {surv} bertahan hidup · {rg} Jerman vs Austria vs Swiss · {tb} buku teks vs nyata · {gw} kata sambung · {all} item dapat dicari",
   "phonTitle": "Fonetik mudah",
   "phonSample": "Gaya « GOO-ten TAHK »",
@@ -3458,7 +3458,7 @@
   "searchAria": "Buscar em todas as abas",
   "streakOne": "🔥 Sequência de 1 dia",
   "streakMany": "🔥 Sequência de {n} dias",
-  "heroTitle": "Fale alemão de verdade,<br>um pop de cada vez.",
+  "heroTitle": "Calmo no trabalho,<br>natural com os amigos<br>e alemão de verdade.",
   "heroSub": "{pron} sons · {voc} vocabulário · {vb} vibe · {rz} rizz · {pat} padrões · {surv} sobrevivência · {rg} Alemanha vs Áustria vs Suíça · {tb} livro vs real · {gw} palavras de ligação · {all} itens pesquisáveis",
   "phonTitle": "Fonética fácil",
   "phonSample": "Estilo « GOO-ten TAHK »",
@@ -3856,6 +3856,24 @@
   };
 
   var LANGS = ['en', 'ko', 'ja', 'zh', 'es', 'vi', 'th', 'fr', 'id', 'pt'];
+
+  /* ───────── ✨ WHY hero i18n — 3-second scene chips + trust line (10 learner languages) ───────── */
+  var WHY_I18N = {
+    en: { heroTrust: "16,120 items · 16,182 native AI MP3 · by ONVIA", whyChipTravel: "Travel", whyChipLove: "Love & Daily", whyChipWork: "Work & Opportunity", whySceneAria: "Pick a scene", whyPlayAria: "Play at 1.0x", whySlowAria: "Play slowly at 0.8x", whyError: "Couldn't load the sound — check your connection." },
+    ko: { heroTrust: "16,120개 표현 · 원어민 AI MP3 16,182개 · by ONVIA", whyChipTravel: "여행", whyChipLove: "연애·일상", whyChipWork: "직장·기회", whySceneAria: "장면 고르기", whyPlayAria: "1.0x로 재생", whySlowAria: "0.8x로 느리게 재생", whyError: "소리를 불러오지 못했어요 — 연결을 확인해 주세요." },
+    ja: { heroTrust: "16,120 項目 · ネイティブ AI MP3 16,182 本 · by ONVIA", whyChipTravel: "旅行", whyChipLove: "恋愛・日常", whyChipWork: "仕事・チャンス", whySceneAria: "場面を選ぶ", whyPlayAria: "1.0倍で再生", whySlowAria: "0.8倍でゆっくり再生", whyError: "音声を読み込めませんでした — 接続を確認してください。" },
+    zh: { heroTrust: "16,120 个内容 · 16,182 段母语级 AI MP3 · by ONVIA", whyChipTravel: "旅行", whyChipLove: "恋爱·日常", whyChipWork: "职场·机会", whySceneAria: "选择一个场景", whyPlayAria: "以 1.0 倍播放", whySlowAria: "以 0.8 倍慢速播放", whyError: "无法加载音频 — 请检查网络连接。" },
+    es: { heroTrust: "16.120 elementos · 16.182 MP3 de IA nativa · by ONVIA", whyChipTravel: "Viaje", whyChipLove: "Amor y día a día", whyChipWork: "Trabajo y oportunidad", whySceneAria: "Elige una escena", whyPlayAria: "Reproducir a 1.0x", whySlowAria: "Reproducir despacio a 0.8x", whyError: "No se pudo cargar el sonido — revisa tu conexión." },
+    vi: { heroTrust: "16.120 mục · 16.182 MP3 AI giọng bản xứ · by ONVIA", whyChipTravel: "Du lịch", whyChipLove: "Tình yêu & đời thường", whyChipWork: "Công việc & cơ hội", whySceneAria: "Chọn một cảnh", whyPlayAria: "Phát 1.0x", whySlowAria: "Phát chậm 0.8x", whyError: "Không tải được âm thanh — hãy kiểm tra kết nối." },
+    th: { heroTrust: "16,120 รายการ · MP3 AI เสียงเจ้าของภาษา 16,182 คลิป · by ONVIA", whyChipTravel: "ท่องเที่ยว", whyChipLove: "ความรัก & ชีวิตประจำวัน", whyChipWork: "งาน & โอกาส", whySceneAria: "เลือกฉาก", whyPlayAria: "เล่นที่ 1.0x", whySlowAria: "เล่นช้า ๆ ที่ 0.8x", whyError: "โหลดเสียงไม่สำเร็จ — โปรดตรวจสอบการเชื่อมต่อ" },
+    fr: { heroTrust: "16 120 éléments · 16 182 MP3 IA voix natives · by ONVIA", whyChipTravel: "Voyage", whyChipLove: "Amour & quotidien", whyChipWork: "Travail & opportunité", whySceneAria: "Choisissez une scène", whyPlayAria: "Lire à 1.0x", whySlowAria: "Lire lentement à 0.8x", whyError: "Impossible de charger le son — vérifiez votre connexion." },
+    id: { heroTrust: "16.120 item · 16.182 MP3 AI penutur asli · by ONVIA", whyChipTravel: "Jalan-jalan", whyChipLove: "Cinta & sehari-hari", whyChipWork: "Kerja & peluang", whySceneAria: "Pilih adegan", whyPlayAria: "Putar 1.0x", whySlowAria: "Putar pelan 0.8x", whyError: "Tidak dapat memuat suara — periksa koneksi Anda." },
+    pt: { heroTrust: "16.120 itens · 16.182 MP3 de IA nativa · by ONVIA", whyChipTravel: "Viagem", whyChipLove: "Amor e dia a dia", whyChipWork: "Trabalho e oportunidade", whySceneAria: "Escolha uma cena", whyPlayAria: "Reproduzir em 1.0x", whySlowAria: "Reproduzir devagar em 0.8x", whyError: "Não foi possível carregar o som — verifique sua conexão." }
+  };
+  LANGS.forEach(function (code) {
+    if (!I18N[code] || !WHY_I18N[code]) return;
+    Object.keys(WHY_I18N[code]).forEach(function (k) { I18N[code][k] = WHY_I18N[code][k]; });
+  });
   var state = {
     lang: 'en', tab: 'pron', phon: true,
     prFilter: 'all', prSel: 'pr-th-01',
@@ -20475,6 +20493,7 @@
   function sampleAudioPlay(text, rate, onEnd, onFail, keepLoop) {
     var file = sampleAudioFile(text);
     if (!file) return false;
+    if (typeof whyStop === 'function') whyStop();
     rate = rate || 1;
     try {
       if (loop.active && !keepLoop) stopLoop(true);
@@ -20510,6 +20529,7 @@
     } catch (e) { return false; }
   }
   function speakTTS(text, rate, lang) {
+    if (typeof whyStop === 'function') whyStop();
     if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
       showToast(t('ttsUnsupported'));
       return false;
@@ -20576,6 +20596,7 @@
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
   }
   function speakRaw(text, rate, lang, onEnd) {
+    if (typeof whyStop === 'function') whyStop();
     var u = new window.SpeechSynthesisUtterance(String(text));
     u.lang = lang || 'de-DE'; u.rate = rate; u.pitch = 1;
     applyVoice(u, u.lang);
@@ -20588,6 +20609,7 @@
   function speakLoop3(text, btn) {
     if (loop.active && loop.btn === btn) { stopLoop(); return; }
     stopLoop(true);
+    if (typeof whyStop === 'function') whyStop();
     if (!loopSupported() && !sampleAudioFile(text)) { showToast(t('ttsUnsupported')); return; }
     var my = ++loop.token;
     loop.active = true; loop.btn = btn;
@@ -20687,6 +20709,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     applyStaticI18n();
+    if (typeof whySyncLang === 'function') whySyncLang();
     updateStreakBadge();
     updateMicUI();
     if (hf.active) hfUpdateBar();
@@ -23118,6 +23141,7 @@
   function hfSpeak(text, rate, lang, token) {
     if (hf.token !== token || !text) return;
     if (!loopSupported()) return;
+    if (typeof whyStop === 'function') whyStop();
     try {
       var u = new window.SpeechSynthesisUtterance(String(text));
       u.lang = lang || 'de-DE'; u.rate = rate; u.pitch = 1;
@@ -23678,6 +23702,148 @@
     document.body.classList.toggle('phon-off', !state.phon);
   }
 
+
+  /* ───────── ✨ WHY hero — 3-second scene chips + slim sample card ─────────
+     WHY headline → tap ✈️ / 💕 / 💼 → one real line plays from the existing native MP3
+     (repo-local audio/sample first → Backblaze B2 stream · both already in SAMPLE_AUDIO_MAP / B2_AUDIO_MAP).
+     No new audio is generated — each line is an existing site item:
+       travel · Einen Kaffee, bitte. → sv-cafe-01 · audio/sample/sv-cafe-01.mp3 (local)
+       love · Ich freue mich immer, dich zu sehen. → rz-cute-34 · Backblaze B2 rz-cute-34.mp3
+       work · Können wir das Meeting um eine Stunde verschieben? → sv-office-036 · Backblaze B2 sv-office-036.mp3 */
+  var WHY_SCENES = {
+    travel: { text: "Einen Kaffee, bitte.", roman: "EYE-nen KAF-feh, BIT-teh", t: { "en": "A coffee, please.", "ko": "커피 한 잔 주세요.", "ja": "コーヒーを一つお願いします。", "zh": "请给我一杯咖啡。", "es": "Un café, por favor.", "vi": "Cho tôi một ly cà phê.", "th": "ขอกาแฟหนึ่งแก้ว", "fr": "Un café, s'il vous plaît.", "id": "Satu kopi, tolong.", "pt": "Um café, por favor." } },
+    love: { text: "Ich freue mich immer, dich zu sehen.", roman: "ikh FROY-e mikh IM-mer, dikh tsoo ZEH-en", t: { "en": "I'm always happy to see you.", "ko": "널 볼 때마다 정말 기뻐.", "ja": "あなたに会えるといつも嬉しい。", "zh": "每次见到你都很开心。", "es": "Siempre me alegra verte.", "vi": "Lúc nào được gặp bạn mình cũng vui.", "th": "ดีใจทุกครั้งที่ได้เจอคุณ", "fr": "Je suis toujours content de te voir.", "id": "Aku selalu senang bisa melihatmu.", "pt": "Fico sempre feliz em te ver." } },
+    work: { text: "Können wir das Meeting um eine Stunde verschieben?", roman: "KERN-en veer das MEE-ting oom EYE-neh SHTUN-deh fer-SHEE-ben", t: { "en": "Can we move the meeting by an hour?", "ko": "회의를 한 시간 미룰 수 있을까요?", "ja": "会議を1時間ずらせますか。", "zh": "能把会议推迟一个小时吗？", "es": "¿Podemos retrasar la reunión una hora?", "vi": "Mình dời cuộc họp muộn một tiếng được không?", "th": "เลื่อนประชุมออกไปหนึ่งชั่วโมงได้ไหม", "fr": "Pouvons-nous décaler la réunion d'une heure ?", "id": "Bisakah rapatnya kita mundurkan satu jam?", "pt": "Podemos adiar a reunião em uma hora?" } }
+  };
+  var whySceneId = null;
+  var whyPlayingBtn = null;
+  var whyBound = false;
+  var whyErred = false;
+
+  function whyAudioEl() { return $('#whyAudio'); }
+  function whyScene(id) { return (id && WHY_SCENES[id]) || null; }
+  function whyMeaningFor(sc) { return sc ? (sc.t[state.lang] || sc.t.en || '') : ''; }
+  function whySrcFor(sc) {
+    if (!sc) return null;
+    try { return sampleAudioFile(sc.text); } catch (e) { return null; }
+  }
+
+  function whySyncLang() {
+    var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
+    if (p1) p1.setAttribute('aria-label', t('whyPlayAria'));
+    if (p08) p08.setAttribute('aria-label', t('whySlowAria'));
+    if (!whySceneId) return;
+    var mean = $('#whyMeaning');
+    if (mean) mean.textContent = whyMeaningFor(whyScene(whySceneId));
+  }
+
+  function whyPaint() {
+    var a = whyAudioEl();
+    var playing = !!(a && !a.paused && !a.ended && whyPlayingBtn);
+    $$('.why-play').forEach(function (b) {
+      var on = playing && b === whyPlayingBtn;
+      b.classList.toggle('is-playing', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function whyStop() {
+    var a = whyAudioEl();
+    if (a && !a.paused) { try { a.pause(); } catch (e) { /* ignore */ } }
+    whyPlayingBtn = null;
+    whyPaint();
+  }
+
+  function whySelect(sceneId, autoplay) {
+    var sc = whyScene(sceneId);
+    if (!sc) return;
+    whySceneId = sceneId;
+    whyErred = false;
+    var card = $('#whyCard'), el = $('#whyTarget'), rom = $('#whyRoman'), mean = $('#whyMeaning');
+    if (el) el.textContent = sc.text;
+    if (rom) rom.textContent = sc.roman;
+    if (mean) mean.textContent = whyMeaningFor(sc);
+    if (card) card.hidden = false;
+    $$('.why-chip').forEach(function (b) {
+      var on = b.getAttribute('data-scene') === sceneId;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (autoplay) whyPlay(1.0);
+  }
+
+  function whyPlay(rate) {
+    var sc = whyScene(whySceneId);
+    var a = whyAudioEl();
+    if (!sc || !a) return;
+    var src = whySrcFor(sc);
+    if (!src) { whyPlayFailed(); return; }
+    whyErred = false;
+    try { stopSampleAudio(); } catch (e) { /* ignore */ }
+    try { if (loop.active) stopLoop(true); } catch (e) { /* ignore */ }
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+    try { if (typeof hf !== 'undefined' && hf.active) stopHandsfree(true); } catch (e) { /* ignore */ }
+    try { a.pause(); } catch (e) { /* ignore */ }
+    if (a.getAttribute('data-src') !== src) {
+      a.setAttribute('data-src', src);
+      a.src = src;
+    }
+    try { a.currentTime = 0; } catch (e) { /* ignore */ }
+    a.defaultPlaybackRate = rate;
+    a.playbackRate = rate;
+    try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (e) { /* ignore */ }
+    whyPlayingBtn = rate < 1 ? $('#whyPlaySlow') : $('#whyPlay1x');
+    whyPaint();
+    var p = null;
+    try { p = a.play(); } catch (e) { whyPlayFailed(); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { whyErred = false; whyPaint(); }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (err && err.name === 'NotAllowedError') { whyPlayingBtn = null; whyPaint(); return; }
+        whyPlayFailed();
+      });
+    }
+  }
+
+  function whyPlayFailed() {
+    whyPlayingBtn = null;
+    whyPaint();
+    if (!whyErred) { whyErred = true; try { showToast(t('whyError')); } catch (e) { /* ignore */ } }
+  }
+
+  function whyState() {
+    var a = whyAudioEl();
+    return {
+      scene: whySceneId,
+      src: (a && (a.currentSrc || a.src)) || '',
+      paused: a ? a.paused : true,
+      t: a ? +Number(a.currentTime || 0).toFixed(2) : 0,
+      rate: a ? a.playbackRate : 0,
+      err: (a && a.error) ? a.error.code : 0,
+      hidden: (function () { var c = $('#whyCard'); return c ? c.hidden : true; })()
+    };
+  }
+
+  function initWhy() {
+    if (whyBound) return;
+    var wrap = $('#whyTry');
+    if (!wrap) return;
+    whyBound = true;
+    $$('.why-chip').forEach(function (b) {
+      b.addEventListener('click', function () { whySelect(b.getAttribute('data-scene'), true); });
+    });
+    var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
+    if (p1) p1.addEventListener('click', function () { whyPlay(1.0); });
+    if (p08) p08.addEventListener('click', function () { whyPlay(0.8); });
+    var a = whyAudioEl();
+    if (a) {
+      a.addEventListener('playing', whyPaint);
+      a.addEventListener('pause', function () { if (a.paused) { whyPlayingBtn = null; whyPaint(); } });
+      a.addEventListener('ended', function () { whyPlayingBtn = null; whyPaint(); });
+      a.addEventListener('error', function () { if (a.getAttribute('data-src')) whyPlayFailed(); });
+    }
+  }
+
   /* ═══════════════ Init ═══════════════ */
   function detectLang() {
     var saved = store.get(LS.lang);
@@ -23709,6 +23875,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     applyStaticI18n();
+    initWhy();
     questLoad();
     renderQuest();
     updateStreakBadge();
@@ -23736,6 +23903,10 @@
     _setPro: setPro,
     speak: speak,
     speakLoop3: speakLoop3,
+    whyScenes: WHY_SCENES,
+    whySelect: whySelect,
+    whyPlay: whyPlay,
+    whyState: whyState,
     sampleAudioMap: SAMPLE_AUDIO_MAP,
     sampleAudioFile: sampleAudioFile,
     sampleAudioPlay: sampleAudioPlay,
