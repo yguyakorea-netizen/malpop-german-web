@@ -4,6 +4,8 @@ Real German one pop at a time — a mobile-first, zero-build static web app for 
 (`en · ko · ja · zh · es · vi · th · fr · id · pt`).
 
 
+> **🎙️ P0 패턴 예문 누락 백필 Wave 2 (2027-01-02) — +53 클립 → B2 text-keyed 16,057** (16,004 → 16,057 · MALPOP_DE_PATTERNS 21 + EXT 32 · `pt-b-673-ex2` 「Ich arbeite gern hier.」 … `pt-p-30-ex2` 「Können wir einen Termin für nächste Woche vereinbaren?」 · de-DE-KatjaNeural · ETag==MD5 53/53 · ASR 53/53 ≥ 0.80 · `app.js?v=20270102pat366`)
+
 ## 🚇 Commute 10 — 10-minute audio · offline pack · story card (2027-01-02 · 서버비 ₩0)
 
 - **① 10-minute commute audio** — slim navy home row `#cmEntryMount` (right under the hero) → `#cmSheet`: 4 themes × 20 lines, all existing native MP3s (0 new clips): ✈️ Airport & Survival (survival: airport · immigration · hotel · transport · hospital · emergency), ☕ Food & Café (cafe · restaurant · shopping), 🏠 Home & Errands (lazy ensureData('surv2' → 'surv3'): post · rent · delivery · bank · paperwork), 🔖 Favorites (your ⭐ `malpop_de_saved_v1` bookmarks, up to 20). Each line: 1.0x → 2.6 s follow-along pause → 0.8x → next, looped until the 10:00 timer ends · Media Session API (lock-screen play / pause / prev / next) · cream `#FAF7F2` / deep-navy `#15243F` mini player `#cmBar` · daily 600 s allowance (`malpop_de_commute_daily_v1`) → Pro modal, Pro unlimited.
