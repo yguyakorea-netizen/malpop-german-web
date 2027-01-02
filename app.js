@@ -3834,6 +3834,10 @@
   "gsearchTotal": "🔍 {n} itens pesquisáveis ​​— todas as guias de uma vez."
  }
 };
+  /* 🌐 i18n leak fix (2027-01-02) — aria labels that were hard-coded English → localized for all 10 UI languages */
+  var I18N_ARIA = {"en": {"heroAria": "Welcome", "categoryFilterAria": "Category filter", "vibeFilterAria": "Vibe filter", "levelFilterAria": "Level filter", "regionFilterAria": "Region filter", "connGuideAria": "Glue words guide", "searchVocAria": "Search vocabulary", "searchPatAria": "Search patterns", "searchSurvAria": "Search phrases", "listenAria": "Listen", "listenTbAria": "Listen textbook line", "listenRealAria": "Listen real line", "backAria": "Back", "playAria": "Play at 1.0x", "playSlowAria": "Play slowly at 0.8x", "handsfreeBarAria": "Hands-free player"}, "ko": {"heroAria": "환영합니다", "categoryFilterAria": "카테고리 필터", "vibeFilterAria": "바이브 필터", "levelFilterAria": "단계 필터", "regionFilterAria": "지역 필터", "connGuideAria": "연결어 안내", "searchVocAria": "단어 검색", "searchPatAria": "패턴 검색", "searchSurvAria": "문장 검색", "listenAria": "듣기", "listenTbAria": "교과서 표현 듣기", "listenRealAria": "실제 표현 듣기", "backAria": "뒤로", "playAria": "1.0x로 재생", "playSlowAria": "0.8x로 느리게 재생", "handsfreeBarAria": "핸즈프리 플레이어"}, "ja": {"heroAria": "ようこそ", "categoryFilterAria": "カテゴリーで絞り込み", "vibeFilterAria": "ニュアンスで絞り込み", "levelFilterAria": "レベルで絞り込み", "regionFilterAria": "地域で絞り込み", "connGuideAria": "つなぎ言葉ガイド", "searchVocAria": "単語を検索", "searchPatAria": "パターンを検索", "searchSurvAria": "フレーズを検索", "listenAria": "聞く", "listenTbAria": "教科書の表現を聞く", "listenRealAria": "実際の言い方を聞く", "backAria": "戻る", "playAria": "1.0倍で再生", "playSlowAria": "0.8倍でゆっくり再生", "handsfreeBarAria": "ハンズフリープレーヤー"}, "zh": {"heroAria": "欢迎", "categoryFilterAria": "分类筛选", "vibeFilterAria": "语气筛选", "levelFilterAria": "等级筛选", "regionFilterAria": "地区筛选", "connGuideAria": "连接词指南", "searchVocAria": "搜索单词", "searchPatAria": "搜索句型", "searchSurvAria": "搜索句子", "listenAria": "听", "listenTbAria": "听教科书例句", "listenRealAria": "听地道说法", "backAria": "返回", "playAria": "以 1.0 倍播放", "playSlowAria": "以 0.8 倍慢速播放", "handsfreeBarAria": "免提播放器"}, "es": {"heroAria": "Bienvenido", "categoryFilterAria": "Filtro de categoría", "vibeFilterAria": "Filtro de tono", "levelFilterAria": "Filtro de nivel", "regionFilterAria": "Filtro de región", "connGuideAria": "Guía de palabras de enlace", "searchVocAria": "Buscar en el vocabulario", "searchPatAria": "Buscar en los patrones", "searchSurvAria": "Buscar en las frases", "listenAria": "Escuchar", "listenTbAria": "Escuchar la frase del libro", "listenRealAria": "Escuchar la frase real", "backAria": "Atrás", "playAria": "Reproducir a 1.0x", "playSlowAria": "Reproducir despacio a 0.8x", "handsfreeBarAria": "Reproductor manos libres"}, "vi": {"heroAria": "Chào mừng", "categoryFilterAria": "Lọc theo danh mục", "vibeFilterAria": "Lọc theo sắc thái", "levelFilterAria": "Lọc theo cấp độ", "regionFilterAria": "Lọc theo vùng", "connGuideAria": "Hướng dẫn từ nối", "searchVocAria": "Tìm trong từ vựng", "searchPatAria": "Tìm trong mẫu câu", "searchSurvAria": "Tìm trong cụm từ", "listenAria": "Nghe", "listenTbAria": "Nghe câu trong sách giáo khoa", "listenRealAria": "Nghe câu thực tế", "backAria": "Quay lại", "playAria": "Phát ở tốc độ 1.0x", "playSlowAria": "Phát chậm ở 0.8x", "handsfreeBarAria": "Trình phát rảnh tay"}, "th": {"heroAria": "ยินดีต้อนรับ", "categoryFilterAria": "ตัวกรองหมวดหมู่", "vibeFilterAria": "ตัวกรองอารมณ์", "levelFilterAria": "ตัวกรองระดับ", "regionFilterAria": "ตัวกรองภูมิภาค", "connGuideAria": "คู่มือคำเชื่อม", "searchVocAria": "ค้นหาคำศัพท์", "searchPatAria": "ค้นหาแพตเทิร์น", "searchSurvAria": "ค้นหาวลี", "listenAria": "ฟัง", "listenTbAria": "ฟังประโยคในตำรา", "listenRealAria": "ฟังประโยคจริง", "backAria": "ย้อนกลับ", "playAria": "เล่นที่ 1.0x", "playSlowAria": "เล่นช้า ๆ ที่ 0.8x", "handsfreeBarAria": "เครื่องเล่นแบบไม่ต้องถือ"}, "fr": {"heroAria": "Bienvenue", "categoryFilterAria": "Filtrer par catégorie", "vibeFilterAria": "Filtrer par ton", "levelFilterAria": "Filtrer par niveau", "regionFilterAria": "Filtrer par région", "connGuideAria": "Guide des mots de liaison", "searchVocAria": "Rechercher dans le vocabulaire", "searchPatAria": "Rechercher dans les modèles", "searchSurvAria": "Rechercher dans les phrases", "listenAria": "Écouter", "listenTbAria": "Écouter la phrase du manuel", "listenRealAria": "Écouter la phrase réelle", "backAria": "Retour", "playAria": "Lire à 1.0x", "playSlowAria": "Lire lentement à 0.8x", "handsfreeBarAria": "Lecteur mains libres"}, "id": {"heroAria": "Selamat datang", "categoryFilterAria": "Filter kategori", "vibeFilterAria": "Filter nuansa", "levelFilterAria": "Filter level", "regionFilterAria": "Filter wilayah", "connGuideAria": "Panduan kata penghubung", "searchVocAria": "Cari kosakata", "searchPatAria": "Cari pola", "searchSurvAria": "Cari frasa", "listenAria": "Dengarkan", "listenTbAria": "Dengarkan kalimat buku teks", "listenRealAria": "Dengarkan kalimat asli", "backAria": "Kembali", "playAria": "Putar 1.0x", "playSlowAria": "Putar pelan 0.8x", "handsfreeBarAria": "Pemutar bebas tangan"}, "pt": {"heroAria": "Bem-vindo", "categoryFilterAria": "Filtrar por categoria", "vibeFilterAria": "Filtrar por tom", "levelFilterAria": "Filtrar por nível", "regionFilterAria": "Filtrar por região", "connGuideAria": "Guia de palavras de ligação", "searchVocAria": "Buscar no vocabulário", "searchPatAria": "Buscar nos padrões", "searchSurvAria": "Buscar nas frases", "listenAria": "Ouvir", "listenTbAria": "Ouvir a frase do livro", "listenRealAria": "Ouvir a frase real", "backAria": "Voltar", "playAria": "Reproduzir em 1.0x", "playSlowAria": "Reproduzir devagar em 0.8x", "handsfreeBarAria": "Reprodutor mãos livres"}};
+  Object.keys(I18N_ARIA).forEach(function (l) { if (!I18N[l]) return; Object.keys(I18N_ARIA[l]).forEach(function (k) { I18N[l][k] = I18N_ARIA[l][k]; }); });
+
 
 
 
@@ -21136,7 +21140,7 @@
         '<div class="jp-main">' +
           '<div class="jp-big notranslate" lang="de" translate="no">' + esc(it.en) + '</div>' + phonRow(it.en, '') +
         '</div>' +
-        '<button class="speak-big" type="button" data-speak="' + esc(it.en) + '" data-lang="de-DE" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
+        '<button class="speak-big" type="button" data-speak="' + esc(it.en) + '" data-lang="de-DE" data-rate="1" data-pulse="1" aria-label="' + esc(t('listenAria')) + '">🔊</button>' +
       '</div>' +
       '<div class="tip-box"><span class="tip-tag">' + esc(t('tipTag')) + '</span><p class="notranslate" lang="de" translate="no">' + esc(it.tip) + '</p></div>' +
       '<div class="actions">' +
@@ -21239,12 +21243,12 @@
         '<div class="cmp-row cmpr-a">' +
           '<span class="cmp-region">' + esc(la) + '</span>' +
           '<span class="cmp-phrase"><span class="cmp-jp notranslate" lang="de" translate="no">' + esc(it.us) + '</span>' + phonRow(it.us, '') + '</span>' +
-          '<button class="cmp-listen" type="button" data-speak="' + esc(it.us) + '" data-lang="de-DE" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
+          '<button class="cmp-listen" type="button" data-speak="' + esc(it.us) + '" data-lang="de-DE" data-rate="1" data-pulse="1" aria-label="' + esc(t('listenAria')) + '">🔊</button>' +
         '</div>' +
         '<div class="cmp-row cmpr-dial">' +
           '<span class="cmp-region">' + esc(lb) + '</span>' +
           '<span class="cmp-phrase"><span class="cmp-jp notranslate" lang="de" translate="no">' + esc(it.other) + '</span>' + phonRow(it.other, '') + '</span>' +
-          '<button class="cmp-listen" type="button" data-speak="' + esc(it.other) + '" data-lang="' + esc(lang) + '" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
+          '<button class="cmp-listen" type="button" data-speak="' + esc(it.other) + '" data-lang="' + esc(lang) + '" data-rate="1" data-pulse="1" aria-label="' + esc(t('listenAria')) + '">🔊</button>' +
         '</div>' +
         '<div class="cmp-meaning"><span class="cmp-mean-lbl">' + esc(t('dialMeaning')) + '</span> <span class="notranslate" lang="de" translate="no">' + esc(it.note) + '</span></div>' +
         '<div class="actions cmp-acts">' +
@@ -21287,12 +21291,12 @@
       '<div class="tb-row tb-textbook">' +
         '<span class="tb-tag">📖 ' + esc(t('textbookTextbook')) + '</span>' +
         '<div class="tb-phrase"><div class="tb-jp notranslate" lang="de" translate="no">' + esc(it.textbook) + '</div>' + phonRow(it.textbook, '') + '</div>' +
-        '<button class="cmp-listen" type="button" data-speak="' + esc(it.textbook) + '" data-lang="de-DE" data-rate="1" data-pulse="1" aria-label="Listen textbook line">🔊</button>' +
+        '<button class="cmp-listen" type="button" data-speak="' + esc(it.textbook) + '" data-lang="de-DE" data-rate="1" data-pulse="1" aria-label="' + esc(t('listenTbAria')) + '">🔊</button>' +
       '</div>' +
       '<div class="tb-row tb-real">' +
         '<span class="tb-tag">🧑 ' + esc(t('textbookReal')) + '</span>' +
         '<div class="tb-phrase"><div class="tb-jp notranslate" lang="de" translate="no">' + esc(it.real) + '</div>' + phonRow(it.real, '') + '</div>' +
-        '<button class="cmp-listen" type="button" data-speak="' + esc(it.real) + '" data-lang="de-DE" data-rate="1" data-pulse="1" aria-label="Listen real line">🔊</button>' +
+        '<button class="cmp-listen" type="button" data-speak="' + esc(it.real) + '" data-lang="de-DE" data-rate="1" data-pulse="1" aria-label="' + esc(t('listenRealAria')) + '">🔊</button>' +
       '</div>' +
       '<div class="tip-box"><span class="tip-tag">' + esc(t('noteTag')) + '</span><p class="notranslate" lang="de" translate="no">' + esc(it.note) + '</p></div>' +
       '<div class="actions">' +
@@ -21780,7 +21784,7 @@
           '<div class="jp-big notranslate" lang="de" translate="no">' + esc(it.w) + ' <span class="voc-pos">' + esc(it.pos) + '</span></div>' +
           phonRow(it.w, it.say) +
         '</div>' +
-        '<button class="speak-big" type="button" data-speak="' + esc(it.w) + '" data-lang="de-DE" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
+        '<button class="speak-big" type="button" data-speak="' + esc(it.w) + '" data-lang="de-DE" data-rate="1" data-pulse="1" aria-label="' + esc(t('listenAria')) + '">🔊</button>' +
       '</div>' +
       '<div class="meaning notranslate" translate="no">' + esc(vocMeaning(it)) + '</div>' +
       '<div class="tip-box"><span class="tip-tag">' + esc(t('tipTag')) + '</span><p class="notranslate" lang="de" translate="no">' + esc(it.tip) + '</p></div>' +
@@ -22019,7 +22023,7 @@
         '<div class="jp-main">' +
           '<div class="jp-big rz-jp notranslate" lang="de" translate="no">' + esc(it.line) + '</div>' + phonRow(it.line, '') +
         '</div>' +
-        '<button class="speak-big" type="button" data-speak="' + esc(it.line) + '" data-lang="de-DE" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
+        '<button class="speak-big" type="button" data-speak="' + esc(it.line) + '" data-lang="de-DE" data-rate="1" data-pulse="1" aria-label="' + esc(t('listenAria')) + '">🔊</button>' +
       '</div>' +
       '<div class="tip-box"><span class="tip-tag">' + esc(t('rizzTip')) + '</span><p class="notranslate" lang="de" translate="no">' + esc(it.use) + '</p></div>' +
       '<div class="actions">' +
@@ -22978,7 +22982,7 @@
     var pct = Math.round((state.quiz.idx / total) * 100);
     var keys = ['A', 'B', 'C', 'D'];
     var html = '<div class="qz-top">' +
-      '<button class="qz-back" type="button" data-quiz-back aria-label="Back">←</button>' +
+      '<button class="qz-back" type="button" data-quiz-back aria-label="' + esc(t('backAria')) + '">←</button>' +
       '<span class="qz-badge ql-' + lv.tint + '">' + lv.icon + ' ' + esc(fmt('quizLvBadge', { n: lv.n })) + ' · ' + esc(t(lv.nameKey)) + '</span>' +
       '<span class="qz-score">' + esc(fmt('quizScore', { s: state.quiz.score })) + '</span>' +
     '</div>' +
