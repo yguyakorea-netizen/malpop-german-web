@@ -178,11 +178,8 @@
   "priceYearly": "Yearly",
   "priceYearlySub": "7-day trial at launch · $4.17/mo",
   "saveBadge": "SAVE 40%",
-  "priceLifetime": "Launch Lifetime",
-  "priceLifetimeSub": "Launch price · keep forever",
   "perMo": "/mo",
   "perYr": "/yr",
-  "once": "once",
   "proCta": "Pro opens at Google Play launch",
   "proFine": "This web preview is open to browse. Pro unlocks with Google Play billing when the app launches.",
   "proNoteGeneric": "PRO items unlock with MalPop Pro at launch. Everything marked SAMPLE is yours to explore now.",
@@ -560,11 +557,8 @@
   "priceYearly": "연간",
   "priceYearlySub": "출시 시 7일 체험 · 월 $4.17",
   "saveBadge": "40% 할인",
-  "priceLifetime": "출시 평생권",
-  "priceLifetimeSub": "출시 가격 · 영구 보관",
   "perMo": "/월",
   "perYr": "/년",
-  "once": "1회",
   "proCta": "Pro는 Google Play 출시 때 열려요",
   "proFine": "이 웹 미리보기는 탐색용으로 열려 있어요. 앱 출시 때 Google Play 결제로 Pro가 열립니다.",
   "proNoteGeneric": "PRO 항목은 출시 때 MalPop Pro로 열립니다. SAMPLE 표시 항목은 지금 바로 볼 수 있어요.",
@@ -942,11 +936,8 @@
   "priceYearly": "年額",
   "priceYearlySub": "リリース時7日間トライアル · 月$4.17",
   "saveBadge": "40% OFF",
-  "priceLifetime": "リリース限定 生涯版",
-  "priceLifetimeSub": "リリース価格 · ずっと使える",
   "perMo": "/月",
   "perYr": "/年",
-  "once": "一回",
   "proCta": "ProはGoogle Play公開時に解放",
   "proFine": "このウェブプレビューは閲覧用に開放されています。アプリ公開時にGoogle Playの課金でProが解放されます。",
   "proNoteGeneric": "PRO項目は公開時にMalPop Proで解放されます。SAMPLE表示の項目は今すぐ見られます。",
@@ -1324,11 +1315,8 @@
   "priceYearly": "年付",
   "priceYearlySub": "发布时 7 天试用 · 每月 $4.17",
   "saveBadge": "省 40%",
-  "priceLifetime": "发布期终身版",
-  "priceLifetimeSub": "发布价 · 永久使用",
   "perMo": "/月",
   "perYr": "/年",
-  "once": "一次",
   "proCta": "Pro 将在 Google Play 发布时开放",
   "proFine": "这个网页预览开放浏览。应用发布时通过 Google Play 付费解锁 Pro。",
   "proNoteGeneric": "PRO 项目将在发布时用 MalPop Pro 解锁。标有 SAMPLE 的内容现在就能看。",
@@ -1706,11 +1694,8 @@
   "priceYearly": "Anual",
   "priceYearlySub": "Prueba de 7 días al lanzar · $4.17/mes",
   "saveBadge": "AHORRA 40%",
-  "priceLifetime": "Lanzamiento vitalicio",
-  "priceLifetimeSub": "Precio de lanzamiento · para siempre",
   "perMo": "/mes",
   "perYr": "/año",
-  "once": "una vez",
   "proCta": "Pro se abre en el lanzamiento en Google Play",
   "proFine": "Esta vista web está abierta para navegar. Pro se desbloquea con el pago de Google Play cuando se lance la app.",
   "proNoteGeneric": "Los elementos PRO se desbloquean con MalPop Pro al lanzar. Todo lo marcado SAMPLE es tuyo para explorar ahora.",
@@ -2088,11 +2073,8 @@
   "priceYearly": "Hàng năm",
   "priceYearlySub": "Dùng thử 7 ngày khi ra mắt · $4.17/tháng",
   "saveBadge": "TIẾT KIỆM 40%",
-  "priceLifetime": "Trọn đời ra mắt",
-  "priceLifetimeSub": "Giá ra mắt · giữ mãi mãi",
   "perMo": "/tháng",
   "perYr": "/năm",
-  "once": "một lần",
   "proCta": "Pro mở khi ra mắt trên Google Play",
   "proFine": "Bản xem trước web này mở để xem. Pro mở khóa bằng thanh toán Google Play khi ứng dụng ra mắt.",
   "proNoteGeneric": "Mục PRO mở khóa với MalPop Pro khi ra mắt. Mọi thứ ghi SAMPLE bạn xem được ngay.",
@@ -2470,11 +2452,8 @@
   "priceYearly": "รายปี",
   "priceYearlySub": "ทดลอง 7 วันตอนเปิดตัว · $4.17/เดือน",
   "saveBadge": "ประหยัด 40%",
-  "priceLifetime": "ตลอดชีพตอนเปิดตัว",
-  "priceLifetimeSub": "ราคาเปิดตัว · เก็บไว้ตลอด",
   "perMo": "/เดือน",
   "perYr": "/ปี",
-  "once": "ครั้งเดียว",
   "proCta": "Pro จะเปิดตอนเปิดตัวบน Google Play",
   "proFine": "หน้าเว็บตัวอย่างนี้เปิดให้ชม Pro จะปลดล็อกด้วยการชำระเงิน Google Play เมื่อแอปเปิดตัว",
   "proNoteGeneric": "รายการ PRO จะปลดล็อกด้วย MalPop Pro ตอนเปิดตัว ทุกอย่างที่ติด SAMPLE ดูได้เลยตอนนี้",
@@ -2852,11 +2831,8 @@
   "priceYearly": "Annuel",
   "priceYearlySub": "Essai 7 jours au lancement · 4,17 $/mois",
   "saveBadge": "ÉCONOMISE 40 %",
-  "priceLifetime": "À vie au lancement",
-  "priceLifetimeSub": "Prix de lancement · pour toujours",
   "perMo": "/mois",
   "perYr": "/an",
-  "once": "une fois",
   "proCta": "Pro s'ouvre au lancement sur Google Play",
   "proFine": "Cet aperçu web est ouvert à la navigation. Pro se débloque avec le paiement Google Play au lancement de l'app.",
   "proNoteGeneric": "Les éléments PRO se débloquent avec MalPop Pro au lancement. Tout ce qui est marqué SAMPLE est à explorer dès maintenant.",
@@ -3234,11 +3210,8 @@
   "priceYearly": "Tahunan",
   "priceYearlySub": "Uji coba 7 hari saat rilis · $4,17/bln",
   "saveBadge": "HEMAT 40%",
-  "priceLifetime": "Seumur Hidup Rilis",
-  "priceLifetimeSub": "Harga rilis · simpan selamanya",
   "perMo": "/bln",
   "perYr": "/thn",
-  "once": "sekali",
   "proCta": "Pro terbuka saat rilis di Google Play",
   "proFine": "Pratinjau web ini terbuka untuk dijelajahi. Pro terbuka lewat pembayaran Google Play saat aplikasi rilis.",
   "proNoteGeneric": "Item PRO terbuka dengan MalPop Pro saat rilis. Semua yang bertanda SAMPLE bisa kamu jelajahi sekarang.",
@@ -3616,11 +3589,8 @@
   "priceYearly": "Anual",
   "priceYearlySub": "Teste de 7 dias no lançamento · US$ 4,17/mês",
   "saveBadge": "ECONOMIZE 40%",
-  "priceLifetime": "Vitalício de lançamento",
-  "priceLifetimeSub": "Preço de lançamento · para sempre",
   "perMo": "/mês",
   "perYr": "/ano",
-  "once": "uma vez",
   "proCta": "A Pro abre no lançamento no Google Play",
   "proFine": "Esta prévia web está aberta para navegar. A Pro é desbloqueada com o pagamento do Google Play quando o app for lançado.",
   "proNoteGeneric": "Os itens PRO são desbloqueados com o MalPop Pro no lançamento. Tudo marcado SAMPLE é seu para explorar agora.",
@@ -20974,6 +20944,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     applyStaticI18n();
+    if (window.__mpI18nReveal) window.__mpI18nReveal();
     if (typeof whySyncLang === 'function') whySyncLang();
     updateStreakBadge();
     updateMicUI();
@@ -23739,6 +23710,24 @@
     var po = tgt.closest('[data-pro-open]');
     if (po) { openPro(po.getAttribute('data-pro-open')); return; }
 
+    // 🔒 PRO locked card (vocab · survival · textbook · patterns · vibe · rizz · business · humor · literal · connectors): its 듣기 1.0x / 느리게 0.8x / 🔊 / 3× loop / 복습 buttons open the Pro sheet — never play speech or show the browser TTS toast
+    var lkCard = tgt.closest('.card.is-locked');
+    if (lkCard && tgt.closest('[data-speak], [data-loop3], [data-srs-add]')) {
+      var lkReason = lkCard.classList.contains('voc-card') ? 'vocab'
+        : lkCard.classList.contains('surv-card') ? 'survival'
+        : lkCard.classList.contains('tb-card') ? 'textbook'
+        : lkCard.classList.contains('pat-card') ? 'patterns'
+        : lkCard.classList.contains('vb-card') ? 'vibe'
+        : lkCard.classList.contains('rz-card') ? 'rizz'
+        : lkCard.classList.contains('bz-card') ? 'business'
+        : lkCard.classList.contains('hm-card') ? 'humor'
+        : lkCard.classList.contains('lt-card') ? 'literal'
+        : lkCard.classList.contains('gw-card') ? 'connectors'
+        : (lkCard.getAttribute('data-pro-open') || 'generic');
+      openPro(lkReason);
+      return;
+    }
+
     // 🖼️ 9:16 emergency wallpaper
     if (tgt.closest('#ewGenerate')) { ewGenerate(true); return; }
     if (tgt.closest('#ewShare')) { ewShare(); return; }
@@ -24370,6 +24359,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     applyStaticI18n();
+    if (window.__mpI18nReveal) window.__mpI18nReveal();
     initWhy();
     questLoad();
     renderQuest();
