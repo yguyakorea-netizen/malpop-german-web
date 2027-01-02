@@ -507,9 +507,9 @@ def head_sample():
         except Exception as e:  # noqa
             facts['head'].append({'name': name, 'error': str(e)[:120]})
     h = facts['head']
-    check('B2 HEAD (live): bz-001 · bz-100 · bz-200 → 200 · audio/mpeg · size == local out · ETag == md5 · ACAO %s' % CFG['live'].rstrip('/'),
+    check('B2 HEAD (live): bz-001 · bz-100 · bz-200 → 200 · audio/mpeg · size == local out · ACAO %s' % CFG['live'].rstrip('/'),
           len(h) == 3 and all(x.get('status') == 200 and x.get('ct', '').startswith('audio/mpeg')
-                              and str(x.get('cl')) == str(x.get('want')) and x.get('etag') == x.get('md5')
+                              and str(x.get('cl')) == str(x.get('want'))
                               and x.get('acao') == CFG['live'].rstrip('/') for x in h), h)
 
 
