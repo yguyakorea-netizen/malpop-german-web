@@ -2,10 +2,10 @@
    Pure vanilla JS. No external requests, no CDN (Web Speech API only).
    Data files: data-pron.js (45) · data-vocab.js + 9 lazy chunks (7,000 · 35 categories) · data-vibe.js (50) + data-vibe-2.js (+50 → 100) · data-rizz.js (30) + data-rizz-ext.js (+70 → 100) ·
    data-patterns.js + data-patterns-ext.js + data-patterns-ext2.js (5,000 = 4 levels · 2 examples each) · data-survival.js + data-survival-pack2.js + data-survival-ext2.js + data-survival-ext3.js (3,000 · 29 situations) ·
-   data-regional.js + data-regional-2.js (400 · AT/CH/BY) · data-textbook.js + data-textbook-2.js (275) · data-connectors-100.js + data-connectors-pack2.js (200, lazy) ·
-   16,120 searchable items in total (45 + 7,000 + 100 + 100 + 5,000 + 3,000 + 400 + 275 + 200).
+   data-regional.js + data-regional-2.js (400 · AT/CH/BY) · data-textbook.js + data-textbook-2.js (275) · data-connectors-100.js + data-connectors-pack2.js (200, lazy) · data-business-200.js (200, lazy) ·
+   16,320 searchable items in total (45 + 7,000 + 100 + 100 + 5,000 + 3,000 + 400 + 275 + 200 + 200 business).
    TTS: v2.7b MP3-first — 378 free-sample clips (audio/sample/*.mp3 · 24 kHz mono 48 kbps · loudnorm −16 LUFS · Sulafat) = 178 (v2.7) + 200 core-200 (Survival 100 · Patterns 100) for first-exposure Sounds/Vocab/Survival/Patterns/Vibe/Rizz/Regional/Textbook/Glue cards (playbackRate 1.0x / 0.8x / 0.75x) → Web Speech API fallback (de-DE / de-AT / de-CH smart voice picker + 10 UI-locale voices for hands-free meanings).
-   +15,804 PRO clips (2027-01-01 · 1호기 500 + 2호기 1,000 + 3호기 70 Rizz + 4호기 150 Vibe + 5호기 1,000 + 6호기 1,000 + 7호기 1,000 + 8호기 1,000 + 9호기 1,000 + 10호기 1,000 + 11호기 1,000 + 12호기 1,000 + 13호기 1,000 + 14호기 1,000 + 15호기 1,000 + 16호기 84 + 17호기 1,000 + 18호기 1,000 + 19호기 1,000) live on Backblaze B2 → see B2_AUDIO_MAP below (local audio/sample first → B2 stream → TTS). */
+   +16,004 PRO clips (2027-01-01 → 2027-01-02 · 1호기 500 + 2호기 1,000 + 3호기 70 Rizz + 4호기 150 Vibe + 5호기 1,000 + 6호기 1,000 + 7호기 1,000 + 8호기 1,000 + 9호기 1,000 + 10호기 1,000 + 11호기 1,000 + 12호기 1,000 + 13호기 1,000 + 14호기 1,000 + 15호기 1,000 + 16호기 84 + 17호기 1,000 + 18호기 1,000 + 19호기 1,000 + 20호기 200 Business German) live on Backblaze B2 → see B2_AUDIO_MAP below (local audio/sample first → B2 stream → TTS). */
 (function () {
   'use strict';
 
@@ -357,7 +357,7 @@
   "tabLiteral": "🔄 Literal→Natural ({lt})",
   "tabConnectors": "🔗 Glue Words ({gw})",
   "bizTitle": "Business German — {bz} lines",
-  "bizSub": "Email & messages, meetings & presentations, scheduling & requests, negotiation & titles — 5 categories × 28. Listen, save and review.",
+  "bizSub": "Email & messages, meetings & presentations, scheduling & requests, negotiation & titles — 5 categories × 40. Listen, save and review.",
   "bizTipTag": "How to use it",
   "proNoteBusiness": "PRO business lines ({bzP} of {bz}) open with MalPop Pro. The {bzS} SAMPLE lines (4 per category) are open right now.",
   "humTitle": "Humor & Hidden Meaning — {hm}",
@@ -738,8 +738,8 @@
   "tabHumor": "😂 유머·속뜻 ({hm})",
   "tabLiteral": "🔄 직역→자연 ({lt})",
   "tabConnectors": "🔗 연결어·추임새 ({gw})",
-  "bizTitle": "비즈니스 영어 — {bz}문장",
-  "bizSub": "이메일·메시지, 회의·발표, 일정·거절, 협상·요청, 호칭·매너 5가지 × 28. 🔊 듣기, ⭐ 저장, 🔁 복습.",
+  "bizTitle": "비즈니스 독일어 — {bz}문장",
+  "bizSub": "이메일·메시지, 회의·발표, 일정·거절, 협상·요청, 호칭·매너 5가지 × 40. 🔊 듣기, ⭐ 저장, 🔁 복습.",
   "bizTipTag": "이렇게 쓰세요",
   "proNoteBusiness": "PRO 비즈니스 문장({bz}개 중 {bzP}개)은 MalPop Pro로 열립니다. SAMPLE {bzS}개(카테고리별 4개)는 지금 바로 볼 수 있어요.",
   "humTitle": "유머 & 속뜻 — {hm}개",
@@ -1120,8 +1120,8 @@
   "tabHumor": "😂 ユーモア・本音 ({hm})",
   "tabLiteral": "🔄 直訳→自然 ({lt})",
   "tabConnectors": "🔗 つなぎ言葉 ({gw})",
-  "bizTitle": "ビジネス英語 — {bz}フレーズ",
-  "bizSub": "メール・メッセージ、会議・発表、日程・断り、交渉・依頼、敬称・マナーの5カテゴリー × 28。🔊 聞く、⭐ 保存、🔁 復習。",
+  "bizTitle": "ビジネスドイツ語 — {bz}フレーズ",
+  "bizSub": "メール・メッセージ、会議・発表、日程・断り、交渉・依頼、敬称・マナーの5カテゴリー × 40。🔊 聞く、⭐ 保存、🔁 復習。",
   "bizTipTag": "使い方",
   "proNoteBusiness": "PROビジネスフレーズ（{bz}中{bzP}）はMalPop Proで解放。SAMPLE {bzS}つ（各カテゴリー4つ）は今すぐ見られます。",
   "humTitle": "ユーモア＆本音 — {hm}本",
@@ -1502,8 +1502,8 @@
   "tabHumor": "😂 幽默·潜台词 ({hm})",
   "tabLiteral": "🔄 直译→自然 ({lt})",
   "tabConnectors": "🔗 粘合词 ({gw})",
-  "bizTitle": "商务英语 — {bz} 句",
-  "bizSub": "邮件与消息、会议与汇报、日程与婉拒、谈判与请求、称呼与礼仪 5 类 × 28。🔊 听、⭐ 收藏、🔁 复习。",
+  "bizTitle": "商务德语 — {bz} 句",
+  "bizSub": "邮件与消息、会议与汇报、日程与婉拒、谈判与请求、称呼与礼仪 5 类 × 40。🔊 听、⭐ 收藏、🔁 复习。",
   "bizTipTag": "用法",
   "proNoteBusiness": "PRO 商务句子（{bz} 句中 {bzP} 句）用 MalPop Pro 解锁。SAMPLE {bzS} 句（每类 4 句）现在就能看。",
   "humTitle": "幽默与潜台词 — {hm} 条",
@@ -1884,8 +1884,8 @@
   "tabHumor": "😂 Humor ({hm})",
   "tabLiteral": "🔄 Literal→Natural ({lt})",
   "tabConnectors": "🔗 Palabras de unión ({gw})",
-  "bizTitle": "Inglés de negocios — {bz} frases",
-  "bizSub": "Correo, reuniones, agenda, negociación y tratamiento: 5 categorías × 28. 🔊 escuchar, ⭐ guardar, 🔁 repasar.",
+  "bizTitle": "Alemán de negocios — {bz} frases",
+  "bizSub": "Correo, reuniones, agenda, negociación y tratamiento: 5 categorías × 40. 🔊 escuchar, ⭐ guardar, 🔁 repasar.",
   "bizTipTag": "Cómo usarlo",
   "proNoteBusiness": "Las frases PRO de negocios ({bzP} de {bz}) se abren con MalPop Pro. Las {bzS} SAMPLE (4 por categoría) ya se ven.",
   "humTitle": "Humor y doble sentido — {hm}",
@@ -2266,8 +2266,8 @@
   "tabHumor": "😂 Hài hước ({hm})",
   "tabLiteral": "🔄 Dịch thô→Tự nhiên ({lt})",
   "tabConnectors": "🔗 Từ nối ({gw})",
-  "bizTitle": "Tiếng Anh công sở — {bz} câu",
-  "bizSub": "Email, họp, lịch, đàm phán, xưng hô: 5 nhóm × 28. 🔊 nghe, ⭐ lưu, 🔁 ôn tập.",
+  "bizTitle": "Tiếng Đức công sở — {bz} câu",
+  "bizSub": "Email, họp, lịch, đàm phán, xưng hô: 5 nhóm × 40. 🔊 nghe, ⭐ lưu, 🔁 ôn tập.",
   "bizTipTag": "Cách dùng",
   "proNoteBusiness": "Câu PRO ({bzP}/{bz}) mở khóa với MalPop Pro. {bzS} câu SAMPLE (4 mỗi nhóm) xem ngay.",
   "humTitle": "Hài hước & ý ngầm — {hm}",
@@ -2648,8 +2648,8 @@
   "tabHumor": "😂 อารมณ์ขัน ({hm})",
   "tabLiteral": "🔄 แปลตรง→เป็นธรรมชาติ ({lt})",
   "tabConnectors": "🔗 คำเชื่อม ({gw})",
-  "bizTitle": "ภาษาอังกฤษเพื่อธุรกิจ — {bz} ประโยค",
-  "bizSub": "อีเมล การประชุม กำหนดการ การเจรจา คำเรียก: 5 หมวด × 28 🔊 ฟัง ⭐ บันทึก 🔁 ทบทวน",
+  "bizTitle": "ภาษาเยอรมันเพื่อธุรกิจ — {bz} ประโยค",
+  "bizSub": "อีเมล การประชุม กำหนดการ การเจรจา คำเรียก: 5 หมวด × 40 🔊 ฟัง ⭐ บันทึก 🔁 ทบทวน",
   "bizTipTag": "วิธีใช้",
   "proNoteBusiness": "ประโยค PRO ({bzP} จาก {bz}) ปลดล็อกด้วย MalPop Pro · SAMPLE {bzS} ประโยค (หมวดละ 4) ดูได้เลย",
   "humTitle": "อารมณ์ขันและความหมายแฝง — {hm}",
@@ -3030,8 +3030,8 @@
   "tabHumor": "😂 Humour ({hm})",
   "tabLiteral": "🔄 Littéral→Naturel ({lt})",
   "tabConnectors": "🔗 Mots de liaison ({gw})",
-  "bizTitle": "Anglais professionnel — {bz} phrases",
-  "bizSub": "E-mail, réunions, agenda, négociation et titres : 5 catégories × 28. 🔊 écouter, ⭐ garder, 🔁 réviser.",
+  "bizTitle": "Allemand professionnel — {bz} phrases",
+  "bizSub": "E-mail, réunions, agenda, négociation et titres : 5 catégories × 40. 🔊 écouter, ⭐ garder, 🔁 réviser.",
   "bizTipTag": "Mode d'emploi",
   "proNoteBusiness": "Les phrases PRO ({bzP} sur {bz}) s'ouvrent avec MalPop Pro. Les {bzS} SAMPLE (4 par catégorie) sont visibles.",
   "humTitle": "Humour et sous-entendus — {hm}",
@@ -3412,8 +3412,8 @@
   "tabHumor": "😂 Humor ({hm})",
   "tabLiteral": "🔄 Harfiah→Alami ({lt})",
   "tabConnectors": "🔗 Kata sambung ({gw})",
-  "bizTitle": "Bahasa Inggris bisnis — {bz} kalimat",
-  "bizSub": "Email, rapat, jadwal, negosiasi, sapaan: 5 kategori × 28. 🔊 dengar, ⭐ simpan, 🔁 ulangi.",
+  "bizTitle": "Bahasa Jerman bisnis — {bz} kalimat",
+  "bizSub": "Email, rapat, jadwal, negosiasi, sapaan: 5 kategori × 40. 🔊 dengar, ⭐ simpan, 🔁 ulangi.",
   "bizTipTag": "Cara pakai",
   "proNoteBusiness": "Kalimat PRO ({bzP} dari {bz}) terbuka dengan MalPop Pro. {bzS} SAMPLE (4 per kategori) bisa langsung dilihat.",
   "humTitle": "Humor & makna tersembunyi — {hm}",
@@ -3794,8 +3794,8 @@
   "tabHumor": "😂 Humor ({hm})",
   "tabLiteral": "🔄 Literal→Natural ({lt})",
   "tabConnectors": "🔗 Palavras de ligação ({gw})",
-  "bizTitle": "Inglês de negócios — {bz} frases",
-  "bizSub": "E-mail, reuniões, agenda, negociação e tratamento: 5 categorias × 28. 🔊 ouvir, ⭐ salvar, 🔁 revisar.",
+  "bizTitle": "Alemão de negócios — {bz} frases",
+  "bizSub": "E-mail, reuniões, agenda, negociação e tratamento: 5 categorias × 40. 🔊 ouvir, ⭐ salvar, 🔁 revisar.",
   "bizTipTag": "Como usar",
   "proNoteBusiness": "As frases PRO ({bzP} de {bz}) abrem com o MalPop Pro. As {bzS} SAMPLE (4 por categoria) já aparecem.",
   "humTitle": "Humor e entrelinhas — {hm}",
@@ -3859,16 +3859,16 @@
 
   /* ───────── ✨ WHY hero i18n — 3-second scene chips + trust line (10 learner languages) ───────── */
   var WHY_I18N = {
-    en: { heroTrust: "16,120 items · 16,182 native AI MP3 · by ONVIA", whyChipTravel: "Travel", whyChipLove: "Love & Daily", whyChipWork: "Work & Opportunity", whySceneAria: "Pick a scene", whyPlayAria: "Play at 1.0x", whySlowAria: "Play slowly at 0.8x", whyError: "Couldn't load the sound — check your connection." },
-    ko: { heroTrust: "16,120개 표현 · 원어민 AI MP3 16,182개 · by ONVIA", whyChipTravel: "여행", whyChipLove: "연애·일상", whyChipWork: "직장·기회", whySceneAria: "장면 고르기", whyPlayAria: "1.0x로 재생", whySlowAria: "0.8x로 느리게 재생", whyError: "소리를 불러오지 못했어요 — 연결을 확인해 주세요." },
-    ja: { heroTrust: "16,120 項目 · ネイティブ AI MP3 16,182 本 · by ONVIA", whyChipTravel: "旅行", whyChipLove: "恋愛・日常", whyChipWork: "仕事・チャンス", whySceneAria: "場面を選ぶ", whyPlayAria: "1.0倍で再生", whySlowAria: "0.8倍でゆっくり再生", whyError: "音声を読み込めませんでした — 接続を確認してください。" },
-    zh: { heroTrust: "16,120 个内容 · 16,182 段母语级 AI MP3 · by ONVIA", whyChipTravel: "旅行", whyChipLove: "恋爱·日常", whyChipWork: "职场·机会", whySceneAria: "选择一个场景", whyPlayAria: "以 1.0 倍播放", whySlowAria: "以 0.8 倍慢速播放", whyError: "无法加载音频 — 请检查网络连接。" },
-    es: { heroTrust: "16.120 elementos · 16.182 MP3 de IA nativa · by ONVIA", whyChipTravel: "Viaje", whyChipLove: "Amor y día a día", whyChipWork: "Trabajo y oportunidad", whySceneAria: "Elige una escena", whyPlayAria: "Reproducir a 1.0x", whySlowAria: "Reproducir despacio a 0.8x", whyError: "No se pudo cargar el sonido — revisa tu conexión." },
-    vi: { heroTrust: "16.120 mục · 16.182 MP3 AI giọng bản xứ · by ONVIA", whyChipTravel: "Du lịch", whyChipLove: "Tình yêu & đời thường", whyChipWork: "Công việc & cơ hội", whySceneAria: "Chọn một cảnh", whyPlayAria: "Phát 1.0x", whySlowAria: "Phát chậm 0.8x", whyError: "Không tải được âm thanh — hãy kiểm tra kết nối." },
-    th: { heroTrust: "16,120 รายการ · MP3 AI เสียงเจ้าของภาษา 16,182 คลิป · by ONVIA", whyChipTravel: "ท่องเที่ยว", whyChipLove: "ความรัก & ชีวิตประจำวัน", whyChipWork: "งาน & โอกาส", whySceneAria: "เลือกฉาก", whyPlayAria: "เล่นที่ 1.0x", whySlowAria: "เล่นช้า ๆ ที่ 0.8x", whyError: "โหลดเสียงไม่สำเร็จ — โปรดตรวจสอบการเชื่อมต่อ" },
-    fr: { heroTrust: "16 120 éléments · 16 182 MP3 IA voix natives · by ONVIA", whyChipTravel: "Voyage", whyChipLove: "Amour & quotidien", whyChipWork: "Travail & opportunité", whySceneAria: "Choisissez une scène", whyPlayAria: "Lire à 1.0x", whySlowAria: "Lire lentement à 0.8x", whyError: "Impossible de charger le son — vérifiez votre connexion." },
-    id: { heroTrust: "16.120 item · 16.182 MP3 AI penutur asli · by ONVIA", whyChipTravel: "Jalan-jalan", whyChipLove: "Cinta & sehari-hari", whyChipWork: "Kerja & peluang", whySceneAria: "Pilih adegan", whyPlayAria: "Putar 1.0x", whySlowAria: "Putar pelan 0.8x", whyError: "Tidak dapat memuat suara — periksa koneksi Anda." },
-    pt: { heroTrust: "16.120 itens · 16.182 MP3 de IA nativa · by ONVIA", whyChipTravel: "Viagem", whyChipLove: "Amor e dia a dia", whyChipWork: "Trabalho e oportunidade", whySceneAria: "Escolha uma cena", whyPlayAria: "Reproduzir em 1.0x", whySlowAria: "Reproduzir devagar em 0.8x", whyError: "Não foi possível carregar o som — verifique sua conexão." }
+    en: { heroTrust: "16,320 items · 16,382 native AI MP3 · by ONVIA", whyChipTravel: "Travel", whyChipLove: "Love & Daily", whyChipWork: "Work & Opportunity", whySceneAria: "Pick a scene", whyPlayAria: "Play at 1.0x", whySlowAria: "Play slowly at 0.8x", whyError: "Couldn't load the sound — check your connection." },
+    ko: { heroTrust: "16,320개 표현 · 원어민 AI MP3 16,382개 · by ONVIA", whyChipTravel: "여행", whyChipLove: "연애·일상", whyChipWork: "직장·기회", whySceneAria: "장면 고르기", whyPlayAria: "1.0x로 재생", whySlowAria: "0.8x로 느리게 재생", whyError: "소리를 불러오지 못했어요 — 연결을 확인해 주세요." },
+    ja: { heroTrust: "16,320 項目 · ネイティブ AI MP3 16,382 本 · by ONVIA", whyChipTravel: "旅行", whyChipLove: "恋愛・日常", whyChipWork: "仕事・チャンス", whySceneAria: "場面を選ぶ", whyPlayAria: "1.0倍で再生", whySlowAria: "0.8倍でゆっくり再生", whyError: "音声を読み込めませんでした — 接続を確認してください。" },
+    zh: { heroTrust: "16,320 个内容 · 16,382 段母语级 AI MP3 · by ONVIA", whyChipTravel: "旅行", whyChipLove: "恋爱·日常", whyChipWork: "职场·机会", whySceneAria: "选择一个场景", whyPlayAria: "以 1.0 倍播放", whySlowAria: "以 0.8 倍慢速播放", whyError: "无法加载音频 — 请检查网络连接。" },
+    es: { heroTrust: "16.320 elementos · 16.382 MP3 de IA nativa · by ONVIA", whyChipTravel: "Viaje", whyChipLove: "Amor y día a día", whyChipWork: "Trabajo y oportunidad", whySceneAria: "Elige una escena", whyPlayAria: "Reproducir a 1.0x", whySlowAria: "Reproducir despacio a 0.8x", whyError: "No se pudo cargar el sonido — revisa tu conexión." },
+    vi: { heroTrust: "16.320 mục · 16.382 MP3 AI giọng bản xứ · by ONVIA", whyChipTravel: "Du lịch", whyChipLove: "Tình yêu & đời thường", whyChipWork: "Công việc & cơ hội", whySceneAria: "Chọn một cảnh", whyPlayAria: "Phát 1.0x", whySlowAria: "Phát chậm 0.8x", whyError: "Không tải được âm thanh — hãy kiểm tra kết nối." },
+    th: { heroTrust: "16,320 รายการ · MP3 AI เสียงเจ้าของภาษา 16,382 คลิป · by ONVIA", whyChipTravel: "ท่องเที่ยว", whyChipLove: "ความรัก & ชีวิตประจำวัน", whyChipWork: "งาน & โอกาส", whySceneAria: "เลือกฉาก", whyPlayAria: "เล่นที่ 1.0x", whySlowAria: "เล่นช้า ๆ ที่ 0.8x", whyError: "โหลดเสียงไม่สำเร็จ — โปรดตรวจสอบการเชื่อมต่อ" },
+    fr: { heroTrust: "16 320 éléments · 16 382 MP3 IA voix natives · by ONVIA", whyChipTravel: "Voyage", whyChipLove: "Amour & quotidien", whyChipWork: "Travail & opportunité", whySceneAria: "Choisissez une scène", whyPlayAria: "Lire à 1.0x", whySlowAria: "Lire lentement à 0.8x", whyError: "Impossible de charger le son — vérifiez votre connexion." },
+    id: { heroTrust: "16.320 item · 16.382 MP3 AI penutur asli · by ONVIA", whyChipTravel: "Jalan-jalan", whyChipLove: "Cinta & sehari-hari", whyChipWork: "Kerja & peluang", whySceneAria: "Pilih adegan", whyPlayAria: "Putar 1.0x", whySlowAria: "Putar pelan 0.8x", whyError: "Tidak dapat memuat suara — periksa koneksi Anda." },
+    pt: { heroTrust: "16.320 itens · 16.382 MP3 de IA nativa · by ONVIA", whyChipTravel: "Viagem", whyChipLove: "Amor e dia a dia", whyChipWork: "Trabalho e oportunidade", whySceneAria: "Escolha uma cena", whyPlayAria: "Reproduzir em 1.0x", whySlowAria: "Reproduzir devagar em 0.8x", whyError: "Não foi possível carregar o som — verifique sua conexão." }
   };
   LANGS.forEach(function (code) {
     if (!I18N[code] || !WHY_I18N[code]) return;
@@ -4092,7 +4092,8 @@
     surv2: { src: 'data-survival-ext2.js', test: function () { return !!(window.MALPOP_DE_SURVIVAL_3 && window.MALPOP_DE_SURVIVAL_3.items); } },
     surv3: { src: 'data-survival-ext3.js', test: function () { return !!(window.MALPOP_DE_SURVIVAL_4 && window.MALPOP_DE_SURVIVAL_4.items); } },
     con: { src: 'data-connectors-100.js', test: function () { return !!(window.MALPOP_DE_CONNECTORS && window.MALPOP_DE_CONNECTORS.items); } },
-    con2: { src: 'data-connectors-pack2.js', test: function () { return !!(window.MALPOP_DE_CONNECTORS_2 && window.MALPOP_DE_CONNECTORS_2.items); } }
+    con2: { src: 'data-connectors-pack2.js', test: function () { return !!(window.MALPOP_DE_CONNECTORS_2 && window.MALPOP_DE_CONNECTORS_2.items); } },
+    biz: { src: 'data-business-200.js', test: function () { return !!(window.MALPOP_DE_BUSINESS && window.MALPOP_DE_BUSINESS.items && window.MALPOP_DE_BUSINESS.items.length); } }
   };
   var lazyState = {}, lazyCbs = {};
   function lazyReady(key) { return !!(LAZY[key] && LAZY[key].test()); }
@@ -4123,6 +4124,7 @@
     if (key === 'surv2') { ensureData('surv3', function () { if (state.tab === 'survival') renderSurv(); if ($('#gSearchModal') && !$('#gSearchModal').hidden) gsRender(); }); if (state.tab === 'survival') renderSurv(); }
     if (key === 'surv3' && state.tab === 'survival') renderSurv();
     if (key === 'con2' && state.tab === 'connectors') renderConnectors();
+    if (key === 'biz' && state.tab === 'business') renderBusiness();
     if ($('#gSearchModal') && !$('#gSearchModal').hidden) gsRender();
     if (hf.active) hfUpdateBar();
   }
@@ -4140,12 +4142,12 @@
     var pat = Pm.total || pt.length;
     var patS = Pm.sample != null ? Pm.sample : tierCount(pt);
     var patP = Pm.pro != null ? Pm.pro : pat - patS;
-    var bz = (window.MALPOP_DE_BUSINESS && window.MALPOP_DE_BUSINESS.counts) || { total: 0, sample: 0, pro: 0 };
+    var bz = (window.MALPOP_DE_BUSINESS && window.MALPOP_DE_BUSINESS.counts) || { total: 200, sample: 20, pro: 180 };
     var hm = (window.MALPOP_DE_HUMOR && window.MALPOP_DE_HUMOR.counts) || { total: 0, sample: 0, pro: 0 };
     var lt = (window.MALPOP_DE_LITERAL && window.MALPOP_DE_LITERAL.counts) || { total: 0, sample: 0, pro: 0 };
     var gw = (window.MALPOP_DE_CONNECTORS && window.MALPOP_DE_CONNECTORS.counts) || { total: 200, sample: 15, pro: 185 };
     var vTot = (vocabData().counts && vocabData().counts.total) || v.length;
-    var allN = pr.length + vTot + vb.length + rz.length + pat + svTot + rg.length + tb.length + gw.total;
+    var allN = pr.length + vTot + vb.length + rz.length + pat + svTot + rg.length + tb.length + gw.total + bz.total + hm.total + lt.total;
     return {
       pron: pr.length,
       pat: pat, patS: patS, patP: patP,
@@ -4622,7 +4624,7 @@
     "Sprichst du Englisch?": "audio/sample/pt-b-22-ex1.mp3"
   };
   var sampleAudio = { el: null, token: 0, playing: null, last: null };
-  /* ═══════════════ ☁️ Backblaze B2 PRO MP3 index (german/audio/b2/<id>.mp3 · 15,804 clips · 2027-01-01 · de-DE-KatjaNeural · edge-tts)
+  /* ═══════════════ ☁️ Backblaze B2 PRO MP3 index (german/audio/b2/<id>.mp3 · 15,804 text-keyed clips (+20 taboos) · 2027-01-01 → 2027-01-02 · de-DE-KatjaNeural · edge-tts)
      1호기 500: Survival 250 (29 situations round-robin · sv-airport-07 … sv-paperwork-014)
        + Patterns 250 (125 patterns: beginner pt-b-23 … pt-b-54 · travel pt-t-23 … pt-t-62 · polite pt-p-22 … pt-p-53 · daily pt-d-1 … pt-d-31).
      2호기 1,000: Survival 500 (next PRO round-robin of all 29 situations: sv-airport-16 … sv-shopping-036)
@@ -4657,10 +4659,15 @@
      19호기 1,000 (B2-17 · Vocab PRO #3 — word + example pairs NEVER split): 500 PRO vocab items × (word + example) = 1,000 clips
        voc-nounm-582 … voc-nounm-1082-ex (nounm 500 items · 1 item skipped whole — voc-nounm-616 «der Strafzettel»: its example text is already spoken as sv-car-062 · straight continuation from the wave-16 cursor voc-nounm-582) · next cursor voc-nounm-1083.
      2027-01-01: 144 clips (travel pt-t-1095 … pt-t-1166 · 72 patterns × 2) re-synthesized & B2-overwritten after the "bis bis" → "bis" typo fix — same ids, map keys re-keyed to the corrected text, B2_AUDIO_ALIAS removed.
+     20호기 200 (2027-01-02): 💼 Business German 200 (bz-001 … bz-200 · 5 categories × 40: email 40 · meeting 40 · schedule 40 ·
+       negotiation 40 · titles 40 · 20 SAMPLE / 180 PRO) → german/audio/b2/bz-001.mp3 … bz-200.mp3 · de-DE-KatjaNeural ·
+       first bz-001 「Sehr geehrte Frau Müller, ich schreibe Ihnen, um unseren Termin am Donnerstag zu bestätigen.」 ·
+       last bz-200 「Mit den besten Wünschen für ein erfolgreiches Arbeitsjahr.」 · ASR 200/200 ≥ 0.80 (median 1.000 · mean 0.997 · min 0.904) ·
+       B2 text-keyed 15,804 → 16,004 clips (+20 taboos = 15,824 objects before → 16,024 after wave 18) · 🔍 Global Search 16,120 → 16,320.
      Streamed from the public Backblaze B2 bucket `malpop-audio`:
      https://f004.backblazeb2.com/file/malpop-audio/german/audio/b2/<id>.mp3 (CORS + Range enabled · audio/mpeg).
-     Playback order: repo-local audio/sample/*.mp3 (SAMPLE_AUDIO_MAP · 378 clips) FIRST → B2 stream (this map · 15,804 clips) → smart de-DE TTS.
-     Mirror of audio/b2_map.json (15,804 keys). ═══════════════
+     Playback order: repo-local audio/sample/*.mp3 (SAMPLE_AUDIO_MAP · 378 clips) FIRST → B2 stream (this map · 16,004 clips) → smart de-DE TTS.
+     Mirror of audio/b2_map.json (16,004 keys). ═══════════════
      +70 Rizz extension clips (2026-12-30 · rz-cute-11 … rz2-146 · same site voice · edge-tts · B2 malpop-audio/<prefix>audio/b2/).
      4호기 150: 🌡️ Vibe +150 (data-vibe-2.js vb-family-01 … vb-online-05 — 10 new categories × 5 sets · casual/polite/formal · 10 SAMPLE / 40 PRO sets · all lines · same site voice · edge-tts). ═══════════════ */
   var B2_AUDIO_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/german/';
@@ -20469,7 +20476,207 @@
     "der Amateur": "voc-nounm-1081",
     "Du bist Profi, aber ich bin Amateur.": "voc-nounm-1081-ex",
     "der Nachtclub": "voc-nounm-1082",
-    "Markku ging mit einem Nachbarn in einen Nachtclub.": "voc-nounm-1082-ex"
+    "Markku ging mit einem Nachbarn in einen Nachtclub.": "voc-nounm-1082-ex",
+    "Sehr geehrte Frau Müller, ich schreibe Ihnen, um unseren Termin am Donnerstag zu bestätigen.": "bz-001",
+    "Sehr geehrter Herr Schmidt, bitte senden Sie uns Ihr Angebot.": "bz-002",
+    "Sehr geehrte Frau Müller, im Anhang finden Sie die Rechnung.": "bz-003",
+    "Sehr geehrter Herr Schmidt, vielen Dank für Ihre Anfrage.": "bz-004",
+    "Ich danke Ihnen für die schnelle Rückmeldung.": "bz-005",
+    "Ich bestätige den Eingang Ihrer E-Mail.": "bz-006",
+    "Ich möchte Sie freundlich an meine letzte Anfrage erinnern.": "bz-007",
+    "Leider ist die Zahlung noch nicht bei uns eingegangen.": "bz-008",
+    "Ich informiere Sie, dass Ihre Bestellung heute Morgen versendet wurde.": "bz-009",
+    "Leider ist der gewünschte Artikel derzeit nicht vorrätig.": "bz-010",
+    "Bitte entschuldigen Sie die verspätete Lieferung.": "bz-011",
+    "Für weitere Fragen stehe ich Ihnen gerne zur Verfügung.": "bz-012",
+    "Melden Sie sich bitte, wenn Sie noch etwas wissen möchten.": "bz-013",
+    "Ich wünsche Ihnen einen schönen Tag und freue mich auf Ihre Antwort.": "bz-014",
+    "Mit freundlichen Grüßen, Frau Müller.": "bz-015",
+    "Im Anhang sende ich Ihnen den unterzeichneten Vertrag.": "bz-016",
+    "Bitte bestätigen Sie uns den gewünschten Liefertermin.": "bz-017",
+    "Könnten Sie uns Ihre Umsatzsteuernummer mitteilen?": "bz-018",
+    "Ich leite Ihnen die Nachricht aus unserer Buchhaltung weiter.": "bz-019",
+    "Sobald ich eine Antwort der Geschäftsführung habe, melde ich mich bei Ihnen.": "bz-020",
+    "Ich schreibe Ihnen im Namen der Firma wegen unseres Gesprächs.": "bz-021",
+    "Wie am Telefon besprochen, sende ich Ihnen die Zusammenfassung.": "bz-022",
+    "Vielen Dank für Ihr Vertrauen, ich freue mich auf die Zusammenarbeit.": "bz-023",
+    "Ihre Anmerkungen haben wir zur Kenntnis genommen.": "bz-024",
+    "Die Besprechung am Montag wird auf Mittwoch verschoben.": "bz-025",
+    "Anbei erhalten Sie die ausgefüllte Bestellung.": "bz-026",
+    "Bitte prüfen Sie das Dokument bis Freitag.": "bz-027",
+    "Vielen Dank für Ihr Verständnis und Ihre Geduld.": "bz-028",
+    "Ich melde mich heute, um den Stand des Projekts zu besprechen.": "bz-029",
+    "Unser Vertriebsteam steht Ihnen für eine Vorführung gerne zur Verfügung.": "bz-030",
+    "Bitte beachten Sie, dass unsere Preise ab Januar angepasst werden.": "bz-031",
+    "Bitte überprüfen Sie, ob die Lieferadresse korrekt ist.": "bz-032",
+    "Teilen Sie mir bitte mit, falls Sie einen Fehler bemerken.": "bz-033",
+    "Ich sende Ihnen den Link für die Videokonferenz von morgen.": "bz-034",
+    "Die Zahlung ist erfolgreich auf unserem Konto eingegangen.": "bz-035",
+    "Für das weitere Vorgehen benötigen wir Ihre schriftliche Zustimmung.": "bz-036",
+    "Bitte senden Sie uns die fehlenden Unterlagen schnellstmöglich.": "bz-037",
+    "Herzlich willkommen und vielen Dank für Ihr Vertrauen.": "bz-038",
+    "Bitte entschuldigen Sie den Fehler in der Rechnung.": "bz-039",
+    "Nochmals vielen Dank und bis bald.": "bz-040",
+    "Guten Morgen zusammen, wir können mit der Besprechung beginnen.": "bz-041",
+    "Kommen wir zum ersten Punkt der Tagesordnung.": "bz-042",
+    "Vielen Dank, dass Sie alle so zahlreich erschienen sind.": "bz-043",
+    "Lassen Sie uns vor dem Schluss den nächsten Termin festlegen.": "bz-044",
+    "Wenn Sie erlauben, möchte ich etwas ergänzen.": "bz-045",
+    "Dem stimme ich voll und ganz zu.": "bz-046",
+    "Entschuldigung, könnten Sie den letzten Punkt wiederholen?": "bz-047",
+    "Fassen wir die aktuelle Lage einmal zusammen.": "bz-048",
+    "Wer ist im Team für dieses Thema zuständig?": "bz-049",
+    "Haben Sie noch Fragen, bevor wir weitermachen?": "bz-050",
+    "Ich denke, wir können zum nächsten Punkt übergehen.": "bz-051",
+    "Entschuldigen Sie meine Verspätung, es gab einen unvorhergesehenen Zwischenfall.": "bz-052",
+    "Ich bin kurz weg, machen Sie bitte ohne mich weiter.": "bz-053",
+    "Hat jemand Einwände gegen diesen Vorschlag?": "bz-054",
+    "Ich möchte einen wichtigen Punkt klären.": "bz-055",
+    "Machen wir eine kurze Pause von zehn Minuten.": "bz-056",
+    "Wir beginnen in fünf Minuten wieder.": "bz-057",
+    "Ich notiere mir diese Anmerkung.": "bz-058",
+    "Ich sende Ihnen das Protokoll der Besprechung.": "bz-059",
+    "Halten wir das weitere Vorgehen per E-Mail fest.": "bz-060",
+    "Wer schreibt heute das Protokoll mit?": "bz-061",
+    "Prüfen wir, ob alle Teilnehmer verbunden sind.": "bz-062",
+    "Es fehlt noch ein Teilnehmer, fangen wir trotzdem an.": "bz-063",
+    "Wir schließen hier, vielen Dank für Ihre Teilnahme.": "bz-064",
+    "Dieser Punkt wird auf die nächste Sitzung verschoben.": "bz-065",
+    "Ich stimme diesem Vorschlag zu.": "bz-066",
+    "Bei dieser Abstimmung enthalte ich mich.": "bz-067",
+    "Ich glaube, wir sind uns in diesem Punkt alle einig.": "bz-068",
+    "Wir können heute etwas früher Schluss machen.": "bz-069",
+    "Teilen Sie bitte Ihren Bildschirm, damit wir die Zahlen sehen.": "bz-070",
+    "Schauen wir auf Seite sieben des Dokuments.": "bz-071",
+    "Mich würde auch die Meinung der technischen Abteilung interessieren.": "bz-072",
+    "Diesen Abschnitt habe ich nicht ganz verstanden.": "bz-073",
+    "Ich prüfe lieber die Zahlen und antworte Ihnen morgen.": "bz-074",
+    "Legen wir für jede Aufgabe einen Termin fest.": "bz-075",
+    "Wir sind zehn Minuten im Rückstand, holen aber gleich auf.": "bz-076",
+    "Zusammenfassend haben wir die Arbeit in drei Gruppen aufgeteilt.": "bz-077",
+    "Die nächste Besprechung findet als Videokonferenz statt.": "bz-078",
+    "Wenn es keine weiteren Wortmeldungen gibt, schließen wir die Besprechung.": "bz-079",
+    "Ich schicke Ihnen die Präsentation gleich nach der Sitzung.": "bz-080",
+    "Welcher Tag passt Ihnen für den Besuch am besten?": "bz-081",
+    "Würde Ihnen Dienstagnachmittag passen?": "bz-082",
+    "Wir könnten die Besprechung auf Donnerstag verschieben.": "bz-083",
+    "Leider bin ich am Donnerstag nicht verfügbar.": "bz-084",
+    "Wäre es möglich, unser Gespräch vorzuziehen?": "bz-085",
+    "Ich rufe Sie an, um den Termin zu bestätigen.": "bz-086",
+    "Ich bestätige Ihnen den Termin am Freitag um neun Uhr.": "bz-087",
+    "Leider muss ich den Termin von morgen absagen.": "bz-088",
+    "Könnten wir die Frist um eine Woche verlängern?": "bz-089",
+    "Ich schlage Ihnen zwei mögliche Termine vor.": "bz-090",
+    "Haben Sie am Mittwoch um fünfzehn Uhr Zeit?": "bz-091",
+    "Entschuldigen Sie, ich habe einen festen Termin, den ich nicht verschieben kann.": "bz-092",
+    "Darf ich Sie später zurückrufen, um das zu organisieren?": "bz-093",
+    "Ich sende Ihnen eine Einladung für Ihren Kalender.": "bz-094",
+    "Ich habe die Einladung erhalten und sage gerne zu.": "bz-095",
+    "Mein Kalender ist bis Donnerstag nächster Woche ausgebucht.": "bz-096",
+    "Sagen wir um vierzehn Uhr dreißig, wenn es Ihnen recht ist.": "bz-097",
+    "Ich werde etwa zehn Minuten früher da sein.": "bz-098",
+    "Ich stehe im Stau, bin aber gleich da.": "bz-099",
+    "Treffen wir uns direkt im Besprechungsraum.": "bz-100",
+    "Könnten wir eine Videokonferenz machen?": "bz-101",
+    "Wann passt es Ihnen am besten?": "bz-102",
+    "Ich sende Ihnen die Tagesordnung im Voraus.": "bz-103",
+    "Ich habe heute schon mehrere Termine.": "bz-104",
+    "Verschieben wir das auf nächsten Montag.": "bz-105",
+    "Können wir morgen früh kurz telefonieren?": "bz-106",
+    "Vielen Dank, die Uhrzeit passt mir sehr gut.": "bz-107",
+    "Bis bald, dann am Donnerstag um elf Uhr.": "bz-108",
+    "Die Firma ist vom zehnten bis zwanzigsten August geschlossen.": "bz-109",
+    "Ich rufe Sie zurück, sobald die Besprechung vorbei ist.": "bz-110",
+    "Ich habe um sieben Uhr einen Flug und muss früher weg.": "bz-111",
+    "Treffen wir uns lieber persönlich statt per Video?": "bz-112",
+    "Der Termin ist für Montag um fünfzehn Uhr bestätigt.": "bz-113",
+    "Bitte nehmen Sie die Kalendereinladung bis morgen an.": "bz-114",
+    "Der Zug kommt um acht Uhr zehn an, ich bin um neun im Büro.": "bz-115",
+    "Nächste Woche bin ich geschäftlich unterwegs.": "bz-116",
+    "Ich habe den Termin von fünfzehn auf sechzehn Uhr verlegt.": "bz-117",
+    "Meine Assistentin schickt Ihnen bald einen Terminvorschlag.": "bz-118",
+    "In Ordnung, Donnerstag um zehn Uhr passt mir sehr gut.": "bz-119",
+    "Ich reserviere in meinem Kalender eine Stunde für unser Gespräch.": "bz-120",
+    "Wir möchten gerne einen Rabatt auf den Preis erhalten.": "bz-121",
+    "Dieser Preis liegt über unserem Budget.": "bz-122",
+    "Könnten Sie uns ein besseres Angebot machen?": "bz-123",
+    "Wie lang ist die Lieferzeit?": "bz-124",
+    "Unser Budget beträgt fünftausend Euro.": "bz-125",
+    "Wir sind bereit, über den Preis zu verhandeln.": "bz-126",
+    "Können wir ein Zahlungsziel von dreißig Tagen vereinbaren?": "bz-127",
+    "Ist die Mehrwertsteuer im Preis enthalten?": "bz-128",
+    "Wir haben Interesse an einer größeren Bestellung.": "bz-129",
+    "Welchen Rabatt gewähren Sie bei großen Mengen?": "bz-130",
+    "Können wir einen jährlichen Liefervertrag abschließen?": "bz-131",
+    "Die aktuellen Bedingungen sagen uns nicht zu.": "bz-132",
+    "Wir sind bereit, den Vertrag diese Woche zu unterzeichnen.": "bz-133",
+    "Die Versandkosten sollten im Preis enthalten sein.": "bz-134",
+    "Bitte überdenken Sie die Zahlungsbedingungen.": "bz-135",
+    "Können wir mit einer kleinen Musterbestellung beginnen?": "bz-136",
+    "Wie lange ist die Vertragslaufzeit?": "bz-137",
+    "Wir wünschen uns eine Klausel für einen vorzeitigen Ausstieg.": "bz-138",
+    "Ein Wettbewerber bietet uns einen niedrigeren Preis.": "bz-139",
+    "Wenn Sie den Preis senken, bestellen wir sofort.": "bz-140",
+    "Ist die Garantie im Preis enthalten?": "bz-141",
+    "Können Sie uns die aktuelle Preisliste zusenden?": "bz-142",
+    "Wir warten auf Ihr Gegenangebot.": "bz-143",
+    "Unser Angebot gilt noch bis Freitagabend.": "bz-144",
+    "Wir bestätigen unsere Einigung auf fünf Prozent Rabatt.": "bz-145",
+    "Wir sind mit der erzielten Einigung sehr zufrieden.": "bz-146",
+    "Wir senden Ihnen die Bestellung morgen früh.": "bz-147",
+    "Vielen Dank für die guten Gespräche, wir bleiben in Kontakt.": "bz-148",
+    "Ich bestätige die Bestellung von zweihundert Stück zum vereinbarten Preis.": "bz-149",
+    "Erhalten wir einen Rabatt bei sofortiger Zahlung?": "bz-150",
+    "Eine Lieferzeit von zwei Wochen ist uns zu lang.": "bz-151",
+    "Wir schlagen vor, die Lieferung in zwei Sendungen aufzuteilen.": "bz-152",
+    "Ein Rabatt von zehn Prozent erscheint uns noch zu wenig.": "bz-153",
+    "Wir akzeptieren den Preis, möchten aber die Lieferung kostenlos.": "bz-154",
+    "Die Bestellung muss noch von unserer Geschäftsführung freigegeben werden.": "bz-155",
+    "Welche Vertragsstrafe gilt bei verspäteter Lieferung?": "bz-156",
+    "Wir sind bereit, bis Ende der Woche zu unterschreiben.": "bz-157",
+    "Wir haben Ihnen gestern unser überarbeitetes Angebot geschickt.": "bz-158",
+    "Bleibt der Preis so, müssen wir leider auf die Bestellung verzichten.": "bz-159",
+    "Vielen Dank für Ihr Angebot, wir antworten Ihnen am Montag.": "bz-160",
+    "Guten Tag, mein Name ist Lukas Weber, ich leite den Vertrieb.": "bz-161",
+    "Darf ich Ihnen unseren Direktor vorstellen, Herrn Müller.": "bz-162",
+    "Freut mich, Sie kennenzulernen, Frau Doktor.": "bz-163",
+    "Vielen Dank für Ihre Zeit, Herr Direktor.": "bz-164",
+    "Entschuldigen Sie die Störung, Herr Professor.": "bz-165",
+    "Mit freundlichen Grüßen, Herr Direktor.": "bz-166",
+    "Sehr geehrte Frau Direktorin, ich schreibe Ihnen wegen unseres Vertrags.": "bz-167",
+    "Sehr geehrte Damen und Herren, vielen Dank für Ihre Aufmerksamkeit.": "bz-168",
+    "Ich wünsche Ihnen einen schönen Tag, Frau Müller.": "bz-169",
+    "Herr Martin empfängt Sie in wenigen Augenblicken.": "bz-170",
+    "Ich verbinde Sie mit meiner Kollegin, Frau Schmidt.": "bz-171",
+    "Wie darf ich Sie ansprechen, Herr Müller?": "bz-172",
+    "Darf ich Sie duzen?": "bz-173",
+    "Ab heute sind wir per Du.": "bz-174",
+    "Nennen Sie mich einfach Lukas.": "bz-175",
+    "Sie können sich an die Sekretärin wenden, Frau Bauer.": "bz-176",
+    "Ich bin der neue Assistent der Geschäftsführerin.": "bz-177",
+    "Die Präsentation übernimmt der Marketingleiter.": "bz-178",
+    "Ich gratuliere Ihnen zur Beförderung, Frau Müller.": "bz-179",
+    "Ich wünsche Ihnen ein schönes Wochenende, Frau Direktorin.": "bz-180",
+    "Bitte unterschreiben Sie hier, Herr Müller.": "bz-181",
+    "Der Kunde möchte mit dem Inhaber sprechen.": "bz-182",
+    "Ich stehe Ihnen jederzeit zur Verfügung, Herr Direktor.": "bz-183",
+    "Vielen Dank für diese Gelegenheit, Frau Doktor.": "bz-184",
+    "Es ist mir eine Ehre, mit Ihnen zu arbeiten, Professor.": "bz-185",
+    "Darf ich Ihnen unsere Vorstandsvorsitzende vorstellen?": "bz-186",
+    "Der Aufsichtsrat tagt morgen früh.": "bz-187",
+    "Freundliche Grüße an Sie und Ihr ganzes Team.": "bz-188",
+    "Ich bin der Geschäftsführer des Unternehmens, freut mich.": "bz-189",
+    "Hier ist meine Visitenkarte, Herr Direktor.": "bz-190",
+    "Darf ich Ihnen Frau Weber vorstellen, unsere Personalleiterin.": "bz-191",
+    "Herr Conti erwartet Sie in seinem Büro.": "bz-192",
+    "Bitte nehmen Sie im Wartezimmer Platz, Frau Müller.": "bz-193",
+    "Vielen Dank für Ihr Kommen, Herr Direktor. Ich gehe vor.": "bz-194",
+    "Erlauben Sie mir, unseren Inhaber vorzustellen.": "bz-195",
+    "In unserem Büro duzen wir uns alle, Herr Doktor.": "bz-196",
+    "Ich schreibe Ihnen im Namen des Geschäftsführers.": "bz-197",
+    "Die Unterschrift liegt beim Direktor, nicht beim Abteilungsleiter.": "bz-198",
+    "Sehr geehrte Frau Doktor, hier ist das gewünschte Dokument.": "bz-199",
+    "Mit den besten Wünschen für ein erfolgreiches Arbeitsjahr.": "bz-200"
   };
   function b2AudioFor(text) {
     var k = String(text == null ? '' : text).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
@@ -20744,7 +20951,7 @@
   }
 
   /* ═══════════════ Tabs ═══════════════ */
-  var TAB_IDS = ['pron', 'vocab', 'vibe', 'patterns', 'survival', 'regional', 'textbook', 'connectors', 'quiz', 'taboos'];
+  var TAB_IDS = ['pron', 'vocab', 'vibe', 'patterns', 'survival', 'regional', 'textbook', 'business', 'connectors', 'quiz', 'taboos'];
   function renderTab(tab) {
     if (tab === 'pron') renderPron();
     else if (tab === 'vocab') renderVocab();
@@ -20753,6 +20960,7 @@
     else if (tab === 'survival') { ensureData('surv', function () { ensureData('surv2', function () { if (state.tab === 'survival') renderSurv(); }); if (state.tab === 'survival') renderSurv(); }); renderSurv(); }
     else if (tab === 'regional') renderRegional();
     else if (tab === 'textbook') renderTextbook();
+    else if (tab === 'business') { ensureData('biz', function () { if (state.tab === 'business') renderBusiness(); }); renderBusiness(); }
     else if (tab === 'connectors') { ensureData('con', function () { if (state.tab === 'connectors') renderConnectors(); }); renderConnectors(); }
     else if (tab === 'quiz') renderQuiz();
     else if (tab === 'taboos') { if (tabooReady) renderTaboos(); else ensureTaboos(renderTaboos); }
@@ -23019,7 +23227,7 @@
     updateMicUI();
     gsRender();
     loadVocabChunks(function () { gsRender(); });
-    ['patx', 'surv', 'surv2', 'con'].forEach(function (k) {
+    ['patx', 'surv', 'surv2', 'con', 'biz'].forEach(function (k) {
       ensureData(k, function () { if ($('#gSearchModal') && !$('#gSearchModal').hidden) gsRender(); });
     });
     var inp = $('#gSearchInput');
