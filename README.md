@@ -3,6 +3,14 @@
 Real German one pop at a time — a mobile-first, zero-build static web app for **10 learner UI languages**
 (`en · ko · ja · zh · es · vi · th · fr · id · pt`).
 
+
+## 🚇 Commute 10 — 10-minute audio · offline pack · story card (2027-01-02 · 서버비 ₩0)
+
+- **① 10-minute commute audio** — slim navy home row `#cmEntryMount` (right under the hero) → `#cmSheet`: 4 themes × 20 lines, all existing native MP3s (0 new clips): ✈️ Airport & Survival (survival: airport · immigration · hotel · transport · hospital · emergency), ☕ Food & Café (cafe · restaurant · shopping), 🏠 Home & Errands (lazy ensureData('surv2' → 'surv3'): post · rent · delivery · bank · paperwork), 🔖 Favorites (your ⭐ `malpop_de_saved_v1` bookmarks, up to 20). Each line: 1.0x → 2.6 s follow-along pause → 0.8x → next, looped until the 10:00 timer ends · Media Session API (lock-screen play / pause / prev / next) · cream `#FAF7F2` / deep-navy `#15243F` mini player `#cmBar` · daily 600 s allowance (`malpop_de_commute_daily_v1`) → Pro modal, Pro unlimited.
+- **② Offline pack** — Cache API `malpop-de-offline-v1` stores audio files only (no Service Worker) · progress `n / 20` · size · Remove · cached clips play as blob URLs with an `OFFLINE` badge.
+- **③ Story card** — share icon `[data-cm-share]` on every unlocked card (`.card-top` / `.pat-top` / `.tb-top` / `.cmp-row`) → 1080 × 1920 canvas (MalPop German · line · phonetic · meaning · `de.malpop.com · by ONVIA`) → Save image / Web Share · 11-language UI (en · ko · ja · zh · es · vi · th · fr · id · pt) · `commute.js` + `commute.css` · app.js hooks `_toast` / `_phon` / `_clip` / `_stopMedia` + `onOtherAudio` on every audio start (playing any other card pauses Commute 10).
+
+
 > Status: **v2.1 — 🏆 16,320-item global search** · https://de.malpop.com/ · GitHub Pages (`main`, `/` root)
 >
 > **v2.7b (2026-12-30) — 🎙️ core-200 native MP3:** **+200 clips → 378 total** (Survival +100: next 100 SAMPLE phrases without MP3 — `sv-airport-03` … `sv-vet-004` · Patterns +100: core patterns #5–#21 × 3 levels + `pt-b-22` ex1 = 52 patterns / 100 example clips). Same voice **Sulafat** · 24 kHz mono 48 kbps · loudnorm −16 LUFS · ASR 200/200 ≥ 0.75 (median 1.000) · `app.js?v=20261230de200`.
